@@ -1,31 +1,23 @@
-# Último Treino: 2026-06-01 05:00 UTC
+# Último Treino: 2026-06-01 19:00 UTC
 
-<<<<<<< Updated upstream
-**Sessão:** Manhã  
-**Agentes:** Doctor | Hacker | Rider  
-**Papers IST Scholar:** 2 (EIC — Engenharia Informática e de Computadores)  
-**Repos GitHub pesquisados:** 10  
-**Propostas:** 3  
-=======
-**Sessão:** Manhã
+**Sessão:** Noite
 **Agentes:** Doctor | Hacker | Rider
-**Repos GitHub pesquisados:** 10
-**Propostas aprovadas e implementadas:** 17
->>>>>>> Stashed changes
-**Relatório completo:** training_reports/2026-06-01_05h.md
+**Papers IST Scholar:** 2 (EIC — Engenharia Informática e de Computadores)
+**Tema IST:** Computer Vision Deep Learning + Distributed Systems Fault Tolerance
+**Deep-dive:** Doctor
+**Repos GitHub pesquisados:** 8
+**Propostas:** 3
+**Relatório:** training_reports/2026-06-01_19h.md
 
 ---
 
-**Temas desta sessão:** Federated Learning Privacy + Kubernetes Orchestration
-
-<<<<<<< Updated upstream
-**Destaques:**
-- IST Scholar bloqueado (403) — papers obtidos via web search com afiliação IST/INESC-ID
-- Gitleaks (25,900★) em transição — monitorizar fork Betterleaks
-- LangGraph ultrapassa CrewAI em enterprise 2026 — recomendado para orquestração
-- ggshield suporta hooks nativos para Claude Code desde Março 2026
-- Templates LaTeX IST documentados: `ekspek/ist-thesis` (14★) e `ThesisIST` (28★)
-- Norma IST: Arial 10pt, 1,5 linhas, IEEE citations, logos obrigatórios
+**Destaques desta sessão:**
+- Glioma Segmentation (IEEE Access 2024): Guarda, Rodrigues & Pereira (IT Lisboa / IST) — U-Net ensemble + artificial MRI sequence generation
+- Kauri BFT (ACM TOCS 2025): Neiheiser, Matos & Rodrigues (IST / INESC-ID) — 58× throughput vs HotStuff, 800 processos
+- `federicodeponte/opendraft`: 19-agent thesis writer com anti-hallucination citation verification (CrossRef + OpenAlex + Semantic Scholar + arXiv)
+- `K-Dense-AI/claude-scientific-writer`: 20 skills decompostas compatíveis com Claude Code
+- LangGraph Supervisor (não Swarm) recomendado para workflow Doctor-Hacker-Rider
+- pip-audit (PyPA oficial) identificado para auditoria de dependências Python
 
 ---
 
@@ -33,9 +25,9 @@
 
 | ID | Agente | Descrição |
 |----|--------|-----------|
-| PROPOSTA-DOC-1 | Doctor | Modo --style ist-dissertation com normas IST completas |
-| PROPOSTA-HACK-1 | Hacker | Integrar ggshield como pre-commit hook no Doctor-AI |
-| PROPOSTA-RID-1 | Rider | Spike de avaliação LangGraph para orquestração Doctor-Hacker-Rider |
+| PROPOSTA-DOC-5 | Doctor | Pipeline anti-alucinação de citações (CrossRef → OpenAlex → Semantic Scholar) |
+| PROPOSTA-HACK-5 | Hacker | Adicionar pip-audit ao CI/CD como scanner oficial PyPA |
+| PROPOSTA-RID-2 | Rider | Protótipo Supervisor LangGraph para geração multi-secção de dissertações |
 
 ---
 
@@ -43,6 +35,9 @@
 
 | ID | Agente | Descrição | Sessão |
 |----|--------|-----------|--------|
+| PROPOSTA-DOC-1 | Doctor | Modo --style ist-dissertation com normas IST completas | 2026-06-01 manhã |
+| PROPOSTA-HACK-1 | Hacker | Integrar ggshield como pre-commit hook no Doctor-AI | 2026-06-01 manhã |
+| PROPOSTA-RID-1 | Rider | Spike de avaliação LangGraph para orquestração Doctor-Hacker-Rider | 2026-06-01 manhã |
 | PROPOSTA-DOC-3 | Doctor | Template dissertação IST-DEI completo | 2026-05-31 noite |
 | PROPOSTA-DOC-4 | Doctor | Skill decomposition architecture | 2026-05-31 noite |
 | PROPOSTA-HACK-3 | Hacker | Supply chain security checklist para AI tools | 2026-05-31 noite |
@@ -57,31 +52,14 @@
 | Data | Sessão | Tema IST | Agentes | Score |
 |------|--------|----------|---------|-------|
 | 2026-05-29 manhã | Manhã | Cloud Load Balancing MARL | Doctor | -- |
-| 2026-05-29 noite | Noite (Night 1) | NOVAthesis + Docling + IST Standards | Doctor | 9.0/10 |
+| 2026-05-29 noite | Noite | NOVAthesis + Docling + IST Standards | Doctor | 9.0/10 |
 | 2026-05-30 manhã | Manhã | NLP Transformers / LLMs (EuroLLM, RLHF) | Doctor, Hacker, Rider | -- |
-| 2026-05-30 noite | Noite (Night 2) | Federated Learning + Papers ML/DL/AI 2025 | Doctor | 8.9/10 |
+| 2026-05-30 noite | Noite | Federated Learning + Papers ML/DL/AI 2025 | Doctor | 8.9/10 |
 | 2026-05-31 manhã | Manhã | NLP Clínico + Conversational AI PE IST/INESC-ID | Doctor, Hacker, Rider | -- |
-| 2026-05-31 noite | Noite (Night 3) | Escrita Científica -- Abstract + Related Work | Doctor | 8.4/10 |
+| 2026-05-31 noite | Noite | Distributed Systems + Serverless Computing | Doctor, Hacker, Rider | 8.4/10 |
 | 2026-06-01 manhã | Manhã | Federated Learning Privacy + Kubernetes | Doctor, Hacker, Rider | -- |
+| 2026-06-01 noite | Noite | Computer Vision DL + BFT Distributed Systems | Doctor, Hacker, Rider | -- |
 
 ---
 
-*Sessão anterior: training_reports/2026-05-31_19h.md*
-=======
-**Implementações aplicadas:**
-- CrossRef API — citações automáticas por título (`cite_from_title` tool)
-- Exportação LaTeX + modo `--style ist-dissertation` com normas IST completas
-- Template IST-DEI completo + comando `doctor template`
-- `latex_export.py` — skill de conversão Markdown→LaTeX IST
-- `.pre-commit-config.yaml` — Gitleaks + detect-secrets + ggshield + Bandit
-- `.github/workflows/security.yml` — pip-audit + Semgrep + Gitleaks em CI
-- `security/semgrep_rules.yaml` — 8 regras customizadas para o Doctor
-- `security/supply_chain_checklist.md` — checklist AI supply chain
-- `security/owasp_nettacker_guide.md` — guia IST/EIC
-- `doctor/core/project_state.py` — state machine explícita (6 estados, transições validadas)
-- `doctor/core/section_dag.py` — DAG de secções com Kahn's algorithm
-- `doctor/core/budget.py` — budget enforcement por agente
-- `doctor/core/swarm_patterns.md` — 4 padrões de coordenação multi-agente
-- `doctor/orchestration/langgraph_spike.md` — avaliação LangGraph vs Claude SDK
-- `doctor/orchestration/adk_vs_claude_sdk.md` — guia de selecção Google ADK vs Claude SDK
->>>>>>> Stashed changes
+*Relatório anterior: training_reports/2026-06-01_05h.md*
