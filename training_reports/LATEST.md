@@ -1,38 +1,34 @@
-# Último Treino: 2026-06-01 23:00 UTC — NIGHT 4
+# Último Treino: 2026-06-02 05:00 UTC
 
-**Sessão:** Night 4 (ciclo de auto-melhoria noturno — 7 noites)
-**Agente:** Doctor
-**Foco:** Gestão de Citações e BibTeX — IEEE Reference Guide 2023, DOI resolution, software/datasets
-**Ficheiro actualizado:** `doctor/knowledge/wiki/citation_styles.md` (reescrito)
-**Relatório:** training_reports/night_4.md
-**Score:** 9/10 (melhor noite do ciclo até agora)
-
----
-
-**Destaques Night 4:**
-- IEEE Reference Guide 11.29.2023: citation ranges eliminados (`[1]–[3]` → `[1], [2], [3]`)
-- Zotero ieee.csl actualizado Março 2024; biblatex-ieee v1.4f (2025-08-01)
-- CrossRef API: 2 métodos de DOI→BibTeX; User-Agent/email obrigatório para Polite Pool
-- Regra PyTorch/TF/sklearn: sempre citar o paper publicado, não o GitHub
-- CITATION.cff + Zenodo integration: caminho correcto para software sem paper
-- 5 testes de conversão formato misto → BibTeX executados e documentados
-- BibTeX canónico de 5 papers ML fundamentais verificados e armazenados em wiki
-
-**Destaques sessão anterior (2026-06-01 19h):**
-- Glioma Segmentation (IEEE Access 2024): Guarda, Rodrigues & Pereira (IT Lisboa / IST) — U-Net ensemble + artificial MRI sequence generation
-- Kauri BFT (ACM TOCS 2025): Neiheiser, Matos & Rodrigues (IST / INESC-ID) — 58× throughput vs HotStuff, 800 processos
-- `federicodeponte/opendraft`: 19-agent thesis writer com anti-hallucination citation verification (CrossRef + OpenAlex + Semantic Scholar + arXiv)
-- LangGraph Supervisor (não Swarm) recomendado para workflow Doctor-Hacker-Rider
+**Sessão:** Manhã
+**Agentes:** Doctor | Hacker | Rider
+**Papers IST Scholar:** 4 (EIC — Engenharia Informática e Computadores / INESC-ID)
+**Repos GitHub pesquisados:** 18
+**Propostas:** 3 (aguardam aprovação)
+**Relatório completo:** training_reports/2026-06-02_05h.md
 
 ---
 
-## Propostas em espera desta sessão
+## Destaques desta sessão
 
-| ID | Agente | Descrição |
-|----|--------|-----------|
-| PROPOSTA-DOC-5 | Doctor | Pipeline anti-alucinação de citações (CrossRef → OpenAlex → Semantic Scholar) |
-| PROPOSTA-HACK-5 | Hacker | Adicionar pip-audit ao CI/CD como scanner oficial PyPA |
-| PROPOSTA-RID-2 | Rider | Protótipo Supervisor LangGraph para geração multi-secção de dissertações |
+### IST Scholar (Tema: Federated Learning / Neural Architecture)
+- **EVNets** (NeurIPS 2025) — Lucas Piper, Arlindo Oliveira (INESC-ID/IST): redes neurais bio-inspiradas em visão de primatas
+- **NAS com Discretização** — Vasco Rocha (MSc IST 2024): Differentiable Architecture Search com consciência de discretização
+- **Neural Pruning com Fuzzy Fingerprints** — Eduardo Jesus (MSc IST 2024): compressão de modelos com lógica difusa
+- **Evaluation Metrics VLMs** — Gonçalo Gomes (PhD IST 2024–): métricas semânticas para modelos visão-linguagem
+
+### Temas EIC IST em destaque
+`Neural Architecture Search` · `Model Compression` · `Vision-Language Models` · `Bio-inspired CV` · `Evaluation Metrics ML` · `Federated Learning Privacy`
+
+### GitHub
+- **Doctor:** Pweave (438★), CiteMaster, citation-style-language/styles (IEEE CSL oficial)
+- **Hacker:** Gitleaks (17k★), TruffleHog (18k★), pip-audit (PyPA), owasp-scanner-2025
+- **Rider:** LangGraph (24k★), CrewAI (44k★), ccswarm, Taskplane, team-tasks (DAG modes)
+
+### Propostas desta sessão em revisão
+1. `[PROPOSTA-DOC-1*]` Sanitização de metadata Word (HACKER→DOCTOR cross-training)
+2. `[PROPOSTA-HACK-1*]` Actualizar para OWASP Top 10 2025 (A03 Supply Chain + A10 Exception Handling)
+3. `[PROPOSTA-RID-1*]` DAG de geração de dissertação via Rider + Doctor (LangGraph/Taskplane pattern)
 
 ---
 
@@ -40,6 +36,9 @@
 
 | ID | Agente | Descrição | Sessão |
 |----|--------|-----------|--------|
+| PROPOSTA-DOC-5 | Doctor | Pipeline anti-alucinação de citações (CrossRef → OpenAlex → Semantic Scholar) | Night 4 |
+| PROPOSTA-HACK-5 | Hacker | Adicionar pip-audit ao CI/CD como scanner oficial PyPA | Night 4 |
+| PROPOSTA-RID-2 | Rider | Protótipo Supervisor LangGraph para geração multi-secção de dissertações | Night 4 |
 | PROPOSTA-DOC-1 | Doctor | Modo --style ist-dissertation com normas IST completas | 2026-06-01 manhã |
 | PROPOSTA-HACK-1 | Hacker | Integrar ggshield como pre-commit hook no Doctor-AI | 2026-06-01 manhã |
 | PROPOSTA-RID-1 | Rider | Spike de avaliação LangGraph para orquestração Doctor-Hacker-Rider | 2026-06-01 manhã |
@@ -77,7 +76,8 @@
 | 2026-06-01 manhã | Manhã | Federated Learning Privacy + Kubernetes | Doctor, Hacker, Rider | -- |
 | 2026-06-01 noite | Noite | Computer Vision DL + BFT Distributed Systems | Doctor, Hacker, Rider | -- |
 | 2026-06-01 23h | **Night 4** | Gestão de Citações e BibTeX | Doctor | 9.0/10 |
+| **2026-06-02 manhã** | **Manhã** | **Neural Architecture + VLMs + OWASP 2025 + DAG Orchestration** | **Doctor, Hacker, Rider** | -- |
 
 ---
 
-*Relatório anterior: training_reports/2026-06-01_05h.md*
+*Relatório anterior: training_reports/night_4.md*
