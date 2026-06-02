@@ -252,3 +252,153 @@ Ferramentas que só valem acima de certa escala:
 - Kubernetes (>50 serviços ou >100k requests/hora)
 - Feature stores dedicadas (>50 features computadas em tempo real)
 - Distributed training (>1 GPU necessária para treinar no tempo disponível)
+
+---
+
+## Estado da Arte 2025 — LLM Serving em Produção
+
+*Actualizado: Night 5, 2026-06-02. Fontes verificadas: SOSP 2023, OSDI 2024, FAST 2025, arXiv.*
+
+---
+
+### Os 3 Papers Fundadores de LLM Serving Eficiente
+
+#### Paper 1 — PagedAttention / vLLM (SOSP 2023)
+**"Efficient Memory Management for Large Language Model Serving with PagedAttention"**
+Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang, Stoica — UC Berkeley  
+DOI: 10.1145/3600006.3613165 | arXiv:2309.06180
+
+**Problema:** KV cache de LLMs é alocado contiguamente em GPU VRAM. Com tamanhos variáveis de sequências e múltiplos requests concorrentes, a fragmentação desperdiça 20-40% da memória disponível.
+
+**Contribuição:** PagedAttention — o KV cache é dividido em blocos (pages) não-contíguos, inspirado na memória virtual de sistemas operativos. Permite near-zero waste e partilha eficiente de KV cache entre requests paralelos (e.g., beam search).
+
+**Resultados:** 2-4x throughput vs. Orca; até 24x throughput vs. HuggingFace Transformers naive. vLLM é hoje o serving engine open-source mais adoptado em produção.
+
+---
+
+#### Paper 2 — DistServe: P/D Disaggregation (OSDI 2024)
+**"DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized Large Language Model Serving"**
+Zhong, Liu, Chen, Hu, Zhu, Liu, Jin, Zhang — Peking University / UC San Diego  
+arXiv:2401.09670 | OSDI 2024
+
+**Problema:** LLM inference tem duas fases com características opostas:
+- **Prefill:** processa o input prompt de uma vez — compute-bound, alta utilização GPU, latência proporcional ao comprimento do input
+- **Decode:** gera tokens um a um — memory-bandwidth-bound, baixa utilização GPU aritmética, latência deve ser minimizada para Time-To-First-Token (TTFT) e Time-Per-Output-Token (TPOT)
+
+Colocar ambas no mesmo GPU cria *prefill-decode interference*: um prefill longo bloqueia o decode de outros requests.
+
+**Contribuição:** Separar fisicamente prefill e decode em clusters GPU distintos. Co-optimizar alocação de recursos e estratégia de paralelismo para cada fase. Minimizar overhead de comunicação (KV cache transfer) com topologia de rede do cluster.
+
+**Impacto:** DistServe tornou-se o paper fundador da arquitectura P/D disaggregation, adoptada por Mooncake, llm-d, e integrada no roadmap do vLLM Production Stack.
+
+---
+
+#### Paper 3 — Mooncake: KVCache-centric Architecture (FAST 2025) — Best Paper Award
+**"Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving"**
+Qin et al. — Moonshot AI  
+arXiv:2407.00079 | USENIX FAST 2025 — **Best Paper Award**
+
+**Problema:** P/D disaggregation (DistServe) reduz interferência mas KV caches são descartados após cada request, desperdiçando trabalho para prompts repetidos ou multi-turn conversations.
+
+**Contribuição:** Arquitectura KVCache-centric:
+1. KV cache é o artefacto de primeira classe — não um efeito secundário
+2. Cluster KV cache distribuído usando CPU DRAM e SSDs subutilizados dos nós GPU
+3. Transfer Engine com RDMA e TCP para mover KV caches entre nós com baixa latência
+4. Scheduler central que maximiza throughput enquanto garante SLOs de latência
+
+**Resultados em produção (Kimi, Moonshot AI):**
+- >100 biliões de tokens processados por dia
+- Milhares de nós em produção
+- Throughput até +525% em cenários de prefill reutilizável
+- Integração em roadmap do vLLM para 2025
+
+---
+
+### Outros Papers Relevantes 2024-2025
+
+**Splitwise (arXiv:2311.18677, 2024)**
+Phase splitting across heterogeneous GPUs: 1.4x throughput a 20% menos custo, ou 2.35x throughput ao mesmo custo. Proposta independente de P/D disaggregation.
+
+**QuantSpec (arXiv:2502.10424, 2025)**
+Self-speculative decoding com KV cache 4-bit quantizado para o draft model. Acceptance rate >90%, speedup até 2.5x. Combina speculative decoding com quantização sem degradação de qualidade.
+
+**Survey on Efficient LLM Inference Serving (arXiv:2407.12391, 2024)**
+Survey comprehensivo de técnicas de optimização: continuous batching, PagedAttention, speculative decoding, quantization, pruning, distillation, P/D disaggregation. Referência de síntese para dissertações.
+
+**Towards Trustworthy MLOps (arXiv:2410.21346, 2024)**
+Survey sobre robustez em sistemas MLOps em produção: adversarial robustness, fairness, explainability, privacy. Taxonomia de práticas e ferramentas para MLOps de confiança.
+
+**RAGOps (arXiv:2506.03401, 2025)**
+Framework operacional para pipelines RAG em produção. Logging de todos os componentes, monitoring de embedding drift, A/B testing de chunking strategies.
+
+---
+
+### LLM Serving — Guia de Diagnóstico para Produção
+
+Quando um serviço LLM tem performance abaixo do esperado:
+
+```
+1. MEDIR PRIMEIRO:
+   └── TTFT (Time-To-First-Token) — latência percebida pelo utilizador
+   └── TPOT (Time-Per-Output-Token) — throughput de geração
+   └── GPU utilization — está compute-bound ou memory-bound?
+   └── KV cache hit rate — quão frequente é a reutilização?
+
+2. SE TTFT ALTO (>2s para prompts normais):
+   └── Prefill está bloqueado por decode? → considerar P/D disaggregation
+   └── GPU memory saturada? → reduzir max_model_len ou adicionar GPU
+   └── KV cache fragmentado? → migrar para vLLM (PagedAttention)
+
+3. SE TPOT ALTO (>200ms/token):
+   └── Memory bandwidth bottleneck → quantizar model (INT8/INT4)
+   └── Batch size muito pequeno → activar continuous batching
+   └── Considerar speculative decoding (QuantSpec, MagicDec)
+
+4. SE CUSTO ALTO:
+   └── Modelo maior do que necessário? → destilação, quantização
+   └── GPU ociosa entre requests? → scale to zero (serverless inference)
+   └── Prefill repetido para mesmo sistema prompt? → prefix caching (vLLM)
+   └── Multi-tenant sem isolamento? → GPU time-slicing, MIG (A100)
+```
+
+---
+
+### Métricas de Produção LLM — O Que Reportar numa Dissertação
+
+Para dissertações com componente de LLM serving:
+
+| Métrica | Definição | Valor típico alvo |
+|---------|-----------|-------------------|
+| TTFT (P50) | Tempo ao primeiro token gerado | < 500ms |
+| TTFT (P99) | Long tail de latência ao primeiro token | < 2s |
+| TPOT | Tempo por token de output (geração) | < 50ms/token |
+| Throughput | Tokens gerados por segundo (total sistema) | >1000 tokens/s (A100) |
+| GPU utilization | % de tempo GPU activa | > 70% (eficiente) |
+| KV cache hit rate | % requests que reutilizam prefill cache | Maximizar |
+| Cost per 1M tokens | Custo de inferência normalizado | Reportar para comparação |
+
+**Regra para dissertações:** Nunca reportar apenas accuracy/perplexidade para sistemas LLM — reportar sempre TTFT, TPOT, e throughput. Citar vLLM para comparação de baseline.
+
+---
+
+### O Problema do "Works in Notebook" para LLMs
+
+Adição ao problema clássico documentado acima — versão LLM:
+
+```python
+# Mau: Hugging Face naïve em notebook
+from transformers import pipeline
+generator = pipeline("text-generation", model="meta-llama/Llama-3-8B-Instruct")
+# → Funciona, mas: 5-10x mais lento, sem batching, sem KV cache eficiente
+
+# Bom: vLLM para produção
+from vllm import LLM, SamplingParams
+llm = LLM(model="meta-llama/Llama-3-8B-Instruct",
+          max_model_len=4096,
+          tensor_parallel_size=1)
+params = SamplingParams(temperature=0.7, max_tokens=256)
+outputs = llm.generate(prompts, params)
+# → PagedAttention + continuous batching + eficiência real
+```
+
+**Regra:** Em dissertações com LLM serving, usar vLLM como baseline mínimo. Comparar contra HuggingFace Transformers para mostrar a diferença, mas vLLM é o ponto de partida para produção.
