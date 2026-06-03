@@ -1,22 +1,22 @@
-# Último Treino: 2026-06-03 19:00 UTC
+# Último Treino: 2026-06-03 23:00 UTC
 
-**Sessão:** Noite  
-**Agentes:** Doctor | Hacker | Rider  
-**Papers IST Scholar:** 2 (EIC — Engenharia Informática e de Computadores / INESC-ID)  
-**Tema IST:** Cibersegurança — Ontologias de Segurança + LLMs (Pedro Adão, IST) + Detecção de Bugs em Persistent Memory (HawkSet, EuroSys 2025)  
-**Deep-dive:** Hacker (maior número de propostas acumuladas)  
-**Repos GitHub pesquisados:** 14+  
-**Propostas:** 3  
-**Relatório:** training_reports/2026-06-03_19h.md
+**Sessão:** Night 6  
+**Agente:** Doctor  
+**Foco:** Benchmark de Dissertação — Capítulo 2 (Background/Estado da Arte) IST  
+**Tema:** "Efficient Inference for Large Language Models"  
+**Score benchmark:** 8.25/10 (aprovado; abaixo de excelência 9.0+)  
+**Relatório:** training_reports/night_6.md
 
-## Papers desta sessão
-1. *Structuring Security: A Survey of Cybersecurity Ontologies, Semantic Log Processing, and LLMs Application* — Pedro Adão et al. (IST/DEI), arXiv:2510.16610, Outubro 2025
-2. *HawkSet: Automatic, Application-Agnostic, and Efficient Concurrent PM Bug Detection* — João Oliveira, João Gonçalves, Miguel Matos (PDEIC/INESC-ID/IST), EuroSys 2025 — **Best Artifact Award**
+## Output desta sessão
+- **Capítulo 2 modelo completo** (~800 palavras) com 8 referências IEEE verificadas: Vaswani (NeurIPS 2017), vLLM/PagedAttention (SOSP 2023), DistServe (OSDI 2024), Mooncake FAST 2025 Best Paper, Speculative Decoding (ICML 2023), GPTQ (ICLR 2023), FlashAttention (NeurIPS 2022), Orca (OSDI 2022)
+- **Auto-avaliação 4 dimensões:** Estrutura 8.5 | Rigor 8.5 | Citações 7.5 | Linguagem 8.5
+- **4 gaps identificados** com regras concretas adicionadas ao protocolo de revisão
+- **Critérios Capítulo 2 IST** documentados em `ist_standards.md` (checklist 13 itens)
 
-## Highlights
-- **Doctor:** OpenDraft (19 agentes, citações verificadas contra 500M+ papers, MIT); abstract IST/ACM = 4-part structure; afiliação canónica IST identificada
-- **Hacker:** OWASP Nettacker (5.2k stars, 100% Python); Semgrep CE (14.9k stars, 30+ linguagens); pipeline defense-in-depth 2026: Gitleaks+Semgrep (pre-commit) → TruffleHog (CI) → GitGuardian (post-push)
-- **Rider:** Claude Code Agent Teams (oficial, experimental); Overstory arquivado → Warren; 6 frameworks Claude Code identificados; Sequential/Parallel/TeamLead patterns documentados
+## Top 3 aprendizagens Night 6
+1. Tabela comparativa (Tabela 2.1) é obrigatória em Capítulos 2 com ≥5 abordagens — o elemento mais frequentemente omitido
+2. Primeira menção a "LLMs" → citar sempre o modelo base seminal (GPT-3 ou LLaMA)
+3. Score 8.25/10 calibrado em output real: o Doctor está a nível IST aprovado mas precisa de 3 melhorias específicas para excelência
 
 ---
 
@@ -37,7 +37,15 @@
 | 2026-06-02 noite | Night 5 | Cloud Architecture + Production ML + LLMOps | Doctor | 9.1/10 |
 | 2026-06-03 manhã | Manhã | Privacy-preserving ML + Accelerat.AI IST + Secrets Scanning + Agent Frameworks 2026 | Doctor, Hacker, Rider | — |
 | 2026-06-03 noite | Noite | Cibersegurança IST (Ontologias+LLMs + HawkSet EuroSys) + DevSecOps 2026 + Claude Agent Teams | Doctor, Hacker, Rider | — |
+| 2026-06-03 23h | Night 6 | Benchmark de Dissertação — Capítulo 2 IST (LLM Inference) | Doctor | 8.25/10 |
 
 ---
 
-*Relatório anterior: training_reports/2026-06-03_05h.md*
+## Próxima sessão
+
+**Night 7 — Síntese Final e Actualização do SKILL**  
+Ler todos os relatórios night_1 a night_6. Identificar o que melhorou, padrões descobertos, gaps ainda existentes. Actualizar `doctor.md` com as melhorias comprovadas. Escrever relatório final consolidado.
+
+---
+
+*Relatório anterior: training_reports/2026-06-03_19h.md*

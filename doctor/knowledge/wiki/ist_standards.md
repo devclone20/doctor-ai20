@@ -188,6 +188,104 @@ Com base na auto-avaliação da sessão de treino Night 1, os critérios para av
 
 ---
 
+## Critérios de Avaliação — Capítulo 2 (Background/Estado da Arte) IST
+
+*Derivados da auto-avaliação Night 6 — benchmark de dissertação IST sobre "Efficient Inference for Large Language Models".*
+
+### 4 dimensões de avaliação
+
+| Dimensão | Score mínimo IST | Score excelência |
+|----------|-----------------|-----------------|
+| Estrutura | 7.0/10 | 9.0+/10 |
+| Rigor científico | 7.5/10 | 9.0+/10 |
+| Qualidade de citações | 7.0/10 | 9.0+/10 |
+| Linguagem académica | 7.5/10 | 9.0+/10 |
+
+### 1. Estrutura (1–10)
+
+**Indicadores de excelência (9–10):**
+- Subsecções lógicas e numeradas (2.1 → 2.N) cobrindo: conceitos fundamentais → técnicas → sistemas/trabalho relacionado → posicionamento
+- Tabela comparativa de abordagens com dimensões-chave (técnica, speedup, trade-offs, hardware)
+- Parágrafo conclusivo que sintetiza o capítulo e faz a ponte para Capítulo 3
+- Cada subsecção tem uma frase de abertura que enquadra o contexto antes de entrar em detalhe
+
+**Padrões fracos (penalização):**
+- Falta de subsecção de posicionamento (gap não articulado → ⚠️ Crítico)
+- Ausência de tabela comparativa em capítulos com 5+ abordagens (→ 🟡 Importante)
+- Secção "Related Work" sem progressão lógica por tema (lista de "X fez Y" → ⚠️ Crítico)
+- Sem frase de transição para o capítulo seguinte (→ 💡 Sugestão)
+
+### 2. Rigor Científico (1–10)
+
+**Indicadores de excelência (9–10):**
+- Todos os claims numéricos têm citação directa com número específico (ex.: "2–4× throughput [2]")
+- Mecanismos técnicos descritos correctamente com terminologia precisa
+- PLACEHOLDERs usados honestamente para claims específicos à dissertação (não fabricados)
+- Limitações de cada abordagem articuladas, não apenas benefícios
+- Distinguir claramente: facto geral (sem citação), facto publicado (citação), claim próprio ([PLACEHOLDER])
+
+**Padrões fracos (penalização):**
+- Claim numérico sem citação (ex.: "X% faster" sem [N]) → ⚠️ Crítico
+- Simplificação técnica incorrecta (ex.: confundir prefill e decode, errar O-notation) → ⚠️ Crítico
+- "Significant improvement" sem quantificação → 🟡 Importante
+- Não mencionar as condições experimentais dos números citados → 💡 Sugestão
+
+### 3. Qualidade de Citações (1–10)
+
+**Indicadores de excelência (9–10):**
+- IEEE inline [1]–[N] usado correctamente em todo o capítulo
+- Citação no ponto exacto onde o claim é feito (não no fim do parágrafo)
+- Inclui: paper original da técnica + papers de avaliação + survey de contextualização
+- BibTeX correcto com todos os campos obrigatórios (autor, título, venue, ano, pages/DOI)
+- Citar LLMs de base quando introduzidos (GPT-3, LLaMA, etc.)
+
+**Padrões fracos (penalização):**
+- Citar apenas surveys sem citar papers primários → 🟡 Importante
+- Não citar o modelo base quando se descreve inferência de LLMs → 💡 Sugestão
+- Múltiplos claims num parágrafo com uma única citação no fim → 🟡 Importante
+- Ausência de survey paper que contextualiza o campo → 💡 Sugestão
+
+**Regra de ouro:** Capítulo 2 de uma dissertação IST de ML deve ter no mínimo 20 referências verificadas.
+
+### 4. Linguagem Académica (1–10)
+
+**Indicadores de excelência (9–10):**
+- Inglês formal científico sem coloquialismos
+- Terminologia técnica consistente ao longo de todo o capítulo
+- Hedging adequado: "substantially", "significantly", "in practice" — não "obviously" ou "clearly"
+- Voz activa preferida em IEEE inglês: "DistServe demonstrates" > "it has been demonstrated by DistServe"
+- Analogias explicativas para termos técnicos densos: "analogously to virtual memory"
+- Transições entre subsecções com frases que estabelecem continuidade
+
+**Padrões fracos (penalização):**
+- "Obviously", "it is clear that", "everyone knows" → ⚠️ Crítico (remover sempre)
+- Inconsistência terminológica (ex.: "KV cache" vs "key-value cache" vs "attention cache") → 🟡 Importante
+- Frases > 50 palavras sem pontuação interna → 🟡 Importante
+- Siglas não definidas na primeira utilização → 🟡 Importante
+
+### Checklist de revisão — Capítulo 2 IST
+
+```
+□ Subsecções 2.1–2.N com numeração correcta
+□ Subsecção de posicionamento explícita (último item)
+□ Tabela comparativa de abordagens (se ≥5 trabalhos)
+□ Todos os claims numéricos com [N] inline
+□ Mecanismos técnicos descritos sem erro
+□ ≥20 referências verificadas (não fabricadas)
+□ IEEE inline format [1]–[N] usado consistentemente
+□ BibTeX completo para todas as referências
+□ Inglês formal sem coloquialismos
+□ Terminologia consistente
+□ Siglas definidas na primeira utilização
+□ Frase de transição para Capítulo 3
+□ PLACEHOLDERs marcados onde necessário (não inventados)
+```
+
+### Score mínimo IST para aprovação: 7.0/10 em TODAS as dimensões
+### Score de excelência (recomendado para submissão a conferências): 9.0/10 na média
+
+---
+
 ## Docling — Ingestão Estrutural de PDFs Académicos
 
 **Docling** (IBM Research, DS4SD) é a ferramenta de referência para processar PDFs académicos em 2025/2026.
