@@ -1,20 +1,22 @@
-# Último Treino: 2026-06-03 05:00 UTC
+# Último Treino: 2026-06-03 19:00 UTC
 
-**Sessão:** Manhã  
+**Sessão:** Noite  
 **Agentes:** Doctor | Hacker | Rider  
 **Papers IST Scholar:** 2 (EIC — Engenharia Informática e de Computadores / INESC-ID)  
-**Repos GitHub pesquisados:** 12+  
-**Propostas:** 6  
-**Relatório completo:** training_reports/2026-06-03_05h.md  
+**Tema IST:** Cibersegurança — Ontologias de Segurança + LLMs (Pedro Adão, IST) + Detecção de Bugs em Persistent Memory (HawkSet, EuroSys 2025)  
+**Deep-dive:** Hacker (maior número de propostas acumuladas)  
+**Repos GitHub pesquisados:** 14+  
+**Propostas:** 3  
+**Relatório:** training_reports/2026-06-03_19h.md
 
 ## Papers desta sessão
-1. *Privacy-preserving Machine Learning for Remote Speech Processing* — Francisco Teixeira, IST 2024
-2. *Accelerat.AI: INESC-ID/IST contributions towards improved conversational agents in European Portuguese* — Alberto Abad et al., IberSPEECH 2024
+1. *Structuring Security: A Survey of Cybersecurity Ontologies, Semantic Log Processing, and LLMs Application* — Pedro Adão et al. (IST/DEI), arXiv:2510.16610, Outubro 2025
+2. *HawkSet: Automatic, Application-Agnostic, and Efficient Concurrent PM Bug Detection* — João Oliveira, João Gonçalves, Miguel Matos (PDEIC/INESC-ID/IST), EuroSys 2025 — **Best Artifact Award**
 
 ## Highlights
-- **Doctor:** Template LaTeX IST `ekspek/ist-thesis` identificado; padrões de escrita EIC IST extraídos de 2 papers reais; abstract IST = 150-250 palavras, estrutura problema+solução+resultados
-- **Hacker:** 28M credenciais leaked em 2025 (Snyk); ggshield adicionou hooks Claude Code (Mar 2026); Gitleaks+TruffleHog = estratégia recomendada
-- **Rider:** AutoGen em manutenção (Microsoft Agent Framework v1.0 GA Abril 2026); LangGraph supera CrewAI em stars; ruflo/ccswarm como padrões Claude-nativos
+- **Doctor:** OpenDraft (19 agentes, citações verificadas contra 500M+ papers, MIT); abstract IST/ACM = 4-part structure; afiliação canónica IST identificada
+- **Hacker:** OWASP Nettacker (5.2k stars, 100% Python); Semgrep CE (14.9k stars, 30+ linguagens); pipeline defense-in-depth 2026: Gitleaks+Semgrep (pre-commit) → TruffleHog (CI) → GitGuardian (post-push)
+- **Rider:** Claude Code Agent Teams (oficial, experimental); Overstory arquivado → Warren; 6 frameworks Claude Code identificados; Sequential/Parallel/TeamLead patterns documentados
 
 ---
 
@@ -34,7 +36,8 @@
 | 2026-06-02 manhã | Manhã | Neural Architecture + VLMs + OWASP 2025 + DAG Orchestration | Doctor, Hacker, Rider | — |
 | 2026-06-02 noite | Night 5 | Cloud Architecture + Production ML + LLMOps | Doctor | 9.1/10 |
 | 2026-06-03 manhã | Manhã | Privacy-preserving ML + Accelerat.AI IST + Secrets Scanning + Agent Frameworks 2026 | Doctor, Hacker, Rider | — |
+| 2026-06-03 noite | Noite | Cibersegurança IST (Ontologias+LLMs + HawkSet EuroSys) + DevSecOps 2026 + Claude Agent Teams | Doctor, Hacker, Rider | — |
 
 ---
 
-*Relatório anterior: training_reports/night_5.md*
+*Relatório anterior: training_reports/2026-06-03_05h.md*
