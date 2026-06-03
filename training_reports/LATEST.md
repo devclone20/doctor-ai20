@@ -1,52 +1,20 @@
-# Último Treino: 2026-06-02 23:00 UTC
+# Último Treino: 2026-06-03 05:00 UTC
 
-**Sessão:** Night 5  
-**Agente:** Doctor  
-**Foco:** Cloud Architecture + Production ML — LLM Serving, MLOps/LLMOps, Arquitecturas de Referência 2025  
-**Relatório completo:** training_reports/night_5.md
+**Sessão:** Manhã  
+**Agentes:** Doctor | Hacker | Rider  
+**Papers IST Scholar:** 2 (EIC — Engenharia Informática e de Computadores / INESC-ID)  
+**Repos GitHub pesquisados:** 12+  
+**Propostas:** 6  
+**Relatório completo:** training_reports/2026-06-03_05h.md  
 
----
+## Papers desta sessão
+1. *Privacy-preserving Machine Learning for Remote Speech Processing* — Francisco Teixeira, IST 2024
+2. *Accelerat.AI: INESC-ID/IST contributions towards improved conversational agents in European Portuguese* — Alberto Abad et al., IberSPEECH 2024
 
-## Destaques desta sessão (Night 5)
-
-### Papers verificados
-- **vLLM / PagedAttention** (Kwon et al., SOSP 2023) — KV cache paging, 2-4x throughput vs. Orca. DOI: 10.1145/3600006.3613165
-- **DistServe** (Zhong et al., OSDI 2024, arXiv:2401.09670) — Prefill-Decode Disaggregation; eliminação de P/D interference
-- **Mooncake** (Qin et al., FAST 2025, arXiv:2407.00079) — **Best Paper Award** — KVCache-centric architecture; >100B tokens/dia produção
-- **QuantSpec** (2025, arXiv:2502.10424) — Self-speculative decoding 4-bit KV cache, 2.5x speedup
-- **RAGOps** (2025, arXiv:2506.03401) — Framework operacional para RAG pipelines
-
-### Factos chave verificados
-- **Kubernetes: 82%** de adoption para AI em produção (CNCF Annual Survey 2025)
-- **llm-d** doado pela IBM à CNCF (2025): K8s-native distributed inference framework
-- **Gartner:** ≥30% dos projectos GenAI abandonados após PoC; apenas 48% chegam a produção
-- **P/D Disaggregation** é o padrão de 2025 para LLM serving de alta escala
-
-### Arquitecturas documentadas
-1. vLLM Production Stack (PagedAttention + prefix-aware routing)
-2. Disaggregated P/D Inference (DistServe/Mooncake pattern)
-3. Cloud-Native Inference (K8s + KServe + llm-d)
-4. RAG Production Pipeline (Ingestion → VectorDB → LLM → RAGOps)
-5. Data Lakehouse MLOps (Delta Lake → MLflow → Serving → Drift Monitor)
-
-### Regras novas para o Doctor
-- Em dissertações LLM: verificar TTFT P99, TPOT, throughput — se ausentes → ⚠️ Crítico
-- Kubernetes é o default para >3 serviços ou >10k requests/hora
-- KV cache management (hit rate, P/D disaggregation) são as perguntas certas para LLM serving
-
----
-
-## Progresso do Ciclo Nocturno (7 noites)
-
-| Noite | Data | Foco | Score |
-|-------|------|------|-------|
-| Night 1 | 2026-05-29 | IST Standards + Docling + Template IST | 9.0/10 |
-| Night 2 | 2026-05-30 | Papers de Ponta 2025 (ML/DL/AI) | 8.9/10 |
-| Night 3 | 2026-05-31 | Qualidade de Escrita Científica | 8.4/10 |
-| Night 4 | 2026-06-01 | Gestão de Citações e BibTeX | 9.0/10 |
-| Night 5 | 2026-06-02 | Cloud Architecture + Production ML + LLMOps | 9.1/10 |
-| Night 6 | — | Benchmark de Dissertação (Cap. 2 IST, ~800 palavras) | — |
-| Night 7 | — | Síntese Final e Actualização do SKILL | — |
+## Highlights
+- **Doctor:** Template LaTeX IST `ekspek/ist-thesis` identificado; padrões de escrita EIC IST extraídos de 2 papers reais; abstract IST = 150-250 palavras, estrutura problema+solução+resultados
+- **Hacker:** 28M credenciais leaked em 2025 (Snyk); ggshield adicionou hooks Claude Code (Mar 2026); Gitleaks+TruffleHog = estratégia recomendada
+- **Rider:** AutoGen em manutenção (Microsoft Agent Framework v1.0 GA Abril 2026); LangGraph supera CrewAI em stars; ruflo/ccswarm como padrões Claude-nativos
 
 ---
 
@@ -65,7 +33,8 @@
 | 2026-06-01 23h | Night 4 | Gestão de Citações e BibTeX | Doctor | 9.0/10 |
 | 2026-06-02 manhã | Manhã | Neural Architecture + VLMs + OWASP 2025 + DAG Orchestration | Doctor, Hacker, Rider | — |
 | 2026-06-02 noite | Night 5 | Cloud Architecture + Production ML + LLMOps | Doctor | 9.1/10 |
+| 2026-06-03 manhã | Manhã | Privacy-preserving ML + Accelerat.AI IST + Secrets Scanning + Agent Frameworks 2026 | Doctor, Hacker, Rider | — |
 
 ---
 
-*Relatório completo: training_reports/night_5.md*
+*Relatório anterior: training_reports/night_5.md*
