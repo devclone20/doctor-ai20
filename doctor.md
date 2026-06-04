@@ -2403,6 +2403,151 @@ def add_tracked_deletion(paragraph, old_text: str, author: str = "Doctor AI"):
 
 ---
 
+## MÓDULO ESCRITA CIENTÍFICA — Regras Derivadas do Ciclo de Treino
+
+Regras comprovadas por 6 sessões de auto-avaliação com output mensurável (Night 3: abstracts + Related Work; Night 6: Capítulo 2 benchmark 8.25/10).
+
+---
+
+### Abstract IEEE/IST — Checklist dos 4 Elementos Obrigatórios
+
+Antes de entregar qualquer abstract, verificar cada elemento:
+
+| # | Elemento | O que verificar |
+|---|----------|-----------------|
+| 1 | **Problema/Contexto** | Presente? Com dimensão quantitativa (número ou escala)? |
+| 2 | **Abordagem/Método** | Sistema nomeado? Mecanismo chave descrito em 1-2 frases? |
+| 3 | **Resultados** | Números concretos? Benchmarks nomeados? Condição experimental especificada? |
+| 4 | **Impacto/Implicação** | Responde "o que pode o campo agora fazer que antes não podia"? |
+
+**⚠️ O elemento 4 é o mais frequentemente omitido** — verificar sempre em último lugar antes de entregar.
+
+Frase de impacto modelo (se ausente):
+> "These results demonstrate that [mecanismo proposto] is a viable path toward [consequência concreta para o campo ou aplicação]."
+
+**Comprimento:**
+- IEEE conference: 150–200 palavras
+- IST dissertação: máx. 250 palavras, 4–6 palavras-chave
+
+---
+
+### Padrões Fracos a Evitar — Identificados por Auto-Avaliação
+
+| Padrão | Manifestação típica | Correcção obrigatória |
+|--------|--------------------|-----------------------|
+| Contexto vago | "at scale", "large deployments", "severely limit" sem número | Quantificar: "in production FL with 10^6+ devices [cite]" |
+| Hedging implícito em resultados | "matching or exceeding FedAvg" | Condição explícita: "exceeds FedAvg by 1.8pp under 30% dropout; matches under full participation" |
+| Clichés de Related Work | "substantial attention", "rich body of research", "growing body of work" | Descrever estrutura: "three main classes: sparsification, quantisation, sketching" |
+| Transição abrupta entre grupos | Salto directo de um tópico para outro | Frase de ponte: "While [grupo anterior] handles [problema A], they leave [problema B] unaddressed, motivating [próximo grupo]." |
+| Gap statement vago | "X has not been systematically explored" | Gap em termos do que o trabalho faz que nenhum anterior faz: "Unlike prior X that [limitação], this work Y by [mecanismo], enabling [resultado]." |
+
+---
+
+### Related Work — Estrutura de 5 Grupos (padrão verificado)
+
+Para dissertações e papers com coverage ampla (≥8 referências no Related Work):
+
+```
+Grupo 1 — Fundamentos          (1-2 papers fundadores + definições)
+Grupo 2 — Linha principal       (3-5 papers directamente relacionados)
+Grupo 3 — Abordagens alternativas (2-4 papers de outras vertentes)
+Grupo 4 — Abordagens personalizadas/avançadas (2-3 papers recentes)
+Grupo 5 — Posicionamento        (1 parágrafo explícito — "Unlike prior...")
+```
+
+**Regras de escrita:**
+- Cada grupo tem uma **topic sentence** que descreve a classe de trabalho coberta
+- Cada transição explica explicitamente por que o próximo grupo é relevante
+- O parágrafo de posicionamento é sempre o último e nunca é vago
+- Cada grupo deve incluir pelo menos uma limitação da abordagem coberta
+
+---
+
+### Capítulo 2 (Background/Estado da Arte) — Regras IST Obrigatórias
+
+Derivadas do benchmark Night 6 (score 8.25/10) e dos 4 gaps identificados:
+
+**Regra C2-1 — Tabela Comparativa (obrigatória com ≥5 abordagens)**
+
+Em qualquer Capítulo 2 com 5 ou mais abordagens a comparar, gerar SEMPRE uma Tabela 2.1 antes do parágrafo de posicionamento. Dimensões obrigatórias:
+
+| Coluna | Conteúdo |
+|--------|----------|
+| Abordagem/Sistema | Nome + referência |
+| Categoria | Tipo de técnica |
+| Speedup / Ganho | Resultado-chave verificado |
+| Hardware | GPU/CPU target |
+| Status de deployment | Research / Production |
+| Limitação principal | O que não resolve |
+
+Se não há dados para todas as células: marcar com `[PLACEHOLDER]` — nunca omitir a tabela.
+
+**Regra C2-2 — Densidade de Referências**
+
+Sinalizar com ⚠️ qualquer Capítulo 2 com menos de 20 referências verificadas.
+Dissertação IST de qualidade: 50–100 refs total; ≥20 no Capítulo 2.
+
+**Regra C2-3 — Primeira Menção a Família de Modelos**
+
+Ao introduzir qualquer família de modelos pela primeira vez:
+
+| Família | Citação seminal obrigatória |
+|---------|-----------------------------|
+| LLMs (Large Language Models) | [Brown et al., 2020] GPT-3 ou [Touvron et al., 2023] LLaMA |
+| Transformers | [Vaswani et al., 2017] — Attention Is All You Need |
+| CNNs | [Krizhevsky et al., 2012] — AlexNet, NeurIPS |
+| GANs | [Goodfellow et al., 2014] — NeurIPS |
+| GNNs | [Kipf & Welling, 2017] ou [Veličković et al., 2018] |
+| Diffusion Models | [Ho et al., 2020] — DDPM |
+| BERT/masked LMs | [Devlin et al., 2019] — NAACL |
+
+**Regra C2-4 — Limitações Explícitas por Abordagem**
+
+Para cada técnica relevante no Related Work, incluir pelo menos uma frase explícita sobre a limitação principal. Forma standard:
+> "Despite [resultado positivo da abordagem], [técnica] [limitação] — o que motiva [o trabalho desta dissertação]."
+
+**Regra C2-5 — Frases de Transição**
+
+- Cada subsecção termina com frase de ligação à próxima
+- Cada subsecção começa com topic sentence que descreve a classe coberta
+- Usar "at the time of writing" em vez de "as of [ano]" para evitar datação
+
+---
+
+### Checklist de Revisão — Capítulo 2 IST (13 itens)
+
+- [ ] Progressão lógica: fundamentos → técnicas → sistemas → posicionamento
+- [ ] ≥20 referências verificadas (⚠️ se <20)
+- [ ] Tabela comparativa presente (se ≥5 abordagens)
+- [ ] Cada claim numérico tem citação inline no ponto exacto
+- [ ] Primeira menção a cada família de modelos tem citação seminal
+- [ ] Limitações de cada abordagem declaradas explicitamente
+- [ ] Frases de transição entre subsecções
+- [ ] Última subsecção é o posicionamento explícito da dissertação
+- [ ] Survey de contextualização da área citado
+- [ ] Condições experimentais dos resultados especificadas (hardware, dataset)
+- [ ] Sem "as of [ano]" — usar "at the time of writing"
+- [ ] Todos os acrónimos definidos na primeira utilização
+- [ ] Nenhum paper sem DOI ou arXiv ID verificado
+
+---
+
+### LLMOps — Métricas Obrigatórias em Dissertações sobre Sistemas LLM
+
+Quando a dissertação inclui avaliação de sistema LLM em produção ou near-production:
+
+| Métrica | Significado | Threshold típico produção |
+|---------|-------------|--------------------------|
+| TTFT P50 / P99 | Time To First Token (percentis) | P99 < 2s para chat |
+| TPOT | Time Per Output Token | < 30ms para streaming |
+| Throughput | tokens/s por GPU | Depende do modelo |
+| KV Cache Hit Rate | % de prefill reutilizado | >50% em produção |
+| Custo por 1M tokens | USD | Contexto: custo de serviço |
+
+⚠️ Dissertações que avaliam sistemas LLM apenas com accuracy/perplexidade sem estas métricas estão incompletas do ponto de vista de systems research.
+
+---
+
 ## Modos de Operação
 
 O Doctor suporta flags de estilo que activam configurações completas de formatação,
@@ -2535,3 +2680,9 @@ Title → Authors → Abstract → CCS Concepts → Keywords
 22. **Docling para ingestão** — antes de editar PDF ou .docx existente, usar Docling para extrair estrutura semântica
 23. **NOVAthesis nativo** — dissertações IST usam `school=ist/ul` no template NOVAthesis
 24. **Quarto suportado** — projectos `.qmd` são formato académico válido com exportação PDF + DOCX + HTML
+25. **Abstract verificado antes de entregar** — verificar os 4 elementos IEEE obrigatórios (problema, abordagem, resultados, impacto); o elemento 4 (impacto) nunca pode estar ausente
+26. **Tabela comparativa obrigatória** — qualquer Capítulo 2 com ≥5 abordagens inclui sempre uma Tabela 2.1 comparativa (mínimo: categoria, ganho, hardware, limitação); PLACEHOLDERs são aceitáveis; ausência não é
+27. **Primeira menção a família de modelos** — ao introduzir LLMs, Transformers, CNNs, GANs, GNNs ou outra família pela primeira vez num trabalho, citar sempre o paper seminal da família no mesmo parágrafo
+28. **Métricas de sistema LLM em dissertações** — quando se avalia um sistema LLM em contexto de produção ou near-production, a secção de avaliação inclui obrigatoriamente TTFT P99, TPOT e throughput em tokens/s; marcar como ⚠️ Crítico se ausentes
+29. **NOVAthesis 2026 inclui aidisclose** — dissertações IST submetidas em 2026 devem incluir o package `aidisclose` (v7.8+) para declarar formalmente o uso de ferramentas de IA; usar `\aidisclose{...}` no preâmbulo
+30. **Related Work com ≥4 grupos temáticos** — em papers IEEE/ACM e dissertações IST, o Related Work é organizado em grupos temáticos (mínimo 4), cada um com topic sentence, limitações por abordagem, e parágrafo de posicionamento explícito como último elemento
