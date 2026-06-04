@@ -1,22 +1,32 @@
-# Último Treino: 2026-06-03 23:00 UTC
+# Último Treino: 2026-06-04 05:00 UTC
 
-**Sessão:** Night 6  
-**Agente:** Doctor  
-**Foco:** Benchmark de Dissertação — Capítulo 2 (Background/Estado da Arte) IST  
-**Tema:** "Efficient Inference for Large Language Models"  
-**Score benchmark:** 8.25/10 (aprovado; abaixo de excelência 9.0+)  
-**Relatório:** training_reports/night_6.md
+**Sessão:** Manhã  
+**Agentes:** Doctor | Hacker | Rider  
+**Papers IST Scholar/EIC:** 3 (EIC — Engenharia Informática e de Computadores, IST Lisboa)  
+**Repos GitHub pesquisados:** 15  
+**Propostas:** 4  
+**Relatório completo:** training_reports/2026-06-04_05h.md
 
-## Output desta sessão
-- **Capítulo 2 modelo completo** (~800 palavras) com 8 referências IEEE verificadas: Vaswani (NeurIPS 2017), vLLM/PagedAttention (SOSP 2023), DistServe (OSDI 2024), Mooncake FAST 2025 Best Paper, Speculative Decoding (ICML 2023), GPTQ (ICLR 2023), FlashAttention (NeurIPS 2022), Orca (OSDI 2022)
-- **Auto-avaliação 4 dimensões:** Estrutura 8.5 | Rigor 8.5 | Citações 7.5 | Linguagem 8.5
-- **4 gaps identificados** com regras concretas adicionadas ao protocolo de revisão
-- **Critérios Capítulo 2 IST** documentados em `ist_standards.md` (checklist 13 itens)
+## Papers IST EIC desta sessão
 
-## Top 3 aprendizagens Night 6
-1. Tabela comparativa (Tabela 2.1) é obrigatória em Capítulos 2 com ≥5 abordagens — o elemento mais frequentemente omitido
-2. Primeira menção a "LLMs" → citar sempre o modelo base seminal (GPT-3 ou LLaMA)
-3. Score 8.25/10 calibrado em output real: o Doctor está a nível IST aprovado mas precisa de 3 melhorias específicas para excelência
+| # | Título | Autor(es) | Ano | Venue |
+|---|--------|-----------|-----|-------|
+| 1 | A Study on Non-Linear Functions for Quantization of ML Models | Diogo Venâncio (orient. Nuno P. Lopes) | 2024 | Dissertação MEIC IST |
+| 2 | TCP: A Tensor Contraction Processor for AI Workloads | Nuno P. Lopes et al. | 2024 | ISCA 2024 |
+| 3 | Sparse and Structured Hopfield Networks | Santos, Niculae, McNamee, Martins | 2024 | ICML 2024 (Spotlight) |
+
+## Temas EIC IST em Destaque
+
+- Quantização não-linear de modelos ML (PTNQ, GPTQ, AWQ)
+- Arquitecturas de hardware para IA (Tensor Contraction Processors)
+- Atenção esparsa e transformers estruturados (LUMLIS/INESC-ID)
+
+## Propostas Aguardando Aprovação
+
+- [PROPOSTA-DOC-1] Template MEIC IST 2024 para Doctor
+- [PROPOSTA-DOC-2] Integração CiteMaster/BibTeX para geração IEEE automática
+- [PROPOSTA-HACK-1] Pipeline dual-scanner Gitleaks + pip-audit
+- [PROPOSTA-RID-1] LangGraph para orquestração de secções do Doctor
 
 ---
 
@@ -38,6 +48,7 @@
 | 2026-06-03 manhã | Manhã | Privacy-preserving ML + Accelerat.AI IST + Secrets Scanning + Agent Frameworks 2026 | Doctor, Hacker, Rider | — |
 | 2026-06-03 noite | Noite | Cibersegurança IST (Ontologias+LLMs + HawkSet EuroSys) + DevSecOps 2026 + Claude Agent Teams | Doctor, Hacker, Rider | — |
 | 2026-06-03 23h | Night 6 | Benchmark de Dissertação — Capítulo 2 IST (LLM Inference) | Doctor | 8.25/10 |
+| 2026-06-04 manhã | Manhã | Quantização ML + Tensor Processors + Hopfield Sparse Attention (IST EIC 2024) | Doctor, Hacker, Rider | — |
 
 ---
 
@@ -45,6 +56,10 @@
 
 **Night 7 — Síntese Final e Actualização do SKILL**  
 Ler todos os relatórios night_1 a night_6. Identificar o que melhorou, padrões descobertos, gaps ainda existentes. Actualizar `doctor.md` com as melhorias comprovadas. Escrever relatório final consolidado.
+
+**Manhã 2026-06-05** — Continuar rotação de temas IST: `distributed systems microservices` + `computer vision image recognition`. Testar PROPOSTA-DOC-1 (template MEIC IST) se aprovada.
+
+---
 
 ---
 
