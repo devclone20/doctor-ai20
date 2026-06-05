@@ -1,27 +1,32 @@
-# Último Treino: 2026-06-05 05:00 UTC
+# Último Treino: 2026-06-05 19:00 UTC
 
-**Sessão:** Manhã  
+**Sessão:** Noite  
 **Agentes:** Doctor | Hacker | Rider  
-**Papers IST Scholar (EIC — Engenharia Informática e Computadores):** 2  
-- Long-Context Generalization with Sparse Attention (ASEntmax) — ICLR 2026 — Vasylenko, Pitorro, Martins, Treviso (IST/IT Lisboa)  
-- LaTIM: Measuring Latent Token-to-Token Interactions in Mamba Models — ACL 2025 — Pitorro, Treviso (IT Lisboa/IST)  
+**Papers IST Scholar (EIC — Engenharia Informática e de Computadores):** 2  
+- AnyTEE: An Open and Interoperable Software Defined TEE Framework — IEEE Access 2025 — Cerdeira, Martins, **N. Santos** (IST/INESC-ID), Pinto
+- Trusted AI Agents in the Cloud — arXiv:2512.05951 (Dez 2025) — **Nuno Santos** (IST/INESC-ID) + TU Munich
 
-**Repos GitHub pesquisados:** 16  
-**Insights cross-training:** 4  
-**Propostas aguardando aprovação:** 3 (DOC-1, DOC-2, RID-1)  
-**Relatório completo:** training_reports/2026-06-05_05h.md
+**Tema IST:** Cibersegurança — Trusted Execution Environments (TEE) + Trusted AI Agents  
+**Deep-dive:** Doctor (4 propostas abertas)  
+**Repos GitHub pesquisados:** 15  
+**Insights cross-training:** 5  
+**Propostas novas:** 3 (DOC-3, DOC-4, RID-2)  
+**Relatório completo:** training_reports/2026-06-05_19h.md
 
 ---
 
-## Propostas acumuladas (histórico + esta sessão)
+## Propostas acumuladas (histórico completo)
 
 | ID | Agente | Título | Status |
 |----|--------|--------|--------|
 | DOC-1 (night_7) | Doctor | Regras Absolutas 25-30 (6 novas) | ⏳ Aguarda |
 | DOC-2 (night_7) | Doctor | MÓDULO ESCRITA CIENTÍFICA | ⏳ Aguarda |
-| DOC-1 (05-06 manhã) | Doctor | Regra segurança de código (var. ambiente) | ⏳ Nova |
-| DOC-2 (05-06 manhã) | Doctor | Posicionamento Related Work por venue | ⏳ Nova |
-| RID-1 (05-06 manhã) | Rider | Dissertation DAG para capítulos MEIC IST | ⏳ Nova |
+| DOC-1 (05-06 manhã) | Doctor | Regra segurança de código (var. ambiente) | ⏳ Aguarda |
+| DOC-2 (05-06 manhã) | Doctor | Posicionamento Related Work por venue | ⏳ Aguarda |
+| RID-1 (05-06 manhã) | Rider | Dissertation DAG para capítulos MEIC IST | ⏳ Aguarda |
+| DOC-3 (05-06 noite) | Doctor | Regra segurança código TEE (attestation keys) | ⏳ Nova |
+| DOC-4 (05-06 noite) | Doctor | Threat Model obrigatório dissertações segurança IST | ⏳ Nova |
+| RID-2 (05-06 noite) | Rider | Omega Supervisor Agent pattern para Rider | ⏳ Nova |
 
 ---
 
@@ -43,8 +48,9 @@
 | 2026-06-03 noite | Night 6 | Benchmark de Dissertação — Capítulo 2 IST | 8.25/10 |
 | 2026-06-04 manhã | Manhã | Quantização ML + Tensor Processors + Sparse Attention | — |
 | 2026-06-04 noite | Night 7 | Síntese Final + Actualização doctor.md | 8.5/10 |
-| **2026-06-05 manhã** | **Manhã** | **ASEntmax (ICLR 2026) + LaTIM (ACL 2025) + 16 repos** | **—** |
+| 2026-06-05 manhã | Manhã | ASEntmax (ICLR 2026) + LaTIM (ACL 2025) — NLP/Transformers | — |
+| **2026-06-05 noite** | **Noite** | **TEE + Confidential Computing + AI Agent Security** | **—** |
 
 ---
 
-*Próxima sessão sugerida: 2026-06-05 19h — temas: federated learning privacy, kubernetes orchestration*
+*Próxima sessão sugerida: 2026-06-06 05h — temas: federated learning privacy differential privacy, kubernetes MLOps, IoT edge computing AI*
