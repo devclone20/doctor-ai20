@@ -1,17 +1,22 @@
-# Último Treino: 2026-06-05 19:00 UTC
+# Último Treino: 2026-06-05 23:00 UTC
 
-**Sessão:** Noite  
-**Agentes:** Doctor | Hacker | Rider  
-**Papers IST Scholar (EIC — Engenharia Informática e de Computadores):** 2  
-- AnyTEE: An Open and Interoperable Software Defined TEE Framework — IEEE Access 2025 — Cerdeira, Martins, **N. Santos** (IST/INESC-ID), Pinto
-- Trusted AI Agents in the Cloud — arXiv:2512.05951 (Dez 2025) — **Nuno Santos** (IST/INESC-ID) + TU Munich
+**Sessão:** Night 8 (Ciclo 2, Night 1) — auto-melhoria nocturna  
+**Agente:** Doctor  
+**Foco:** IST Standards + Docling 2026 + Introdução IST modelo (KD for On-Device LLMs)
 
-**Tema IST:** Cibersegurança — Trusted Execution Environments (TEE) + Trusted AI Agents  
-**Deep-dive:** Doctor (4 propostas abertas)  
-**Repos GitHub pesquisados:** 15  
-**Insights cross-training:** 5  
-**Propostas novas:** 3 (DOC-3, DOC-4, RID-2)  
-**Relatório completo:** training_reports/2026-06-05_19h.md
+**Descobertas principais:**
+- NOVAthesis v7.10.7 (2026-03-25) — versão mais recente, patches de locale PT/EN
+- Granite-Docling-258M — VLM end-to-end (Granite 165M + SigLIP2), DocTags output, ICCV 2025
+- Heron layout model — RT-DETRv2, 78% mAP, 28ms/image A100 (+21% vs. baseline)
+- IST Guia Dissertação v13 (Janeiro 2026) — confirmado, conteúdo não acessível sem auth IST
+
+**Score Introdução IST:** 9.75/10 (vs. 9.3/10 no Ciclo 1 Night 1, +0.45)  
+**Score sessão:** 8.7/10  
+**Relatório completo:** training_reports/night_8.md
+
+---
+
+*[Sessão anterior — 2026-06-05 19:00 UTC — TEE + Confidential Computing: training_reports/2026-06-05_19h.md]*
 
 ---
 
@@ -49,7 +54,8 @@
 | 2026-06-04 manhã | Manhã | Quantização ML + Tensor Processors + Sparse Attention | — |
 | 2026-06-04 noite | Night 7 | Síntese Final + Actualização doctor.md | 8.5/10 |
 | 2026-06-05 manhã | Manhã | ASEntmax (ICLR 2026) + LaTIM (ACL 2025) — NLP/Transformers | — |
-| **2026-06-05 noite** | **Noite** | **TEE + Confidential Computing + AI Agent Security** | **—** |
+| 2026-06-05 19h | Noite | TEE + Confidential Computing + AI Agent Security | — |
+| **2026-06-05 23h** | **Night 8 (C2N1)** | **NOVAthesis v7.10.7 + Docling 2026 + KD Intro IST** | **8.7/10** |
 
 ---
 

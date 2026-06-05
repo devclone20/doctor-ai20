@@ -125,7 +125,7 @@ Existem dois templates LaTeX distintos para dissertações IST:
   - Citações IEEE com `biblatex` + `biber`
 
 ### Template B — NOVAthesis (multi-institucional, recomendado)
-- **Versão:** v7.10.1 (2026-02-10)
+- **Versão:** v7.10.7 (2026-03-25) — última versão estável confirmada
 - **Autor:** Prof. João Lourenço (FCT-NOVA)
 - **Engine:** LuaLaTeX (suporta também pdfLaTeX/XeLaTeX)
 - **Disponível:** GitHub (joaomlourenco/novathesis) + Overleaf
@@ -144,23 +144,33 @@ Existem dois templates LaTeX distintos para dissertações IST:
 
 | Versão | Data | Novidade |
 |--------|------|----------|
-| v7.10.1 | 2026-02-10 | Estabilidade ("Let's make it work") |
-| v7.10.0 | 2026-02-04 | AI Disclosure Statement (`aidisclose`) + suporte CJK |
+| v7.10.7 | 2026-03-25 | Patch: correcção de separadores locale PT/EN (uminho-defaults.ldf) |
+| v7.10.3 | 2026-03-02 | Patch de estabilidade (confirmado via commit history) |
+| v7.10.1 | 2026-02-10 | Estabilidade geral ("Let's make it work") |
+| v7.10.0 | 2026-02-04 | AI Disclosure Statement (`aidisclose`) + suporte CJK (ZH Simplified/Traditional) + IPL/ISEL |
 | v7.8+ | 2025 | Migração para package `geometry` para layout de página |
 | v7.6+ | 2025 | 17 ícones SDG (Sustainable Development Goals) |
 
-### Package `aidisclose` — IMPORTANTE para 2026
-A partir de 2026, universidades portuguesas (incluindo IST) exigem declaração formal do uso de IA na dissertação. O NOVAthesis v7.8+ inclui o package `aidisclose` para este fim:
+### Package `aidisclose` / `aidisclose2` — OBRIGATÓRIO em 2026
+A partir de 2026, universidades portuguesas (incluindo IST) exigem declaração formal do uso de IA na dissertação. O NOVAthesis v7.8+ inclui o package `aidisclose`/`aidisclose2` para este fim:
 ```latex
 % No preâmbulo — declarar quais ferramentas de IA foram usadas
 \aiToolUsed{GitHub Copilot}{code completion in Chapter 4}
 \aiToolUsed{ChatGPT}{grammar checking of English text}
+\aiToolUsed{Claude}{literature review assistance in Chapter 2}
 ```
+**Nota:** A versão `aidisclose2` (introduzida em v7.10.0) unifica a gestão de declarações de IA em múltiplas línguas.
+
+### Guia de Preparação da Dissertação IST — v13 (Janeiro 2026)
+- **Versão:** 13 (Janeiro 2026) — versão mais recente, disponível na Direcção Académica IST
+- **Acesso:** FenixEdu platform (fenix.tecnico.ulisboa.pt → Direcção Académica → Dissertações)
+- **Nota:** As templates LaTeX disponíveis em Overleaf (IST-UL v5.0 e NOVAthesis v7.10+) estão conformes com as normas do Guia v13.
 
 ### Recomendação para alunos IST
 - **Para conformidade máxima:** IST-UL v5.0 (template do próprio IST)
-- **Para funcionalidades máximas:** NOVAthesis v7.10+ com `school=ul/ist`
+- **Para funcionalidades máximas:** NOVAthesis v7.10.7 com `school=ul/ist`
 - **Ambos usam:** LuaLaTeX + Biber + BibLaTeX (estilo IEEE)
+- **Obrigatório em 2026:** Incluir declaração de uso de IA via `aidisclose2`
 
 ---
 
@@ -288,22 +298,32 @@ Com base na auto-avaliação da sessão de treino Night 1, os critérios para av
 
 ## Docling — Ingestão Estrutural de PDFs Académicos
 
-**Docling** (IBM Research, DS4SD) é a ferramenta de referência para processar PDFs académicos em 2025/2026.
+**Docling** (IBM Research / Linux Foundation AAIF) é a ferramenta de referência para processar PDFs académicos em 2025/2026. Doado ao Linux Foundation Agentic AI Foundation (AAIF) em 2026.
 
 - **Paper:** arXiv:2501.17887 — "Docling: An Efficient Open-Source Toolkit for AI-driven Document Conversion" (Jan 2025)
 - **Technical Report:** arXiv:2408.09869 (Ago 2024, v4)
-- **Stars:** 37,000+ (cresceu de ~14k — 2.6× em poucos meses)
+- **Stars:** 37,000+ (cresceu de ~14k em Maio 2026 — continuando a crescer)
 - **Licença:** Apache 2.0
 
-### Modelos AI core
+### Modelos AI core (estado em 2026)
 
-| Modelo | Função |
-|--------|---------|
-| DocLayNet | Layout analysis — detecta texto, tabelas, figuras, títulos, notas de rodapé |
-| TableFormer | Table structure recognition — células, cabeçalhos, merged cells |
-| Granite-Docling (Jan 2026) | Modelo end-to-end: backbone Granite 3 + SigLIP2 visual encoder |
+| Modelo | Função | Detalhes |
+|--------|---------|----------|
+| DocLayNet | Layout analysis (legado) | Detecta texto, tabelas, figuras, títulos, notas de rodapé |
+| TableFormer | Table structure recognition | Células, cabeçalhos, merged cells |
+| **Heron** (default desde Dez 2025) | Layout analysis de alta performance | RT-DETRv2, 78% mAP, 28ms/image (A100); +20.6–23.9% mAP vs. baseline anterior |
+| **Granite-Docling-258M** (Jan 2026) | End-to-end VLM | Granite 165M LLM + SigLIP2 visual encoder; saída em DocTags; aceite em ICCV 2025 (arXiv:2503.11576) |
 
-### Uso do Doctor — workflow recomendado
+### DocTags — Novo formato de output (2026)
+
+**DocTags** é o formato de markup universal desenvolvido pelo IBM Research para representação estruturada de documentos. Introduzido com o SmolDocling/Granite-Docling pipeline, aceite em ICCV 2025.
+
+- Captura **todos os elementos** de página: tabelas, equações, figuras, código, rodapés, captions
+- Preserva **relações contextuais** entre elementos e a sua localização no layout
+- Optimizado para **consumo por LLMs** (legível e convertível para Markdown/JSON/HTML)
+- Separa **conteúdo de layout** — melhora fidelidade em documentos com layouts complexos
+
+**Exemplo de pipeline com DocTags:**
 ```python
 from docling.document_converter import DocumentConverter
 
@@ -311,20 +331,34 @@ converter = DocumentConverter()
 result = converter.convert("dissertacao.pdf")
 
 doc = result.document
-# Export estruturado
-markdown = doc.export_to_markdown()        # Para edição
+# Export para formatos diferentes
+markdown = doc.export_to_markdown()        # Para edição/leitura humana
 json_doc = doc.export_to_dict()           # Para processamento programático
+doctags = doc.export_to_doctags()         # Para RAG/LLM pipeline (2026)
+
+# Elementos estruturados
 sections = json_doc["body"]
 tables = [e for e in sections if e["type"] == "table"]
 references = [e for e in sections if e["type"] == "reference"]
+equations = [e for e in sections if e["type"] == "equation"]
 ```
+
+### Papers de referência Docling
+
+| Paper | arXiv | Venue | Relevância |
+|-------|-------|-------|-----------|
+| Docling: An Efficient Open-Source Toolkit | 2501.17887 | Jan 2025 | Paper principal |
+| Docling Technical Report | 2408.09869 | Ago 2024 | Pipeline técnico |
+| Advanced Layout Analysis Models for Docling (Heron) | 2509.11720 | Set 2025 | Heron RT-DETRv2 |
+| SmolDocling / Granite-Docling (DocTags) | 2503.11576 | Mar 2025 | DocTags + ICCV 2025 |
 
 ### Capacidades para documentos académicos
 - Preserva hierarquia de secções (H1/H2/H3)
 - Extrai referências como entidades estruturadas
-- Reconhece equações (como imagens ou via OCR especializado)
+- Reconhece equações inline e block (como imagens ou via DocTags)
 - Ordena blocos por reading order (não por posição geométrica bruta)
 - Integra com LangChain e LlamaIndex para pipelines RAG
 - Execução 100% local (compatível com ambientes air-gapped)
+- **Novo 2026:** Pipeline OpenShift Operator (Red Hat) para deployment enterprise
 
-*Fonte: Night 1 training (2026-05-29)*
+*Fontes: Night 1 training (2026-05-29), Cycle 2 Night 1 (2026-06-05)*
