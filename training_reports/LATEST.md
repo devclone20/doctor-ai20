@@ -1,17 +1,16 @@
-# Último Treino: 2026-06-05 19:00 UTC
+# Último Treino: 2026-06-06 05:00 UTC
 
-**Sessão:** Noite  
-**Agentes:** Doctor | Hacker | Rider  
-**Papers IST Scholar (EIC — Engenharia Informática e de Computadores):** 2  
-- AnyTEE: An Open and Interoperable Software Defined TEE Framework — IEEE Access 2025 — Cerdeira, Martins, **N. Santos** (IST/INESC-ID), Pinto
-- Trusted AI Agents in the Cloud — arXiv:2512.05951 (Dez 2025) — **Nuno Santos** (IST/INESC-ID) + TU Munich
+**Sessão:** Manhã
+**Agentes:** Doctor | Hacker | Rider
+**Papers IST Scholar (EIC — Engenharia Informática e de Computadores):** 2
+- DE-COP: Detecting Copyrighted Content in Language Models Training Data — ICML 2024 — André V. Duarte, **Arlindo L. Oliveira** (IST/INESC-ID), Xuandong Zhao, Lei Li
+- RECAP: Reproducing Copyrighted Data from LLMs Training with an Agentic Pipeline — arXiv 2510.25941 (2025) — André V. Duarte, **Arlindo L. Oliveira** (IST/INESC-ID) + CMU
 
-**Tema IST:** Cibersegurança — Trusted Execution Environments (TEE) + Trusted AI Agents  
-**Deep-dive:** Doctor (4 propostas abertas)  
-**Repos GitHub pesquisados:** 15  
-**Insights cross-training:** 5  
-**Propostas novas:** 3 (DOC-3, DOC-4, RID-2)  
-**Relatório completo:** training_reports/2026-06-05_19h.md
+**Tema IST:** LLM Security — Copyright Detection + Agentic Extraction Pipelines
+**Repos GitHub pesquisados:** 14
+**Insights cross-training:** 4
+**Propostas novas:** 3 (DOC-1, HACK-1, RID-1 desta sessão)
+**Relatório completo:** training_reports/2026-06-06_05h.md
 
 ---
 
@@ -24,9 +23,12 @@
 | DOC-1 (05-06 manhã) | Doctor | Regra segurança de código (var. ambiente) | ⏳ Aguarda |
 | DOC-2 (05-06 manhã) | Doctor | Posicionamento Related Work por venue | ⏳ Aguarda |
 | RID-1 (05-06 manhã) | Rider | Dissertation DAG para capítulos MEIC IST | ⏳ Aguarda |
-| DOC-3 (05-06 noite) | Doctor | Regra segurança código TEE (attestation keys) | ⏳ Nova |
-| DOC-4 (05-06 noite) | Doctor | Threat Model obrigatório dissertações segurança IST | ⏳ Nova |
-| RID-2 (05-06 noite) | Rider | Omega Supervisor Agent pattern para Rider | ⏳ Nova |
+| DOC-3 (05-06 noite) | Doctor | Regra segurança código TEE (attestation keys) | ⏳ Aguarda |
+| DOC-4 (05-06 noite) | Doctor | Threat Model obrigatório dissertações segurança IST | ⏳ Aguarda |
+| RID-2 (05-06 noite) | Rider | Omega Supervisor Agent pattern para Rider | ⏳ Aguarda |
+| **DOC-1 (06-06 manhã)** | **Doctor** | **Template estrutura ICML/IST (DE-COP pattern)** | ⏳ Nova |
+| **HACK-1 (06-06 manhã)** | **Hacker** | **Stack segurança 2025: OWASP Top 10 2025 + pip-audit + Gitleaks/TruffleHog** | ⏳ Nova |
+| **RID-1 (06-06 manhã)** | **Rider** | **Actualizar frameworks: LangGraph > CrewAI, AutoGen deprecated → MS Agent Framework** | ⏳ Nova |
 
 ---
 
@@ -49,8 +51,9 @@
 | 2026-06-04 manhã | Manhã | Quantização ML + Tensor Processors + Sparse Attention | — |
 | 2026-06-04 noite | Night 7 | Síntese Final + Actualização doctor.md | 8.5/10 |
 | 2026-06-05 manhã | Manhã | ASEntmax (ICLR 2026) + LaTIM (ACL 2025) — NLP/Transformers | — |
-| **2026-06-05 noite** | **Noite** | **TEE + Confidential Computing + AI Agent Security** | **—** |
+| 2026-06-05 noite | Noite | TEE + Confidential Computing + AI Agent Security | — |
+| **2026-06-06 manhã** | **Manhã** | **LLM Security + Copyright Detection (DE-COP/RECAP IST ICML 2024)** | **—** |
 
 ---
 
-*Próxima sessão sugerida: 2026-06-06 05h — temas: federated learning privacy differential privacy, kubernetes MLOps, IoT edge computing AI*
+*Próxima sessão sugerida: 2026-06-06 19h — temas: IoT edge computing, kubernetes MLOps, differential privacy*
