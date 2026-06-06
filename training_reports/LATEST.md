@@ -1,17 +1,13 @@
-# Último Treino: 2026-06-06 19:00 UTC
+# Último Treino: 2026-06-07 05:00 UTC
 
-**Sessão:** Noite
-**Agentes:** Doctor | Hacker | Rider
-**Papers IST Scholar (EIC — Engenharia Informática e de Computadores):** 2
-- Peregrine: ML-based Malicious Traffic Detection for Terabit Networks — arXiv 2403.18788 (2024) — João Romeiras Amado, Miguel Correia, Fernando M. V. Ramos (**INESC-ID/IST**)
-- XChainWatcher: Monitoring and Identifying Attacks in Cross-Chain Bridges — Middleware '25 — André Augusto, Rafael Belchior, André Vasconcelos, Miguel Correia (**INESC-ID/IST**)
-
-**Tema IST:** Cybersecurity / Network Security — ML-based Traffic Detection + Cross-Chain Attack Monitoring
-**Deep-dive:** Doctor (7 propostas abertas — máximo acumulado)
-**Repos GitHub pesquisados:** 16
-**Insights cross-training:** 5
-**Propostas novas:** 3 (DOC-1, HACK-1, RID-1 desta sessão)
-**Relatório completo:** training_reports/2026-06-06_19h.md
+**Sessão:** Manhã
+**Agentes:** Doctor (foco)
+**Temas:** MLOps/Kubernetes, Differential Privacy, Distributed Fault Tolerance
+**Proposta aplicada:** PROPOSTA-DOC-1 (06-06 noite) — MÓDULO NETWORKED SYSTEMS SECURITY → doctor.md ✅
+**Ficheiros actualizados:** doctor.md + production_ml.md + cloud_architecture.md
+**Conhecimento novo:** ~650 linhas de wiki (DP-SGD, PATE, Raft, PBFT, KFP v2, KubeRay, KEDA, KServe)
+**Score:** 9.0/10
+**Relatório completo:** training_reports/2026-06-07_05h.md
 
 ---
 
@@ -30,9 +26,9 @@
 | DOC-1 (06-06 manhã) | Doctor | Template estrutura ICML/IST (DE-COP pattern) | ⏳ Aguarda |
 | HACK-1 (06-06 manhã) | Hacker | Stack segurança 2025: OWASP Top 10 2025 + pip-audit + Gitleaks/TruffleHog | ⏳ Aguarda |
 | RID-1 (06-06 manhã) | Rider | Actualizar frameworks: LangGraph > CrewAI, AutoGen deprecated → MS Agent Framework | ⏳ Aguarda |
-| **DOC-1 (06-06 noite)** | **Doctor** | **Knowledge Addition: Networked Systems Security (Peregrine+XChainWatcher+vocab IST)** | ⏳ Nova |
-| **HACK-1 (06-06 noite)** | **Hacker** | **Stack SBOM 2026: pyscan + Grype + GitHub Secret Scanning** | ⏳ Nova |
-| **RID-1 (06-06 noite)** | **Rider** | **metaswarm + ccswarm + open-multi-agent + LangGraph v1.0** | ⏳ Nova |
+| DOC-1 (06-06 noite) | Doctor | Knowledge Addition: Networked Systems Security (Peregrine+XChainWatcher+vocab IST) | ✅ Aplicada 07-06 05h |
+| **HACK-1 (06-06 noite)** | **Hacker** | **Stack SBOM 2026: pyscan + Grype + GitHub Secret Scanning** | ⏳ Aguarda |
+| **RID-1 (06-06 noite)** | **Rider** | **metaswarm + ccswarm + open-multi-agent + LangGraph v1.0** | ⏳ Aguarda |
 
 ---
 
@@ -57,8 +53,9 @@
 | 2026-06-05 manhã | Manhã | ASEntmax (ICLR 2026) + LaTIM (ACL 2025) — NLP/Transformers | — |
 | 2026-06-05 noite | Noite | TEE + Confidential Computing + AI Agent Security | — |
 | 2026-06-06 manhã | Manhã | LLM Security + Copyright Detection (DE-COP/RECAP IST ICML 2024) | — |
-| **2026-06-06 noite** | **Noite** | **Cybersecurity / Network Security — ML Traffic Detection + Cross-Chain Bridges (IST/INESC-ID)** | **—** |
+| 2026-06-06 noite | Noite | Cybersecurity / Network Security — ML Traffic Detection + Cross-Chain Bridges (IST/INESC-ID) | — |
+| **2026-06-07 manhã** | **Manhã** | **MLOps/Kubernetes + Differential Privacy + Distributed Fault Tolerance** | **9.0/10** |
 
 ---
 
-*Próxima sessão sugerida: 2026-06-07 05h — temas: MLOps kubernetes, differential privacy, distributed systems fault tolerance*
+*Próxima sessão sugerida: 2026-06-07 19h — temas: Agent Frameworks 2026 (metaswarm/ccswarm/LangGraph v1.0), aplicação PROPOSTA-DOC-1 (06-06 manhã) Template ICML/IST, papers IST Scholar (área a determinar)*

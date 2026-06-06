@@ -2548,6 +2548,127 @@ Quando a dissertação inclui avaliação de sistema LLM em produção ou near-p
 
 ---
 
+## MÓDULO NETWORKED SYSTEMS SECURITY — EIC IST
+
+*Aplicado em sessão 2026-06-07 05h UTC. Fonte: sessão de treino 2026-06-06 19h, papers IST/INESC-ID verificados.*
+
+---
+
+### Investigadores IST/INESC-ID em Networked Systems Security
+
+| Investigador | Afiliação | Área principal |
+|---|---|---|
+| **Miguel Pupo Correia** | DEI/IST, INESC-ID | Security analytics, intrusion detection, Byzantine fault tolerance, blockchain security |
+| **Fernando M. V. Ramos** | IST, INESC-ID | Software-defined networking, programmable networks, P4, network security |
+| **Rafael Belchior** | IST, INESC-ID | Blockchain interoperability, cross-chain bridges, distributed systems security |
+
+---
+
+### Papers IST de Referência — Networked Systems Security (2024-2025)
+
+**Paper 1 — Peregrine: ML-based Malicious Traffic Detection for Terabit Networks**
+- **Autores:** J. R. Amado, F. Pereira, D. Pissarra, S. Signorello, M. Correia, F. M. V. Ramos — INESC-ID/IST
+- **Venue:** arXiv:2403.18788 (2024); financiado EU ACES + FCT Myriarch
+- **Contribuição:** Primeiro sistema ML para detecção de tráfego malicioso em redes Terabit usando switches commodity (P4), sem ASICs específicos. Resolve o trade-off velocidade/inteligência via arquitectura split-plane: feature computation no data plane (switch P4 a Tbps) + ML inference no control plane. Amostragem *pós*-feature elimina viés de sampling.
+- **Resultados:** Throughput 3 ordens de magnitude superior ao detector mais rápido anterior.
+
+```bibtex
+@article{amado2024peregrine,
+  title   = {Peregrine: {ML}-based Malicious Traffic Detection for Terabit Networks},
+  author  = {Amado, Jo{\~a}o Romeiras and Pereira, Francisco and Pissarra, David and Signorello, Salvatore and Correia, Miguel and Ramos, Fernando M. V.},
+  journal = {arXiv preprint arXiv:2403.18788},
+  year    = {2024}
+}
+```
+
+**Paper 2 — XChainWatcher: Monitoring and Identifying Attacks in Cross-Chain Bridges**
+- **Autores:** A. Augusto, R. Belchior, J. Pfannschmidt, A. Vasconcelos, M. Correia — INESC-ID/IST
+- **Venue:** 26th International Middleware Conference (Middleware '25) — ACM Tier-1 em sistemas distribuídos
+- **Contribuição:** Primeira abordagem logic-driven (Datalog engine) para monitorização de ataques em cross-chain bridges. Sistema modular e extensível: decoder multi-chain → grafo de relações lógicas → motor de regras Datalog. Validado em ataques históricos reais (Ronin Bridge $615M, Wormhole $320M).
+- **Motivação:** $3.2B em perdas desde 2021 por vulnerabilidades em bridges.
+
+```bibtex
+@inproceedings{augusto2025xchainwatcher,
+  title     = {{XChainWatcher}: Monitoring and Identifying Attacks in Cross-Chain Bridges},
+  author    = {Augusto, Andr{\'e} and Belchior, Rafael and Pfannschmidt, Jonas and Vasconcelos, Andr{\'e} and Correia, Miguel},
+  booktitle = {Proceedings of the 26th International Middleware Conference (Middleware '25)},
+  year      = {2025},
+  publisher = {ACM},
+  note      = {arXiv:2410.02029}
+}
+```
+
+---
+
+### Padrão Estrutural IST — Papers de Networked Systems Security (8 secções)
+
+Papers IST/INESC-ID em sistemas de rede seguros seguem invariavelmente:
+
+| # | Secção | Conteúdo canónico |
+|---|--------|-------------------|
+| 1 | **Abstract** | Problema quantificado + solução técnica principal + resultado-chave (≤150 palavras) |
+| 2 | **Introduction** | Ordens de magnitude do problema → gap na literatura → contribuições em bullet points numerados |
+| 3 | **Threat Model / System Model** | Adversário formal + poderes + garantias do sistema (**obrigatório** em papers de segurança) |
+| 4 | **Design / Architecture** | Decomposição em componentes com responsabilidades claras; justificação de constraints de engenharia |
+| 5 | **Implementation** | Tecnologias específicas (P4, Datalog, linguagem usada, infraestrutura) |
+| 6 | **Evaluation** | Datasets reais + ≥2 baselines + métricas quantitativas + ablation study |
+| 7 | **Related Work** | Tabela comparativa ou análise qualitativa estruturada |
+| 8 | **Conclusion** | Limitações explícitas + trabalho futuro concreto (não vago) |
+
+**⚠️ Regra crítica para dissertações de segurança:** Ausência de Threat Model é ⚠️ Crítico. Qualquer paper ou dissertação em Networked Systems Security sem secção de Threat Model está incompleta.
+
+---
+
+### Vocabulário Técnico EIC IST — Networked Systems Security
+
+| Termo | Contexto de uso |
+|-------|----------------|
+| data plane | Componente do switch que processa pacotes a alta velocidade (hardware) |
+| control plane | Componente lógico que toma decisões de encaminhamento/detecção (software) |
+| line-rate | Velocidade nominal da interface de rede (sem degradação) — e.g., 1 Tbps |
+| programmable switch | Switch configurável via P4 (e.g., Intel Tofino 2, SmartNICs) |
+| feature offloading | Transferir cálculo de features para hardware especializado (switch/FPGA) |
+| split-plane architecture | Separação de responsabilidades: velocidade no hardware, inteligência no software |
+| Isolation Forest (iForest) | Algoritmo ML não supervisionado para anomaly detection (Liu et al., 2008) |
+| DDoS mitigation | Estratégia de resposta a Distributed Denial of Service em redes de alta velocidade |
+| Terabit network | Rede com capacidade de 1+ Tbps (backbone/datacenter) |
+| cross-chain bridge | Protocolo de interoperabilidade entre blockchains; vector de ataque emergente |
+| Datalog engine | Motor de inferência lógica relacional; permite regras extensíveis auditáveis |
+| threat model | Especificação formal dos adversários, poderes, e garantias do sistema |
+| Byzantine fault tolerance (BFT) | Tolerância a falhas arbitrárias incluindo maliciosas (Castro & Liskov, OSDI 1999) |
+| adaptive adversary | Atacante que modifica comportamento para evadir detectores — gap nos sistemas actuais |
+
+---
+
+### Padrões de Escrita Académica IST — Networked Systems Security
+
+**5 padrões verificados em papers IST/INESC-ID 2024-2025:**
+
+1. **Motivação quantificada** — abrir com dados concretos (ordens de magnitude, $ em perdas). Exemplos: "throughput 3 orders of magnitude", "$3.2B in losses since 2021". Nunca motivações vagas.
+
+2. **Trade-off explícito como contribuição** — articular o trade-off (velocidade vs. inteligência; modularidade vs. performance) e a solução proposta como contribuição principal.
+
+3. **Arquitectura descrita com decomposição de responsabilidades** — cada componente tem responsabilidade clara e justificada por constraints de engenharia (não por preferência arbitrária).
+
+4. **Comparação com baselines quantitativa** — resultados sempre comparados com sistemas anteriores em métricas mensuráveis. Nunca afirmações qualitativas sem números.
+
+5. **Financiamento EU/FCT declarado** — papers IST/INESC-ID declaram sempre o projecto de financiamento (EU ACES, FCT Myriarch, FCT UIDB) e contexto institucional.
+
+---
+
+### Extensões de Investigação Abertas (Lacunas Identificadas)
+
+Para dissertações que queiram posicionar-se como extensões destes trabalhos:
+
+| Paper | Limitação conhecida | Extensão natural |
+|-------|--------------------|--------------------|
+| Peregrine | Não trata tráfego cifrado (TLS/QUIC) | Feature extraction em tráfego cifrado via side-channel features (tamanho, timing) |
+| Peregrine | Cobre DDoS + port scans; não cobre ataques L7 | HTTP/DNS anomaly detection via P4 application-layer parsing |
+| XChainWatcher | Cobre EVM chains (Ethereum, Polygon) | Extensão para non-EVM chains (Solana, Cosmos) via novos decoders |
+| Ambos | Não tratam adaptive adversaries | Ataques adversariais contra os próprios detectores ML |
+
+---
+
 ## Modos de Operação
 
 O Doctor suporta flags de estilo que activam configurações completas de formatação,

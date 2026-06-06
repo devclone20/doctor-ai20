@@ -394,3 +394,225 @@ Colocar ambas no mesmo GPU cria interferência: o prefill aumenta a latência do
 3. **Gartner 2025:** ≥30% dos projectos GenAI abandonados após PoC por custo, governance, ou valor pouco claro. Apenas 48% dos projectos AI chegam a produção. Implicação: dissertações com avaliação de production-readiness têm mais impacto.
 
 4. **P/D Disaggregation como standard 2025:** DistServe, Mooncake, e llm-d tornaram prefill-decode disaggregation o padrão para serviços LLM de alta escala. Referência obrigatória para dissertações sobre LLM serving.
+
+---
+
+## MLOps com Kubernetes — Aprofundamento (2025)
+
+*Actualizado: sessão 2026-06-07 05h. Área crítica para dissertações IST com componentes de deployment e MLOps.*
+
+---
+
+### Kubeflow Pipelines v2 (KFP v2)
+
+**O que é:** Plataforma de ML workflows nativamente Kubernetes. KFP v2 (GA 2023, actualizado 2024-2025) usa IR YAML como representação intermédia, compatível com Vertex AI Pipelines (GCP).
+
+**Conceitos principais:**
+
+```python
+# KFP v2 SDK — definir componente e pipeline
+from kfp import dsl
+from kfp.dsl import component, pipeline, Input, Output, Dataset, Model
+
+@component(base_image="python:3.11", packages_to_install=["scikit-learn"])
+def train_model(
+    train_data: Input[Dataset],
+    model_output: Output[Model],
+    learning_rate: float = 0.01,
+) -> dict:
+    """Componente de treino — artefactos typed com lineage tracking."""
+    import pickle
+    from sklearn.linear_model import LogisticRegression
+    # ... treino ...
+    model = LogisticRegression(C=1/learning_rate)
+    with open(model_output.path, 'wb') as f:
+        pickle.dump(model, f)
+    return {"accuracy": 0.92, "n_samples": 1000}
+
+@pipeline(name="training-pipeline")
+def ml_pipeline(learning_rate: float = 0.01):
+    preprocess_task = preprocess_data()
+    train_task = train_model(
+        train_data=preprocess_task.outputs['train_data'],
+        learning_rate=learning_rate,
+    )
+    evaluate_task = evaluate_model(model=train_task.outputs['model_output'])
+```
+
+**Vantagens KFP v2 para dissertações IST:**
+- Reproducibilidade: cada run tem artefactos versionados e grafo de dependências auditável
+- Portabilidade: mesmo pipeline corre em Kubeflow local e Vertex AI (GCP)
+- Paralelismo: steps independentes executam em paralelo automaticamente
+
+---
+
+### Ray on Kubernetes (KubeRay)
+
+**O que é:** Framework de distributed Python; KubeRay é o operador Kubernetes para Ray clusters.
+
+**Arquitectura:**
+```
+[KubeRay Operator]
+    ├── RayCluster (Head + Worker nodes)
+    ├── RayJob (submit Ray jobs nativamente)
+    └── RayService (serve Ray apps com autoscaling)
+```
+
+**Casos de uso em dissertações:**
+- **Hyperparameter tuning:** Ray Tune (distribuído, paralelo, integra Optuna/Bayesian)
+- **Distributed training:** Ray Train com PyTorch DDP/FSDP
+- **Model serving:** Ray Serve com autoscaling e model composition
+
+```python
+# Ray Tune — HPO distribuído (standard 2025)
+from ray import tune
+from ray.tune.schedulers import ASHAScheduler
+
+analysis = tune.run(
+    train_fn,
+    config={"lr": tune.loguniform(1e-4, 1e-1), "batch_size": tune.choice([32, 64, 128])},
+    num_samples=50,
+    scheduler=ASHAScheduler(metric="val_loss", mode="min"),
+    resources_per_trial={"gpu": 1},
+)
+best_config = analysis.best_config
+```
+
+---
+
+### GPU Scheduling em Kubernetes
+
+**Desafio:** GPUs são recursos escassos e caros; scheduling ineficiente desperdiça recursos.
+
+**Estratégias disponíveis:**
+
+| Estratégia | Mecanismo | Quando usar |
+|---|---|---|
+| **GPU exclusivo** | 1 pod = 1 GPU | Treino DL (precisa de GPU completa) |
+| **MIG (Multi-Instance GPU)** | A100/H100 dividida em 7 instâncias | Múltiplos jobs pequenos em 1 GPU |
+| **Time-slicing** | NVIDIA GPU time-sliced entre pods | Inferência leve, menos isolamento |
+| **GPU sharing (custom)** | Orion, TDM, MPS | Research; não production-ready em 2025 |
+
+**Configuração MIG (A100, 7 instâncias):**
+```yaml
+# NVIDIA MIG — K8s resource name
+resources:
+  requests:
+    nvidia.com/mig-1g.10gb: 1  # 1/7 de A100 80GB
+```
+
+**KEDA — Kubernetes Event-Driven Autoscaling:**
+```yaml
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+spec:
+  scaleTargetRef:
+    name: llm-serving-deployment
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus:9090
+        metricName: pending_requests
+        threshold: "10"      # scale up se >10 requests pendentes
+        query: |
+          sum(vllm_request_queue_length)
+```
+
+---
+
+### Volcano — Batch Scheduler para ML em Kubernetes
+
+**O que é:** Batch scheduler para Kubernetes, optimizado para workloads AI/ML (doado à CNCF).
+
+**Diferencial vs. default K8s scheduler:**
+- **Gang scheduling:** garante que todos os workers de um job DL são agendados em conjunto (evita deadlock por recursos parcialmente alocados)
+- **Queue management:** prioridades e fair-sharing entre equipas
+- **Preemption:** jobs de alta prioridade podem preemptar jobs de baixa prioridade
+
+```yaml
+# Volcano Job — treino DDP com gang scheduling
+apiVersion: batch.volcano.sh/v1alpha1
+kind: Job
+spec:
+  minAvailable: 4    # gang: só começa quando 4 workers disponíveis
+  tasks:
+    - name: worker
+      replicas: 4
+      template:
+        spec:
+          containers:
+            - name: trainer
+              image: pytorch/pytorch:2.3.0-cuda12.1-cudnn8-runtime
+              resources:
+                requests: {nvidia.com/gpu: 1}
+```
+
+---
+
+### KServe — Model Serving Standard em Kubernetes
+
+**O que é:** Abstracção Kubernetes para servir modelos ML (successor do KFServing). Suporta vLLM, TGI, TorchServe, Triton, SKLearn, XGBoost.
+
+**InferenceService CRD:**
+```yaml
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: llama3-8b-vllm
+spec:
+  predictor:
+    model:
+      modelFormat: {name: vllm}
+      storageUri: "gs://models/llama-3-8b-instruct"
+      resources:
+        requests: {nvidia.com/gpu: 1}
+      args:
+        - --max-model-len=8192
+        - --tensor-parallel-size=1
+```
+
+**Canary Deployment (A/B testing de modelos):**
+```yaml
+spec:
+  predictor:
+    canaryTrafficPercent: 10    # 10% → novo modelo; 90% → modelo actual
+    model:
+      storageUri: "gs://models/llama-3-8b-v2"
+```
+
+---
+
+### GitOps para ML — Padrão 2025
+
+**GitOps:** Usar Git como source of truth para configurações de deployment. Mudanças em produção = commits em Git; operador (Argo CD, Flux) aplica automaticamente.
+
+```
+[ML Engineer faz push de novo modelo → MLflow Registry]
+        ↓
+[Webhook actualiza helm/values.yaml com nova versão]
+        ↓
+[Argo CD detecta diff no Git]
+        ↓
+[Deploy automático → KServe InferenceService actualizado]
+        ↓
+[Prometheus monitora métricas; KEDA ajusta réplicas]
+```
+
+**Regra para dissertações:** GitOps é o padrão de deployment ML em 2025 em organizações com maturidade de MLOps. Dissertações com componente de deployment devem referenciar Argo CD ou Flux como mecanismo de CD.
+
+---
+
+### Comparação de Orquestradores ML em Kubernetes (2025)
+
+| Plataforma | Cloud Support | GPU Scheduling | Serving | Complexidade |
+|---|---|---|---|---|
+| **Kubeflow Pipelines v2** | GCP (Vertex AI), on-prem | Básico | KServe integrado | Média |
+| **Ray on K8s (KubeRay)** | Multi-cloud | Via Volcano | Ray Serve | Média |
+| **MLflow + K8s** | Multi-cloud | Manual | MLflow Serving | Baixa |
+| **Metaflow + K8s** | AWS (nativo), outros | Básico | Externo | Baixa |
+| **ZenML + K8s** | Multi-cloud | Básico | Externo | Baixa |
+
+**Recomendação IST para dissertações (2025):**
+- **Protótipo/investigação:** MLflow local + Docker + FastAPI
+- **Scale-up demonstrável:** Ray on K8s (KubeRay) + Ray Serve
+- **Enterprise/produção:** KServe + KFP v2 + Argo CD

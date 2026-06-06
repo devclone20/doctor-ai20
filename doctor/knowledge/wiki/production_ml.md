@@ -402,3 +402,270 @@ outputs = llm.generate(prompts, params)
 ```
 
 **Regra:** Em dissertações com LLM serving, usar vLLM como baseline mínimo. Comparar contra HuggingFace Transformers para mostrar a diferença, mas vLLM é o ponto de partida para produção.
+
+---
+
+## Differential Privacy em ML — Conhecimento Core
+
+*Actualizado: sessão 2026-06-07 05h. Área crítica para dissertações IST com componentes de privacidade (Federated Learning, Medical AI, Edge AI).*
+
+---
+
+### Definição Formal — (ε, δ)-Differential Privacy
+
+**Paper fundador:** Dwork, McSherry, Nissim, Smith — "Calibrating Noise to Sensitivity in Private Data Analysis", TCC 2006.
+
+Um mecanismo aleatório `M: D → R` é **(ε, δ)-differentially private** se para qualquer par de datasets adjacentes D, D' (diferindo num único registo) e qualquer subconjunto de outputs S ⊆ R:
+
+```
+Pr[M(D) ∈ S] ≤ exp(ε) · Pr[M(D') ∈ S] + δ
+```
+
+**Interpretação prática:**
+- **ε (privacy budget):** Mede o "custo de privacidade". ε → 0 = privacidade perfeita; ε = 1 = algum leakage; ε > 10 = protecção fraca. Em produção, ε ∈ [1, 10] é o range típico.
+- **δ:** Probabilidade de falha da garantia. δ = 0 → pure DP; δ > 0 → approximate DP. Tipicamente δ < 1/n onde n é o tamanho do dataset.
+- **Datasets adjacentes:** D e D' diferem na presença/ausência de *um único indivíduo* (definition by removal) ou na troca de um registo (definition by substitution).
+
+**Propriedades chave:**
+- **Post-processing:** Qualquer função determinística aplicada a um output (ε,δ)-DP é ainda (ε,δ)-DP.
+- **Composition:** k mecanismos (ε,δ)-DP compostos têm privacidade (kε, kδ)-DP (basic composition); Rényi DP dá composição mais apertada.
+- **Privacy Amplification by Subsampling:** Subsampling de fracção γ de um dataset e aplicação de mecanismo (ε,δ)-DP produz (ε', δ')-DP com ε' ≈ γε (amplification).
+
+---
+
+### DP-SGD — Treino com Privacidade Diferencial
+
+**Paper:** Abadi, Chu, Goodfellow et al. — "Deep Learning with Differential Privacy", ACM CCS 2016. arXiv:1607.00133.
+
+**Algoritmo DP-SGD (3 passos):**
+
+```
+Para cada mini-batch de tamanho L:
+  1. CLIP: Para cada exemplo i, calcular gradiente g_i e truncar:
+           g̃_i = g_i / max(1, ||g_i||₂ / C)    [C = clipping norm]
+  2. NOISE: Adicionar ruído Gaussiano ao batch:
+           g̃ = (1/L) · (Σᵢ g̃_i + N(0, σ²C²I))  [σ = noise multiplier]
+  3. UPDATE: Actualizar parâmetros com gradiente privatizado g̃
+```
+
+**Parâmetros críticos:**
+| Parâmetro | Significado | Valor típico |
+|-----------|-------------|--------------|
+| C (clip norm) | Norma máxima do gradiente por exemplo | 1.0 (ajustar empiricamente) |
+| σ (noise multiplier) | Rácio ruído/clip norm | 0.5–2.0 |
+| δ | Probabilidade de falha | 1/n (n = dataset size) |
+| ε (resultado) | Privacy budget total após treino | 1–10 dependendo do domínio |
+
+**Custo:** DP-SGD tem overhead computacional baixo (~10–20% vs. SGD padrão com Opacus) mas requer batch sizes maiores para manter utility. Modelos grandes toleram melhor ruído (mais parâmetros → gradiente individual menos influente).
+
+**Biblioteca:** [Opacus](https://opacus.ai/) (PyTorch). Integração com 3 linhas:
+```python
+from opacus import PrivacyEngine
+privacy_engine = PrivacyEngine()
+model, optimizer, data_loader = privacy_engine.make_private(
+    module=model, optimizer=optimizer, data_loader=data_loader,
+    noise_multiplier=1.0, max_grad_norm=1.0
+)
+# O training loop é idêntico ao standard — Opacus gere o clipping e ruído
+```
+
+---
+
+### PATE — Private Aggregation of Teacher Ensembles
+
+**Papers:** Papernot et al. — "Semi-Supervised Knowledge Transfer for Deep Learning from Private Training Data", ICLR 2017. "Scalable Private Learning with PATE", ICLR 2018.
+
+**Arquitectura PATE:**
+```
+[Dataset Privado] → [N Teacher Models (treinados em partições disjuntas)]
+                              ↓ (aggregação privada com ruído)
+                    [Voted Labels com DP garantida]
+                              ↓
+              [Student Model (treinado em dados públicos + voted labels)]
+```
+
+**Vantagens vs. DP-SGD:**
+- A privacidade é garantida no output (labels anotadas), não nos gradientes
+- O student model em si não tem acesso directo aos dados privados
+- Mais adequado quando há dados públicos não-rotulados disponíveis
+- Auditável: ε é calculado sobre as queries ao ensemble, não sobre o treino
+
+**Limitações:**
+- Requer particionamento do dataset privado em N partições (cada teacher vê menos dados)
+- Teacher agreement reduz com N alto ou classes complexas
+- Não adequado para todos os domínios (poucos dados públicos)
+
+---
+
+### Differential Privacy em Federated Learning
+
+**Privacy Amplification by Subsampling (chave para FL):**
+Em FL com C clientes por round de total N clientes, o subsampling com fracção γ = C/N:
+- Amplifica a privacidade: ε_round → ε_effective ≈ γ·ε_round
+- Com T rounds: composição por Rényi DP → ε_total = f(T, γ, σ, δ)
+
+**Accountant de Privacidade (ferramentas):**
+```python
+# OpenDP / dp-accounting (Google)
+from dp_accounting import dp_event, mechanism_calibration
+# Ou com Opacus:
+privacy_engine.get_epsilon(delta=1e-5)  # retorna ε consumido até agora
+```
+
+**Parâmetros típicos em FL com DP:**
+| Cenário | ε | δ | Observações |
+|---------|---|---|-------------|
+| Healthcare (dados sensíveis) | 1–3 | 10⁻⁵ | Regulação GDPR/HIPAA exige baixo ε |
+| Cross-device FL (smartphones) | 5–10 | 10⁻⁶ | Milhões de clientes → amplification forte |
+| Cross-silo FL (hospitais) | 1–5 | 10⁻⁵ | Menos clientes → menos amplification |
+
+**Referência survey:** Rodríguez-Barroso et al. — "Survey on Federated Learning Threats: Concepts, Taxonomy on Attacks and Defences, Experimental Study and Challenges", Information Fusion 2023.
+
+---
+
+### Privacy-Utility Tradeoff — O Que Reportar em Dissertações
+
+⚠️ **Regra para dissertações com DP:** A secção de avaliação deve reportar obrigatoriamente:
+
+| Métrica | O que reportar |
+|---------|---------------|
+| Privacy budget ε | Valor final após treino completo; comparar com ε-free baseline |
+| Accuracy gap | Diferença de accuracy entre modelo DP e modelo sem DP |
+| δ | Confirmar δ < 1/n |
+| Clipping norm C | Justificar escolha empiricamente (gradiente norm percentis) |
+| Noise multiplier σ | Reportar; derivar de ε e T via accountant |
+
+**Frase modelo para dissertações:** "The proposed system achieves (ε=X, δ=Y)-DP with an accuracy degradation of Z pp vs. the non-private baseline, demonstrating that [resultado específico sobre o tradeoff]."
+
+---
+
+## Distributed Systems Fault Tolerance — Conceitos Core para Dissertações EIC IST
+
+*Relevante para dissertações em: sistemas distribuídos, blockchain, federated learning, cloud-native ML, edge computing.*
+
+---
+
+### Taxonomia de Falhas
+
+| Tipo de Falha | Definição | Exemplos |
+|---|---|---|
+| **Crash fault** (stop) | Nó pára de responder mas não envia mensagens incorrectas | Servidor crashed, network partition |
+| **Byzantine fault** | Nó pode enviar mensagens arbitrárias, incluindo maliciosas | Nó comprometido, bug adversarial |
+| **Omission fault** | Nó não envia/recebe algumas mensagens | Perda de pacotes, timeout |
+| **Timing fault** | Mensagem chega fora do tempo esperado | Rede lenta, GC pause |
+
+**CFT vs. BFT:**
+- **CFT (Crash Fault Tolerance):** Tolera até f falhas com n ≥ 2f+1 réplicas
+- **BFT (Byzantine Fault Tolerance):** Tolera até f falhas com n ≥ 3f+1 réplicas
+
+---
+
+### Resultados Teóricos Fundamentais (obrigatórios para dissertações em sistemas distribuídos)
+
+**CAP Theorem (Brewer, 2000; prova formal: Gilbert & Lynch, SIGACT News 2002):**
+Um sistema distribuído *não pode* garantir simultaneamente:
+- **C**onsistency — todos os nós vêem os mesmos dados ao mesmo tempo
+- **A**vailability — todas as requisições recebem resposta (sem garantia de ser a mais recente)
+- **P**artition tolerance — o sistema funciona mesmo com partições de rede
+
+Em sistemas reais com partições inevitáveis: escolher entre CP (consistency) ou AP (availability). Exemplos: ZooKeeper = CP; Cassandra = AP; etcd = CP.
+
+**FLP Impossibility (Fischer, Lynch, Paterson, JACM 1985):**
+Num modelo assíncrono com pelo menos uma falha de crash, não existe protocolo de consenso determinístico que termine com probabilidade 1. Implicação prática: todos os protocolos de consenso reais fazem alguma suposição de timing (timeout, GST — Global Stabilization Time).
+
+---
+
+### Protocolos de Consenso — Referências IST
+
+**Paxos (Lamport, 1998/2001):**
+- "The Part-Time Parliament" — Lamport, ACM TOCS 1998
+- "Paxos Made Simple" — Lamport, 2001 (versão acessível)
+- CFT; requer n ≥ 2f+1; dois rounds de mensagens (Prepare/Promise + Accept/Accepted)
+- Adoptado em: Chubby (Google), Zookeeper (Yahoo/Apache)
+
+**Raft (Ongaro & Ousterhout, USENIX ATC 2014):**
+- "In Search of an Understandable Consensus Algorithm"
+- arXiv:1702.09576 (extended version)
+- CFT; requer n ≥ 2f+1; mais compreensível que Paxos
+- Adoptado em: etcd, CockroachDB, TiKV, Consul
+
+```bibtex
+@inproceedings{ongaro2014raft,
+  title     = {In Search of an Understandable Consensus Algorithm},
+  author    = {Ongaro, Diego and Ousterhout, John},
+  booktitle = {USENIX Annual Technical Conference (ATC)},
+  year      = {2014},
+  pages     = {305--319}
+}
+```
+
+**PBFT — Practical Byzantine Fault Tolerance (Castro & Liskov, OSDI 1999):**
+- Primeiro protocolo BFT prático com latência baixa
+- Requer n ≥ 3f+1; três rounds de mensagens (Pre-prepare/Prepare/Commit)
+- Overhead de O(n²) mensagens por round — limitado a ~4 réplicas em prática
+
+```bibtex
+@inproceedings{castro1999pbft,
+  title     = {Practical {Byzantine} Fault Tolerance},
+  author    = {Castro, Miguel and Liskov, Barbara},
+  booktitle = {3rd Symposium on Operating Systems Design and Implementation (OSDI)},
+  year      = {1999},
+  pages     = {173--186}
+}
+```
+
+**HotStuff (Yin et al., PODC 2019) — Usado em Blockchain:**
+- Linear communication complexity O(n) vs. O(n²) do PBFT
+- Pipeline de 3 rounds com mensagem linear por round
+- Base do protocolo DiemBFT (Facebook/Meta Diem) e vários blockchains
+
+---
+
+### Fault-Tolerant ML Training — Padrões para Dissertações Cloud
+
+**Checkpointing como mecanismo primário:**
+```python
+# PyTorch Lightning — checkpoint automático
+from pytorch_lightning.callbacks import ModelCheckpoint
+checkpoint_callback = ModelCheckpoint(
+    dirpath='gs://bucket/checkpoints/',  # GCS, S3, ou NFS
+    every_n_train_steps=500,
+    save_top_k=3,                        # manter os 3 melhores por val_loss
+    monitor='val_loss'
+)
+```
+
+**Spot/Preemptible Instance Strategy (padrão cloud 2025):**
+```
+[Training Job com Spot Instances]
+        ↓ (a cada 500 steps)
+[Checkpoint → GCS/S3]
+        ↓ (preemption detectada — ~30s de aviso)
+[Graceful shutdown: checkpoint final]
+        ↓ (novo spot instance disponível)
+[Resume from last checkpoint]
+```
+
+- AWS Spot: 90% de desconto vs. on-demand; interrupção com 2 min de aviso
+- GCP Preemptible: 60-91% de desconto; interrupção com 30s de aviso
+- **Regra IST:** Dissertações com treino em cloud devem reportar a estratégia de checkpointing e o custo de treino em Spot vs. on-demand
+
+**Elastic Horovod / PyTorch Elastic (torchelastic):**
+```bash
+torchrun --nnodes=1:4 --nproc_per_node=4 train.py
+# → escala dinamicamente de 1 a 4 nós; retoma de checkpoint ao adicionar nós
+```
+
+---
+
+### Métricas de Fault Tolerance para Dissertações
+
+| Métrica | Definição | Relevância |
+|---------|-----------|------------|
+| MTBF | Mean Time Between Failures | Robustez do sistema |
+| MTTR | Mean Time To Recovery | Velocidade de recuperação |
+| Availability | MTBF / (MTBF + MTTR) | 99.9% = 8.7h downtime/ano |
+| Checkpoint overhead | % de tempo total gasto em I/O de checkpoint | Custo de fault tolerance |
+| Recovery time | Tempo desde falha até retomar treino | Eficiência da estratégia |
+
+**Regra para dissertações com fault tolerance:** Reportar MTTR medido experimentalmente (simular crashes durante treino) e checkpoint overhead. Comparar com baseline sem fault tolerance.
