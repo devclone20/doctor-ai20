@@ -295,13 +295,37 @@ Com base na auto-avaliação da sessão de treino Night 1, os critérios para av
 - **Stars:** 37,000+ (cresceu de ~14k — 2.6× em poucos meses)
 - **Licença:** Apache 2.0
 
-### Modelos AI core
+### Modelos AI core (estado 2026)
 
-| Modelo | Função |
-|--------|---------|
-| DocLayNet | Layout analysis — detecta texto, tabelas, figuras, títulos, notas de rodapé |
-| TableFormer | Table structure recognition — células, cabeçalhos, merged cells |
-| Granite-Docling (Jan 2026) | Modelo end-to-end: backbone Granite 3 + SigLIP2 visual encoder |
+| Modelo | Função | Notas |
+|--------|---------|-------|
+| DocLayNet | Layout analysis — detecta texto, tabelas, figuras, títulos, notas de rodapé | Pipeline clássico |
+| TableFormer | Table structure recognition — células, cabeçalhos, merged cells | Pipeline clássico |
+| **Granite-Docling-258M** | **VLM end-to-end: um único modelo, um forward pass** | **Novo 2026 — substitui pipeline** |
+
+### Granite-Docling-258M — Arquitectura e DocTags (2026)
+
+A evolução principal de Docling em 2026 é a transição de um **pipeline de dois modelos** (DocLayNet + TableFormer) para um **único Vision-Language Model** de 258M parâmetros.
+
+**Arquitectura Granite-Docling-258M:**
+- Backbone linguístico: **Granite 3** (substitui SmolLM-2 do SmolDocling)
+- Visual encoder: **SigLIP2** (substitui SigLIP)
+- Parâmetros: 258M — executa em hardware de consumidor
+- Origem: evolução do SmolDocling-256M-preview (IBM Research + Hugging Face, Março 2025)
+- Licença: **Apache 2.0** (Hugging Face: `ibm-granite/granite-docling-258M`)
+
+**DocTags — linguagem de markup proprietária:**
+- Separa **conteúdo** de **layout** de forma estruturada
+- Preserva fielmente: tabelas, blocos de código, matemática inline/block, hierarquia de documento
+- Pipeline: PDF/imagem → Granite-Docling → **DocTags** → Markdown / JSON / HTML
+- Compatível com pipelines Docling existentes (drop-in replacement)
+
+**Comparação de pipelines:**
+
+| Geração | Modelos | Passos de inferência | Hardware mínimo |
+|---------|---------|---------------------|-----------------|
+| Docling clássico | DocLayNet + TableFormer | 2 | CPU commodity |
+| Granite-Docling | VLM único (258M) | 1 (one-shot) | GPU consumer (4–8GB VRAM) |
 
 ### Uso do Doctor — workflow recomendado
 ```python
@@ -326,5 +350,97 @@ references = [e for e in sections if e["type"] == "reference"]
 - Ordena blocos por reading order (não por posição geométrica bruta)
 - Integra com LangChain e LlamaIndex para pipelines RAG
 - Execução 100% local (compatível com ambientes air-gapped)
+- **[2026]** Granite-Docling-258M: one-shot via DocTags — melhor preservação de tabelas e matemática
 
-*Fonte: Night 1 training (2026-05-29)*
+*Fonte: Night 1 training (2026-05-29); actualizado Ciclo 2 Night 1 (2026-06-07)*
+
+---
+
+## NOVAthesis — Actualizações Ciclo 2 (2026)
+
+*Complementa a secção anterior sobre templates. Novidades identificadas em Ciclo 2 Night 1.*
+
+### Mudanças técnicas internas (v7.10.0+)
+
+| Mudança | Detalhe | Impacto para utilizadores |
+|---------|---------|--------------------------|
+| `expl3` (LaTeX3) | Refactoring de `novathesis.cls` para usar LaTeX3 features | Mais robusto, menos conflitos de packages |
+| `memstore` | Substitui `assocarray` para dados internos (departamentos, etc.) | Transparente para utilizadores |
+| *-defaults.ldf | Configurações escola-específicas migradas para ficheiros separados | Manutenção mais fácil |
+| IST/ULisboa covers | Correcção de capa para versão final (IST/ULisboa) | Capa correcta em modo `final` |
+
+### aidisclose → aidisclose2 (BREAKING CHANGE)
+
+A partir de NOVAthesis v7.10.0, o package de AI Disclosure foi renomeado e modernizado:
+
+**Antes (v7.8–v7.9):**
+```latex
+\aiToolUsed{ChatGPT}{grammar checking}
+\aiToolUsed{GitHub Copilot}{code completion}
+```
+
+**Agora (v7.10.0+) — `aidisclose2`:**
+```latex
+% Taxonomia modernizada — verificar documentação actualizada
+% O package aidisclose2 introduz nova estrutura de declaração
+% Consultar: https://github.com/joaomlourenco/novathesis
+```
+
+⚠️ **Nota para utilizadores IST:** Se a dissertação usa NOVAthesis v7.8 com `aidisclose` e migra para v7.10+, verificar compatibilidade do código de AI disclosure — houve renaming.
+
+### Suporte novo em v7.10.0
+- **Chinês (Simplificado + Tradicional):** abstracts em CJK com carregamento optimizado de fontes
+- **IPL/ISEL:** Instituto Superior de Engenharia de Lisboa agora suportado
+- **Configuração IST (sem alterações):**
+```latex
+\documentclass[
+  school=ul/ist,
+  doctype=msc,
+  lang=en,
+  biblatex/style=ieee,
+]{novathesis}
+```
+
+*Fonte: Ciclo 2 Night 1 (2026-06-07); GitHub joaomlourenco/novathesis RELEASE_NOTES.md*
+
+---
+
+## Critérios de Avaliação — Introdução IST (refinados Ciclo 2)
+
+*Actualização dos critérios originais com descobertas do benchmark Ciclo 2 Night 1.*
+
+### Refinamento: separação de Problem Statement e Objectives
+
+No Ciclo 1 Night 1, a secção 1.2 combinava "Problem Statement" e "Objectives". O benchmark do Ciclo 2 revelou que a separação explícita aumenta a clareza e o score:
+
+**Estrutura recomendada (score 10/10):**
+```
+1.1 Motivation       — contexto, escala, impacto (incluir ambiental/energético se ML)
+1.2 Problem Statement — research question central em blockquote
+1.3 Objectives       — O1..ON numerados com métricas específicas
+1.4 Contributions    — contribuições com nomes próprios e gap vs literatura
+1.5 Dissertation Structure — mapa dos capítulos
+```
+
+**Vs. estrutura anterior (score 9/10):**
+```
+1.1 Motivation
+1.2 Problem Statement and Objectives  ← combinados (penalização -0.3)
+1.3 Contributions
+1.4 Dissertation Structure
+```
+
+### Métricas obrigatórias por domínio nos Objectivos IST
+
+| Domínio | Métricas obrigatórias nos objectivos |
+|---------|-------------------------------------|
+| NLP/QA | EM, Macro-F1, MRR@k |
+| ML classificação | F1 (macro), AUC-ROC, accuracy |
+| Sistemas/Cloud | latência (ms/p99), throughput (req/s), energy (Wh/query) |
+| LLM serving | TTFT (ms), TPOT (ms/token), throughput (tok/s) |
+| Federated Learning | rounds to convergence, communication cost (GB), accuracy |
+| Computer Vision | mAP, top-1/top-5 accuracy, FLOPs |
+
+**Regra derivada Ciclo 2 Night 1:** Cada objectivo (O1..ON) termina com as métricas específicas que o validam. Objectivos sem métricas são insuficientes para dissertações IST de excelência.
+
+*Fonte: Auto-avaliação benchmark Ciclo 2 Night 1 (2026-06-07); score 9.7/10 vs 9.3/10 do Ciclo 1*

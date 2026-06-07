@@ -1,12 +1,10 @@
-# Último Treino: 2026-06-07 19:00 UTC
-**Sessão:** Noite
-**Agentes:** Doctor | Hacker | Rider
-**Papers IST Scholar:** 2 (EIC — Engenharia Informática e de Computadores)
-**Tema IST:** Mental Health NLP (eRisk CLEF 2025) + Conversational AI / Speech Technology PT-EU (IberSPEECH 2024)
-**Deep-dive:** Doctor (8+ propostas abertas)
-**Repos GitHub:** 12
-**Propostas:** 3 (aguardam aprovação)
-**Relatório completo:** training_reports/2026-06-07_19h.md
+# Último Treino: 2026-06-07 23:00 UTC
+**Sessão:** Nocturna — Ciclo 2 Night 1 (Night 8 contínua)
+**Agente:** Doctor
+**Foco:** IST Standards + Docling + NOVAthesis — revisão e aprofundamento Ciclo 2
+**Benchmark Score:** 9.7/10 (Introdução IST — KG-Enhanced RAG for BioQA)
+**Score de melhoria:** 9.2/10 (+0.4 vs Ciclo 1 Night 1)
+**Relatório completo:** training_reports/night_8.md
 
 ## Papers IST Encontrados (Noite)
 1. "INESC-ID @ eRisk 2025: Fine-Tuned, Similarity-Based, and Prompt-Based Approaches to Depression Symptom Identification" — Diogo A.P. Nunes, Eugénio Ribeiro (INESC-ID/IST), CLEF 2025, arXiv:2506.02924
@@ -75,8 +73,25 @@
 | 2026-06-06 manhã | Manhã | LLM Security + Copyright Detection (DE-COP/RECAP IST ICML 2024) | — |
 | 2026-06-06 noite | Noite | Cybersecurity / Network Security — ML Traffic Detection + Cross-Chain Bridges | — |
 | 2026-06-07 manhã | Manhã | GenAI IS + Graph Databases + Clinical NLP — 3 papers INESC-ID/IST | — |
-| **2026-06-07 noite** | **Noite** | **Mental Health NLP (eRisk 2025) + Conversational AI PT-EU (IberSPEECH 2024)** | **—** |
+| 2026-06-07 noite | Noite | Mental Health NLP (eRisk 2025) + Conversational AI PT-EU (IberSPEECH 2024) | — |
+| **2026-06-07 23h** | **Night 8 (C2-N1)** | **IST Standards + Docling + NOVAthesis — Ciclo 2 Night 1** | **9.2/10** |
 
 ---
 
-*Próxima sessão sugerida: 2026-06-08 05h — temas: Cloud/MARL resource allocation, federated learning optimization, ou aplicação de propostas acumuladas (20 propostas ⏳)*
+## Ciclo 2 — Estado (iniciado 2026-06-07)
+
+| Noite | Foco | Status | Score |
+|-------|------|--------|-------|
+| C2-N1 (Night 8) | IST Standards + Docling + NOVAthesis | ✅ Completo | 9.2/10 |
+| C2-N2 (Night 9) | Papers de Ponta 2026 | ⏳ Pendente | — |
+| C2-N3 (Night 10) | Qualidade de Escrita Científica | ⏳ Pendente | — |
+| C2-N4 (Night 11) | Gestão de Citações e BibTeX | ⏳ Pendente | — |
+| C2-N5 (Night 12) | Cloud Architecture + Production ML | ⏳ Pendente | — |
+| C2-N6 (Night 13) | Benchmark de Dissertação | ⏳ Pendente | — |
+| C2-N7 (Night 14) | Síntese Final + Actualização doctor.md | ⏳ Pendente | — |
+
+**Nota Ciclo 2:** Relatórios com numeração contínua (night_8.md, night_9.md, ...) para preservar histórico.
+
+---
+
+*Próxima sessão: C2-N2 (Night 9) — Papers de Ponta 2026 (arXiv + Semantic Scholar, temas EIC IST)*
