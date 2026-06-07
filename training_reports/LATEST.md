@@ -1,27 +1,27 @@
-# Último Treino: 2026-06-07 05:00 UTC
-**Sessão:** Manhã
+# Último Treino: 2026-06-07 19:00 UTC
+**Sessão:** Noite
 **Agentes:** Doctor | Hacker | Rider
-**Papers IST Scholar/INESC-ID:** 3 (EIC — Engenharia Informática e de Computadores)
-**Repos GitHub pesquisados:** 12
+**Papers IST Scholar:** 2 (EIC — Engenharia Informática e de Computadores)
+**Tema IST:** Mental Health NLP (eRisk CLEF 2025) + Conversational AI / Speech Technology PT-EU (IberSPEECH 2024)
+**Deep-dive:** Doctor (8+ propostas abertas)
+**Repos GitHub:** 12
 **Propostas:** 3 (aguardam aprovação)
-**Relatório completo:** training_reports/2026-06-07_05h.md
+**Relatório completo:** training_reports/2026-06-07_19h.md
 
-## Papers IST Encontrados
-1. "The Landscape of Generative AI in Information Systems" — Alberto Rodrigues da Silva, INESC-ID/IST, arXiv 2026
-2. "Survey: Graph Databases" — Coimbra, Francisco, Veiga, INESC-ID Lisboa, arXiv 2025
-3. "Computational Analysis of the Language of Pain" — David Martins de Matos, INESC-ID/IST, NAACL 2024
+## Papers IST Encontrados (Noite)
+1. "INESC-ID @ eRisk 2025: Fine-Tuned, Similarity-Based, and Prompt-Based Approaches to Depression Symptom Identification" — Diogo A.P. Nunes, Eugénio Ribeiro (INESC-ID/IST), CLEF 2025, arXiv:2506.02924
+2. "Accelerat.AI: INESC-ID/IST contributions towards improved conversational agents in European Portuguese" — Alberto Abad et al. (HLT@INESC-ID/IST), IberSPEECH 2024
 
-## Temas EIC IST em Destaque
-- Generative AI Governance & IS
-- Graph Databases (distributed, traversal)
-- Clinical NLP (PRISMA methodology)
-- Multi-Modal LLMs (dissertações MEIC IST)
-- RAG com LLMs (dissertações MEIC IST 2025)
+## Temas EIC IST em Destaque (Noite — DIFERENTES da manhã)
+- Mental Health NLP (BDI-II, eRisk, symptom detection)
+- Conversational AI / Speech Technology (ASR, TTS, Português Europeu)
+- Shared Task Methodology (CLEF, system description paper format)
+- Low-resource Languages NLP
 
 ## Propostas Aguardando Aprovação (esta sessão)
-- [PROPOSTA-DOC-1 07-06] Template de abstract IST padrão EIC para o Doctor
-- [PROPOSTA-HACK-1 07-06] Checklist de segurança para geração de documentos
-- [PROPOSTA-RID-1 07-06] DAG de orquestração para sessões de treino no Rider
+- [PROPOSTA-DOC-1 07-06 19h] MÓDULO NLP Clínico e Speech Technology para Doctor
+- [PROPOSTA-HACK-1 07-06 19h] Stack GHAS Alternative 2026 para Hacker
+- [PROPOSTA-RID-1 07-06 19h] AutoGen deprecated + LangGraph v1.2 + metaswarm 9-phase para Rider
 
 ---
 
@@ -43,9 +43,12 @@
 | DOC-1 (06-06 noite) | Doctor | Knowledge Addition: Networked Systems Security (Peregrine+XChainWatcher+vocab IST) | ✅ Aplicada 07-06 05h |
 | HACK-1 (06-06 noite) | Hacker | Stack SBOM 2026: pyscan + Grype + GitHub Secret Scanning | ⏳ Aguarda |
 | RID-1 (06-06 noite) | Rider | metaswarm + ccswarm + open-multi-agent + LangGraph v1.0 | ⏳ Aguarda |
-| **DOC-1 (07-06 manhã)** | **Doctor** | **Template abstract IST padrão EIC (validado em 3 papers INESC-ID)** | ⏳ Aguarda |
-| **HACK-1 (07-06 manhã)** | **Hacker** | **Checklist segurança para geração de documentos (python-docx, LaTeX)** | ⏳ Aguarda |
-| **RID-1 (07-06 manhã)** | **Rider** | **DAG de orquestração para sessões auto-training (fetch→analyse→generate→commit)** | ⏳ Aguarda |
+| DOC-1 (07-06 manhã) | Doctor | Template abstract IST padrão EIC (validado em 3 papers INESC-ID) | ⏳ Aguarda |
+| HACK-1 (07-06 manhã) | Hacker | Checklist segurança para geração de documentos (python-docx, LaTeX) | ⏳ Aguarda |
+| RID-1 (07-06 manhã) | Rider | DAG de orquestração para sessões auto-training (fetch→analyse→generate→commit) | ⏳ Aguarda |
+| **DOC-1 (07-06 noite)** | **Doctor** | **MÓDULO NLP Clínico e Speech Technology (eRisk 2025 + IberSPEECH 2024)** | ⏳ Aguarda |
+| **HACK-1 (07-06 noite)** | **Hacker** | **Stack GHAS Alternative 2026 (Semgrep+Gitleaks+pip-audit vs $30-200K GHAS)** | ⏳ Aguarda |
+| **RID-1 (07-06 noite)** | **Rider** | **AutoGen deprecated + LangGraph v1.2 + metaswarm 9-phase + ccswarm worktree** | ⏳ Aguarda |
 
 ---
 
@@ -70,9 +73,10 @@
 | 2026-06-05 manhã | Manhã | ASEntmax (ICLR 2026) + LaTIM (ACL 2025) — NLP/Transformers | — |
 | 2026-06-05 noite | Noite | TEE + Confidential Computing + AI Agent Security | — |
 | 2026-06-06 manhã | Manhã | LLM Security + Copyright Detection (DE-COP/RECAP IST ICML 2024) | — |
-| 2026-06-06 noite | Noite | Cybersecurity / Network Security — ML Traffic Detection + Cross-Chain Bridges (IST/INESC-ID) | — |
-| **2026-06-07 manhã** | **Manhã** | **GenAI IS + Graph Databases + Clinical NLP — 3 papers INESC-ID/IST** | **—** |
+| 2026-06-06 noite | Noite | Cybersecurity / Network Security — ML Traffic Detection + Cross-Chain Bridges | — |
+| 2026-06-07 manhã | Manhã | GenAI IS + Graph Databases + Clinical NLP — 3 papers INESC-ID/IST | — |
+| **2026-06-07 noite** | **Noite** | **Mental Health NLP (eRisk 2025) + Conversational AI PT-EU (IberSPEECH 2024)** | **—** |
 
 ---
 
-*Próxima sessão sugerida: 2026-06-07 19h — temas: Agent Frameworks 2026 (metaswarm/ccswarm/LangGraph v1.0), aplicação propostas acumuladas, papers IST Scholar (área: reinforcement learning / federated learning)*
+*Próxima sessão sugerida: 2026-06-08 05h — temas: Cloud/MARL resource allocation, federated learning optimization, ou aplicação de propostas acumuladas (20 propostas ⏳)*
