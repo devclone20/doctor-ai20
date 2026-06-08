@@ -1,25 +1,23 @@
-# Último Treino: 2026-06-07 23:00 UTC
-**Sessão:** Nocturna — Ciclo 2 Night 1 (Night 8 contínua)
-**Agente:** Doctor
-**Foco:** IST Standards + Docling + NOVAthesis — revisão e aprofundamento Ciclo 2
-**Benchmark Score:** 9.7/10 (Introdução IST — KG-Enhanced RAG for BioQA)
-**Score de melhoria:** 9.2/10 (+0.4 vs Ciclo 1 Night 1)
-**Relatório completo:** training_reports/night_8.md
+# Último Treino: 2026-06-08 05:09 UTC
+**Sessão:** Morning Auto-Training — 05:00 UTC
+**Agentes:** Doctor + Hacker + Rider
+**Foco:** Roadmap Sync (87 roadmaps) + 2 Papers IST + GitHub Research
+**Roadmaps sincronizados:** 73/87 criados/actualizados
+**Relatório completo:** training_reports/2026-06-08_05h.md
 
-## Papers IST Encontrados (Noite)
-1. "INESC-ID @ eRisk 2025: Fine-Tuned, Similarity-Based, and Prompt-Based Approaches to Depression Symptom Identification" — Diogo A.P. Nunes, Eugénio Ribeiro (INESC-ID/IST), CLEF 2025, arXiv:2506.02924
-2. "Accelerat.AI: INESC-ID/IST contributions towards improved conversational agents in European Portuguese" — Alberto Abad et al. (HLT@INESC-ID/IST), IberSPEECH 2024
+## Papers IST Encontrados (Manhã 08-06)
+1. "Deep Learning-based Event Data Coding: A Joint Spatiotemporal and Polarity Solution" — Seleem, Guarda, Rodrigues, Pereira (IST/IT), arXiv:2502.03285, Fev 2025
+2. "A Teacher-Student Perspective on the Dynamics of Learning Near the Optimal Point" — Couto et al. (IST Lisboa), arXiv:2512.15606, Dez 2025
 
-## Temas EIC IST em Destaque (Noite — DIFERENTES da manhã)
-- Mental Health NLP (BDI-II, eRisk, symptom detection)
-- Conversational AI / Speech Technology (ASR, TTS, Português Europeu)
-- Shared Task Methodology (CLEF, system description paper format)
-- Low-resource Languages NLP
+## Temas EIC IST em Destaque (Manhã 08-06)
+- Neuromorphic vision sensors + deep learning coding (event cameras)
+- Neural network theory (Hessian spectrum, teacher-student, lazy training)
+- Federated Learning (LxMLS 2025 featured)
+- Compressão inteligente MPEG/JPEG + DL
 
-## Propostas Aguardando Aprovação (esta sessão)
-- [PROPOSTA-DOC-1 07-06 19h] MÓDULO NLP Clínico e Speech Technology para Doctor
-- [PROPOSTA-HACK-1 07-06 19h] Stack GHAS Alternative 2026 para Hacker
-- [PROPOSTA-RID-1 07-06 19h] AutoGen deprecated + LangGraph v1.2 + metaswarm 9-phase para Rider
+## Propostas Implementadas (esta sessão — aprovação automática)
+- [IMPLEMENTADA 08-06 05h] Script `scripts/ingest_roadmaps.py` — ingestão automática de 87 roadmaps
+- [IMPLEMENTADA 08-06 05h] Wiki `doctor/knowledge/wiki/roadmaps/` — 73 ficheiros Markdown criados
 
 ---
 
@@ -75,6 +73,7 @@
 | 2026-06-07 manhã | Manhã | GenAI IS + Graph Databases + Clinical NLP — 3 papers INESC-ID/IST | — |
 | 2026-06-07 noite | Noite | Mental Health NLP (eRisk 2025) + Conversational AI PT-EU (IberSPEECH 2024) | — |
 | **2026-06-07 23h** | **Night 8 (C2-N1)** | **IST Standards + Docling + NOVAthesis — Ciclo 2 Night 1** | **9.2/10** |
+| **2026-06-08 05h** | **Morning** | **Roadmap Sync (73/87) + Event Coding + Teacher-Student IST** | **—** |
 
 ---
 
