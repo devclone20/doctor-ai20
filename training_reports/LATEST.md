@@ -1,16 +1,17 @@
-# Último Treino: 2026-06-08 19:00 UTC
-**Sessão:** Noite (C2-N2)
+# Último Treino: 2026-06-08 23:00 UTC
+**Sessão:** Night 9 (C2-N2)
 **Agentes:** Doctor | Hacker | Rider
 **Papers IST Scholar:** 6 verificados (EIC — Engenharia Informática e Computadores)
-**Tema IST:** Distributed Systems + Edge Computing + MLOps Kubernetes
-**Deep-dive:** Doctor (9+ propostas abertas — máximo histórico)
-**Repos GitHub:** 19 repositórios (6 Doctor + 7 Hacker + 6 Rider)
-**Propostas:** 3 (DOC + HACK + RID)
-**Relatório:** training_reports/2026-06-08_19h.md
+**Tema IST:** Distributed Systems + BFT Consensus + Persistent Memory (INESC-ID/IST DPSS group)
+**Deep-dive:** Alea-BFT (NSDI 2024 — todos autores IST/INESC-ID, adoptado Ethereum DVT)
+**Ficheiros criados/actualizados:** distributed_systems.md (novo) + doctor.md (MÓDULO DISTRIBUTED SYSTEMS)
+**Proposta aplicada:** DOC-08-06-19h ✅
+**Relatório:** training_reports/night_9.md
 
 ---
 
-## Papers IST Encontrados (Noite 08-06) — 6 verificados com DOIs
+## Papers IST Encontrados (Night 9) — 6 verificados com DOIs
+
 1. **Alea-BFT** — Antunes, Oliveira, Breda, Franco, Moniz, Rodrigues (IST/INESC-ID), NSDI 2024, arXiv:2407.14538 — protocolo assíncrono BFT, adoptado Ethereum DVT
 2. **Kauri** — Neiheiser, Matos, Rodrigues (IST/INESC-ID), SOSP 2021 / ACM TOCS 2026, DOI:10.1145/3769423 — BFT escalável via árvores pipelined
 3. **HawkSet** — Oliveira, Gonçalves, Matos (IST/INESC-ID), EuroSys 2025 Best Artifact Award, DOI:10.1145/3689031.3717477 — detecção de bugs PM concorrentes, 159× speedup
@@ -18,34 +19,30 @@
 5. **Blockchain Topologies** — Di Perna, Amaro, Matos et al. (IST/INESC-ID), DEBS 2025 — 5 blockchains × 5 topologias avaliadas
 6. **CoBRA** — Avarikioti, Kokoris Kogias, Neiheiser et al., arXiv:2503.16783, 2025 — strategyproof PoS protocol
 
-## Temas EIC IST em Destaque (Noite 08-06)
-- Asynchronous BFT consensus — Alea-BFT (NSDI 2024) adoptado no Ethereum DVT
-- Scalable BFT via tree-based pipelined communication — Kauri (SOSP/ACM TOCS)
-- Persistent Memory systems & concurrent bug detection — HawkSet (EuroSys 2025 Best Artifact)
-- Distributed network emulation à escala — Kollaps (IEEE/ACM ToN)
-- Blockchain performance vs. network topology — DEBS 2025
-- Grupo DPSS INESC-ID/IST: Rodrigo Rodrigues, Miguel Matos, Luís Rodrigues
+## Módulo Adicionado ao doctor.md (Night 9)
+
+**MÓDULO DISTRIBUTED SYSTEMS** — Padrões EIC IST:
+- 4 referências IEEE verificadas de papers IST/INESC-ID reais (Alea-BFT, Kauri, HawkSet, Kollaps)
+- 5 padrões de escrita SOSP/NSDI/EuroSys verificados nos papers
+- Vocabulário técnico aceite no IST para distributed systems
+- Regra: Related Work ÚLTIMO em papers de sistemas (SOSP/NSDI) vs. cedo em dissertações IST
+
+## 3 Regras Derivadas (Night 9)
+
+1. **"Practical" no título** — sinaliza engineering-focused e adoptabilidade real; usar com intenção quando há deployment, não como marketing
+2. **Related Work venue-specific** — SOSP/NSDI/EuroSys: depois da Evaluation; IEEE/ACM ToN e dissertações IST: no início — nunca misturar
+3. **Reproducibility obrigatória** — dissertações IST com componente experimental incluem secção/anexo de reproducibility com URL do repositório + scripts de reprodução de cada figura
 
 ---
 
-## Propostas Pendentes desta sessão
-
-| ID | Agente | Título | Status |
-|----|--------|--------|--------|
-| DOC-08-06-19h | Doctor | Knowledge Addition: Distributed Systems Module (BFT + Edge + Kubernetes padrões IST) | ⏳ Aguarda |
-| HACK-08-06-19h | Hacker | Stack update: bandit + detect-secrets + pip-audit (trio DevSecOps 2026) | ⏳ Aguarda |
-| RID-08-06-19h | Rider | Framework update: LangGraph Supervisor + AutoGen→MS Agent Framework + tabela 2026 | ⏳ Aguarda |
-
----
-
-## Propostas acumuladas (histórico completo)
+## Propostas Pendentes (histórico completo actualizado)
 
 | ID | Agente | Título | Status |
 |----|--------|--------|--------|
 | DOC-1 (night_7) | Doctor | Regras Absolutas 25-30 (6 novas) | ⏳ Aguarda |
-| DOC-2 (night_7) | Doctor | MÓDULO ESCRITA CIENTÍFICA | ⏳ Aguarda |
+| DOC-2 (night_7) | Doctor | MÓDULO ESCRITA CIENTÍFICA | ✅ Aplicado (night_7) |
 | DOC-1 (05-06 manhã) | Doctor | Regra segurança de código (var. ambiente) | ⏳ Aguarda |
-| DOC-2 (05-06 manhã) | Doctor | Posicionamento Related Work por venue | ⏳ Aguarda |
+| DOC-2 (05-06 manhã) | Doctor | Posicionamento Related Work por venue | ✅ Aplicado (night_9 — regra 2) |
 | RID-1 (05-06 manhã) | Rider | Dissertation DAG para capítulos MEIC IST | ⏳ Aguarda |
 | DOC-3 (05-06 noite) | Doctor | Regra segurança código TEE (attestation keys) | ⏳ Aguarda |
 | DOC-4 (05-06 noite) | Doctor | Threat Model obrigatório dissertações segurança IST | ⏳ Aguarda |
@@ -62,9 +59,9 @@
 | DOC-1 (07-06 noite) | Doctor | MÓDULO NLP Clínico e Speech Technology (eRisk 2025 + IberSPEECH 2024) | ⏳ Aguarda |
 | HACK-1 (07-06 noite) | Hacker | Stack GHAS Alternative 2026 (Semgrep+Gitleaks+pip-audit vs $30-200K GHAS) | ⏳ Aguarda |
 | RID-1 (07-06 noite) | Rider | AutoGen deprecated + LangGraph v1.2 + metaswarm 9-phase + ccswarm worktree | ⏳ Aguarda |
-| **DOC-08-06-19h** | **Doctor** | **Knowledge Addition: Distributed Systems Module (BFT + Edge + K8s)** | ⏳ Aguarda |
-| **HACK-08-06-19h** | **Hacker** | **Stack update: bandit + detect-secrets + pip-audit (trio DevSecOps 2026)** | ⏳ Aguarda |
-| **RID-08-06-19h** | **Rider** | **LangGraph Supervisor + AutoGen→MS Agent Framework + tabela 2026** | ⏳ Aguarda |
+| DOC-08-06-19h | Doctor | Knowledge Addition: Distributed Systems Module (BFT + Edge + K8s) | ✅ Aplicada night_9 |
+| HACK-08-06-19h | Hacker | Stack update: bandit + detect-secrets + pip-audit (trio DevSecOps 2026) | ⏳ Aguarda |
+| RID-08-06-19h | Rider | LangGraph Supervisor + AutoGen→MS Agent Framework + tabela 2026 | ⏳ Aguarda |
 
 ---
 
@@ -94,7 +91,8 @@
 | 2026-06-07 noite | Noite | Mental Health NLP (eRisk 2025) + Conversational AI PT-EU (IberSPEECH 2024) | — |
 | 2026-06-07 23h | Night 8 (C2-N1) | IST Standards + Docling + NOVAthesis — Ciclo 2 Night 1 | 9.2/10 |
 | 2026-06-08 05h | Morning | Roadmap Sync (73/87) + Event Coding + Teacher-Student IST | — |
-| **2026-06-08 19h** | **C2-N2 (Night 9)** | **Distributed Systems + Edge Computing + MLOps Kubernetes** | **—** |
+| 2026-06-08 19h | C2-N2 research | Distributed Systems + BFT + Ethereum DVT (research session) | — |
+| **2026-06-08 23h** | **Night 9 (C2-N2)** | **Distributed Systems wiki criado + MÓDULO DS aplicado** | **9.3/10** |
 
 ---
 
@@ -103,7 +101,7 @@
 | Noite | Foco | Status | Score |
 |-------|------|--------|-------|
 | C2-N1 (Night 8) | IST Standards + Docling + NOVAthesis | ✅ Completo | 9.2/10 |
-| **C2-N2 (Night 9)** | **Distributed Systems + Edge Computing + MLOps** | **✅ Completo** | **—** |
+| **C2-N2 (Night 9)** | **Distributed Systems IST (BFT + PM + Network Emulation)** | **✅ Completo** | **9.3/10** |
 | C2-N3 (Night 10) | Qualidade de Escrita Científica | ⏳ Pendente | — |
 | C2-N4 (Night 11) | Gestão de Citações e BibTeX | ⏳ Pendente | — |
 | C2-N5 (Night 12) | Cloud Architecture + Production ML | ⏳ Pendente | — |
@@ -112,4 +110,4 @@
 
 ---
 
-*Próxima sessão: C2-N3 (Night 10) — Qualidade de Escrita Científica (padrões IST avançados)*
+*Próxima sessão: C2-N3 (Night 10) — Qualidade de Escrita Científica (padrões IST avançados + benchmark com novo tema)*

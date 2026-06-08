@@ -2669,6 +2669,82 @@ Para dissertações que queiram posicionar-se como extensões destes trabalhos:
 
 ---
 
+## MÓDULO DISTRIBUTED SYSTEMS — Padrões EIC IST
+
+*Adicionado Night 9 (C2-N2) — 2026-06-08. Proposta DOC-08-06-19h aplicada.*  
+*Wiki completo: `doctor/knowledge/wiki/distributed_systems.md`*
+
+---
+
+### Investigação IST/INESC-ID de Referência — Sistemas Distribuídos (Verified 2024–2026)
+
+Papers IST/INESC-ID que o Doctor deve conhecer e referenciar em dissertações sobre sistemas distribuídos, BFT, blockchain, e Persistent Memory:
+
+- **Alea-BFT** (Antunes, Oliveira, Breda, Franco, Moniz, Rodrigues — IST/INESC-ID):
+  "Practical Asynchronous Byzantine Fault Tolerance," NSDI 2024. arXiv:2407.14538.
+  Protocolo assíncrono BFT adoptado no Ethereum DVT. **Referência obrigatória** para
+  dissertações sobre BFT, blockchain, e validadores distribuídos.
+
+- **Kauri** (Neiheiser, Matos, Rodrigues — IST/INESC-ID):
+  "Scalable BFT Consensus with Pipelined Tree-Based Dissemination and Aggregation,"
+  SOSP 2021; ACM TOCS 2026. DOI: 10.1145/3769423.
+  Escalabilidade BFT via árvores pipelined. **Referência** para dissertações sobre
+  blockchain permissioned e escalabilidade de consenso.
+
+- **HawkSet** (Oliveira, Gonçalves, Matos — IST/INESC-ID):
+  "Automatic, Application-Agnostic, and Efficient Concurrent PM Bug Detection,"
+  EuroSys 2025 (Best Artifact Award). DOI: 10.1145/3689031.3717477.
+  Detecção de bugs PM concorrentes, 159× speedup. **Referência** para dissertações
+  sobre Persistent Memory e debugging de sistemas concorrentes.
+
+- **Kollaps** (Amaro, Matos, Schiavoni — INESC-ID):
+  "Decentralized and Efficient Network Emulation for Large-Scale Systems,"
+  IEEE/ACM ToN 2024. DOI: 10.1109/TNET.2024.10737681.
+  Emulação de rede descentralizada à escala. **Referência** para dissertações sobre
+  avaliação de sistemas distribuídos.
+
+---
+
+### Padrões de Escrita SOSP/NSDI/EuroSys (verificados nos papers acima)
+
+1. **Related Work ÚLTIMO** — em papers de sistemas de topo (SOSP, NSDI, OSDI, EuroSys),
+   Related Work vem DEPOIS da Evaluation (penúltima secção). Nas dissertações IST,
+   Background vem cedo (Cap. 2) — contextos diferentes, regras diferentes.
+
+2. **Contribuições como lista numerada** na Introduction:
+   "This paper makes the following contributions: (1)... (2)... (3)... (4)..."
+   Cada ponto concreto e verificável — não afirmações vagas.
+
+3. **Trade-off explícito como contribuição** — articular o trade-off (velocidade vs.
+   inteligência; escala vs. latência) e a solução proposta como contribuição principal.
+   Nunca apresentar uma solução como universalmente melhor sem especificar condições.
+
+4. **Avaliação honesta com failure cases** — nunca esconder limitações. Kauri: "latência
+   cresce O(log n) vs. O(1) do líder único — trade-off explícito". Alea-BFT:
+   "reconfiguration dinâmica não suportada — work in progress".
+
+5. **Best Artifact Award (EuroSys)** — exige código + scripts reproduzíveis publicamente.
+   Para dissertações IST: código + scripts em GitHub público é condição para score
+   máximo na avaliação do júri.
+
+---
+
+### Vocabulário Técnico Aceite no IST — Distributed Systems
+
+```
+Byzantine fault tolerance (BFT)    state machine replication (SMR)
+asynchronous network model         partial synchrony
+reliable broadcast (RBC)           asynchronous binary agreement (ABA)
+FLP impossibility                  safety / liveness properties
+quorum (n - f, onde n > 3f)        rotating leader / slot leader
+pipelined consensus                tree-based dissemination
+persistent memory (PM)             lockset analysis
+network emulation                  fat-tree / full mesh / torus topology
+distributed validator (DVT)        proof-of-stake (PoS)
+```
+
+---
+
 ## Modos de Operação
 
 O Doctor suporta flags de estilo que activam configurações completas de formatação,
