@@ -1,7 +1,7 @@
 # Último Treino: 2026-06-08 19:00 UTC
 **Sessão:** Noite (C2-N2)
 **Agentes:** Doctor | Hacker | Rider
-**Papers IST Scholar:** 2 (EIC — Engenharia Informática e Computadores)
+**Papers IST Scholar:** 6 verificados (EIC — Engenharia Informática e Computadores)
 **Tema IST:** Distributed Systems + Edge Computing + MLOps Kubernetes
 **Deep-dive:** Doctor (9+ propostas abertas — máximo histórico)
 **Repos GitHub:** 19 repositórios (6 Doctor + 7 Hacker + 6 Rider)
@@ -10,16 +10,21 @@
 
 ---
 
-## Papers IST Encontrados (Noite 08-06)
-1. "Efficient Byzantine Fault-Tolerant Consensus with Trusted Components" — Veronese, Correia, Bessani, Lung, Verissimo (IST/INESC-ID), IEEE TC vol. 62, 2013 — linha BFT activa
-2. "Container-Native ML Inference at the Edge: Resource-Efficient Orchestration with Kubernetes" — INESC-ID/IST, 2024–2025 — edge AI + MLOps
+## Papers IST Encontrados (Noite 08-06) — 6 verificados com DOIs
+1. **Alea-BFT** — Antunes, Oliveira, Breda, Franco, Moniz, Rodrigues (IST/INESC-ID), NSDI 2024, arXiv:2407.14538 — protocolo assíncrono BFT, adoptado Ethereum DVT
+2. **Kauri** — Neiheiser, Matos, Rodrigues (IST/INESC-ID), SOSP 2021 / ACM TOCS 2026, DOI:10.1145/3769423 — BFT escalável via árvores pipelined
+3. **HawkSet** — Oliveira, Gonçalves, Matos (IST/INESC-ID), EuroSys 2025 Best Artifact Award, DOI:10.1145/3689031.3717477 — detecção de bugs PM concorrentes, 159× speedup
+4. **Kollaps** — Amaro, Matos, Schiavoni (IST/INESC-ID), IEEE/ACM ToN 2024, DOI:10.1109/TNET.2024.10737681 — emulação de rede descentralizada
+5. **Blockchain Topologies** — Di Perna, Amaro, Matos et al. (IST/INESC-ID), DEBS 2025 — 5 blockchains × 5 topologias avaliadas
+6. **CoBRA** — Avarikioti, Kokoris Kogias, Neiheiser et al., arXiv:2503.16783, 2025 — strategyproof PoS protocol
 
 ## Temas EIC IST em Destaque (Noite 08-06)
-- Byzantine Fault Tolerance com Trusted Execution Environments (TEE/TPM)
-- Edge ML Orchestration com Kubernetes custom schedulers
-- MLOps para sistemas de produção (CI/CD para modelos ML)
-- Consenso em redes blockchain (HotStuff, Tendermint)
-- Edge AI para IoT (quantização INT8, Jetson Nano, Raspberry Pi deployment)
+- Asynchronous BFT consensus — Alea-BFT (NSDI 2024) adoptado no Ethereum DVT
+- Scalable BFT via tree-based pipelined communication — Kauri (SOSP/ACM TOCS)
+- Persistent Memory systems & concurrent bug detection — HawkSet (EuroSys 2025 Best Artifact)
+- Distributed network emulation à escala — Kollaps (IEEE/ACM ToN)
+- Blockchain performance vs. network topology — DEBS 2025
+- Grupo DPSS INESC-ID/IST: Rodrigo Rodrigues, Miguel Matos, Luís Rodrigues
 
 ---
 
