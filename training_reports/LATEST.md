@@ -1,12 +1,12 @@
-# Último Treino: 2026-06-09 19:00 UTC
-**Sessão:** C2-N3 Night
-**Agentes:** Doctor | Hacker | Rider
-**Papers IST Scholar:** 2 verificados (EIC — Engenharia Informática e Computadores)
-**Tema IST:** Computer Vision + Deep Learning Multimedia (JPEG Pleno PCC + DL-JEC Event Cameras — IST/IT Lisboa, Fernando Pereira group)
-**Deep-dive:** Doctor (Qualidade de Escrita Científica + MÓDULO CV/Multimedia IST)
-**Repos GitHub:** 12 (4 Doctor + 4 Hacker + 4 Rider)
-**Propostas:** 3 (aguardam aprovação humana)
-**Relatório:** training_reports/2026-06-09_19h.md
+# Último Treino: 2026-06-09 23:00 UTC
+**Sessão:** Night 10 (Ciclo 2, Night 4)
+**Agente:** Doctor
+**Foco:** Gestão de Citações e BibTeX — Evolução 2025/2026 + Papers IST Ciclo 2
+**Wiki actualizada:** `citation_styles.md` — 4 novas secções (11–14)
+**Novos BibTeX IST:** 6 papers verificados (Alea-BFT, Kauri, HawkSet, JPEG Pleno, DL-JEC, Kollaps)
+**Testes de conversão:** 5 novos (C2-N4) usando papers IST reais
+**Score:** 9.4/10
+**Relatório:** training_reports/night_10.md
 
 ---
 
@@ -78,7 +78,8 @@
 | 2026-06-08 19h | C2-N2 research | Distributed Systems + BFT + Ethereum DVT (research session) | — |
 | 2026-06-08 23h | Night 9 (C2-N2) | Distributed Systems wiki criado + MÓDULO DS aplicado | 9.3/10 |
 | 2026-06-09 05h | C2-N3 Morning | Robótica RL + NLP Sparse Attention IST + 15 proposals + 73 roadmaps | 9.1/10 |
-| **2026-06-09 19h** | **C2-N3 Night** | **CV/DL IST (JPEG Pleno PCC + DL-JEC event cameras) + Escrita Científica** | **9.2/10** |
+| 2026-06-09 19h | C2-N3 Night | CV/DL IST (JPEG Pleno PCC + DL-JEC event cameras) + Escrita Científica | 9.2/10 |
+| **2026-06-09 23h** | **Night 10 (C2-N4)** | **Citações/BibTeX 2025/2026 + Zotero 9 + JabRef 6 + 5 testes IST + AI citation** | **9.4/10** |
 
 ---
 
@@ -89,12 +90,12 @@
 | C2-N1 (Night 8) | IST Standards + Docling + NOVAthesis | ✅ Completo | 9.2/10 |
 | C2-N2 (Night 9) | Distributed Systems IST (BFT + PM + Network Emulation) | ✅ Completo | 9.3/10 |
 | C2-N3 Morning | RL/Fed. + NLP IST + 15 proposals + 73 roadmaps | ✅ Completo | 9.1/10 |
-| **C2-N3 Night** | **CV/DL IST + Qualidade Escrita Científica** | **✅ Completo** | **9.2/10** |
-| C2-N4 | Gestão de Citações e BibTeX | ⏳ Pendente | — |
+| C2-N3 Night | CV/DL IST + Qualidade Escrita Científica | ✅ Completo | 9.2/10 |
+| **C2-N4 (Night 10)** | **Citações/BibTeX: Zotero 9, JabRef 6, AI citation, 5 testes IST** | **✅ Completo** | **9.4/10** |
 | C2-N5 | Cloud Architecture + Production ML | ⏳ Pendente | — |
 | C2-N6 | Benchmark de Dissertação | ⏳ Pendente | — |
 | C2-N7 | Síntese Final + Actualização doctor.md | ⏳ Pendente | — |
 
 ---
 
-*Próxima sessão: C2-N4 — Gestão de Citações e BibTeX (biblatex-ieee, Zotero, JabRef, DOI resolution)*
+*Próxima sessão: C2-N5 — Cloud Architecture + Production ML (MLOps, model serving, LLMOps, arquitecturas de referência 2025/2026)*
