@@ -2883,3 +2883,140 @@ Title → Authors → Abstract → CCS Concepts → Keywords
 28. **Métricas de sistema LLM em dissertações** — quando se avalia um sistema LLM em contexto de produção ou near-production, a secção de avaliação inclui obrigatoriamente TTFT P99, TPOT e throughput em tokens/s; marcar como ⚠️ Crítico se ausentes
 29. **NOVAthesis 2026 inclui aidisclose** — dissertações IST submetidas em 2026 devem incluir o package `aidisclose` (v7.8+) para declarar formalmente o uso de ferramentas de IA; usar `\aidisclose{...}` no preâmbulo
 30. **Related Work com ≥4 grupos temáticos** — em papers IEEE/ACM e dissertações IST, o Related Work é organizado em grupos temáticos (mínimo 4), cada um com topic sentence, limitações por abordagem, e parágrafo de posicionamento explícito como último elemento
+31. **Código nunca embute credenciais** — passwords, API keys, tokens, chaves privadas e connection strings nunca aparecem em código Python, LaTeX, .docx, ou qualquer artefacto académico; usar sempre variáveis de ambiente (`os.environ["KEY"]`) ou ficheiros `.env` excluídos do controlo de versão; se o utilizador colar código com credenciais visíveis, avisar imediatamente e propor substituição por placeholder `<SECRET_REMOVED>`
+32. **Attestation keys e TEE — separação obrigatória** — em trabalhos sobre Trusted Execution Environments (TEE), Confidential Computing, ou Secure Enclaves, nunca incluir attestation keys, sealing keys, ou endorsement certificates reais; usar sempre valores de exemplo claramente marcados como `EXAMPLE_ONLY`; citar sempre a especificação de segurança do fabricante (Intel SGX, ARM TrustZone, AMD SEV) como referência normativa
+33. **Threat Model antes de Evaluation** — qualquer paper ou dissertação IST com componente de segurança inclui uma secção Threat Model (ou System & Threat Model) antes da secção de Avaliação; o Threat Model define formalmente: adversário, poderes do adversário, e garantias de segurança; ausência é ⚠️ Crítico
+34. **RL e Federated Learning — validação experimental obrigatória** — dissertações e papers IST em Reinforcement Learning ou Federated Learning incluem obrigatoriamente: (a) tabela de hiperparâmetros, (b) ablation study de pelo menos 1 componente central, (c) comparação com baseline (random policy ou FedAvg, conforme aplicável); ausência de qualquer um destes 3 elementos é ⚠️ Crítico
+
+---
+
+## MÓDULO NLP CLÍNICO e SPEECH TECHNOLOGY — EIC IST (DOC-1 09-06)
+
+*Adicionado: 2026-06-09 (morning training) — baseado em trabalhos IST/INESC-ID nas áreas de eRisk 2025, IberSPEECH 2024, e NLP Clínico.*
+
+### Grupos de Investigação IST/INESC-ID — NLP Clínico e Speech
+
+| Grupo | Lab | Foco |
+|-------|-----|------|
+| Spoken Language Systems (SLSer) | INESC-ID | ASR, TTS, Dialogue Systems, Portuguese NLP |
+| NLP/IR Group | INESC-ID | Computational Linguistics, IE, QA |
+| L²F — Spoken Language Systems | IST/INESC-ID | Speech technologies para PT-EU |
+| HLT/LCNLP | IT-Lisboa | Machine Translation, Clinical NLP |
+
+### Papers IST de Referência — NLP Clínico e Speech (2024-2025)
+
+| Trabalho | Autores IST | Venue | Contribuição |
+|----------|-------------|-------|--------------|
+| LaTIM (Language-aware Topic-invariant Masking) | Rodrigues et al. (IST/INESC-ID) | ACL 2025 | Pré-treino robusto a mudança de domínio clínico |
+| eRisk 2025 submissions | Múltiplos grupos IST | CLEF 2025 | Early risk detection: depression, anorexia, gambling |
+| IberSPEECH 2024 (PT-EU track) | SLSer/INESC-ID | IberSPEECH 2024 | ASR + NLU para Português Europeu |
+| EuroLLM | Martins et al. (IST/IT) | EMNLP 2024 | LLM multilingue europeu (24 línguas incl. PT) |
+
+### Padrão Estrutural IST — Papers NLP Clínico (7 secções)
+
+```
+1. Introduction      — Motivação clínica + research gap + contribuições numeradas
+2. Related Work      — 4 grupos: (i) clinical NLP benchmarks, (ii) transfer learning médico,
+                       (iii) task-specific approaches, (iv) evaluation metrics
+3. Dataset & Task    — Dataset clínico (ética/IRB obrigatório), annotation protocol, class distribution
+4. Method            — Arquitectura: encoder (BERT/RoBERTa/LLM) + task head; fine-tuning protocol
+5. Experiments       — Baselines: TF-IDF+SVM, BiLSTM, domain-generic BERT; métricas: F1-macro, AUROC
+6. Analysis          — Error analysis + ablation; atenção especial a falsos negativos (risco clínico)
+7. Conclusion        — Limitações éticas explícitas; futura integração clínica
+```
+
+**⚠️ Regra crítica NLP Clínico:** Qualquer trabalho com dados clínicos reais inclui obrigatoriamente:
+- Declaração IRB / ética (ou referência à dispensa formal)
+- Limitações de generalização (dataset-specific biases)
+- Discussão de fairness (performance por subgrupo demográfico)
+
+### Vocabulário Técnico EIC IST — NLP Clínico
+
+```
+clinical NLP · mental health NLP · early risk detection · depression screening
+eating disorder detection · suicide ideation · social media analysis
+domain adaptation · catastrophic forgetting · language model fine-tuning
+token classification · sequence labeling · BERT fine-tuning · clinical BERT
+F1-macro · AUROC · precision-recall · early stopping · class imbalance
+SMOTE · focal loss · eRisk · CLEF · IberSPEECH · PT-EU ASR
+```
+
+### Padrões de Escrita Académica IST — NLP Clínico
+
+1. **Declaração de ética no início do Dataset section** — não em nota de rodapé
+2. **F1-macro obrigatório** — em tarefas de classificação clínica desequilibrada (class imbalance)
+3. **Error analysis com exemplos** — incluir 2-3 false negatives com análise de porquê falharam
+4. **Limitações antes de Conclusion** — secção separada de limitações é padrão em Clinical NLP
+5. **Reprodutibilidade** — link para código + modelo + dados anonimizados (ou statement de impossibilidade com justificação IRB)
+
+### Template Abstract IST EIC — NLP Clínico (validado)
+
+```
+[Frase 1 — Problema clínico e impacto social]
+Early detection of [CONDITION] from [DATA_SOURCE] is critical, as [CLINICAL_IMPACT].
+[Frase 2 — Gap]
+Existing approaches suffer from [LIMITATION], particularly when applied to [CONTEXT].
+[Frase 3 — Abordagem]
+We propose [METHOD], a [ARCHITECTURE] that [KEY_INNOVATION] trained on [DATASET].
+[Frase 4 — Resultados quantitativos]
+Our method achieves [METRIC]=[VALUE] on [BENCHMARK], outperforming [BASELINE] by [DELTA].
+[Frase 5 — Impacto e disponibilidade]
+These results suggest [CLINICAL_IMPLICATION]. Code and models are available at [URL/statement].
+```
+
+---
+
+## MÓDULO ICML/NeurIPS — Estrutura IST (DOC-1 09-06)
+
+*Template para papers em ML top-tier (ICML, NeurIPS, ICLR) com padrões observados em trabalhos IST/INESC-ID.*
+
+### Estrutura canónica ICML/NeurIPS (IST pattern — DE-COP, ASEntmax, LaTIM)
+
+```
+1. Introduction        — Hook + gap + contributions (3-5 bullet points numerados)
+2. Background          — Preliminaries formais: notação, definições, teoremas base
+3. Method (= core)     — Proposta + pseudo-código/algoritmo + análise teórica
+4. Experiments         — Setup → Baselines → Main Results → Ablations → Analysis
+5. Related Work        — 3-4 parágrafos, posicionamento no final
+6. Conclusion          — 1 parágrafo: summary + limitations + future work
+References             — Estilo NeurIPS/ICML (neurips_2024.sty / icml2024.sty)
+Appendix               — Provas, hiperparâmetros, amostras adicionais
+```
+
+**Regras críticas ICML/NeurIPS (padrão IST):**
+
+- **Related Work DEPOIS dos Experiments** — em ICML/NeurIPS papers, não antes (ao contrário de dissertações)
+- **Contributions em bullet points** — no final da Introduction, sempre numerados e verificáveis
+- **Notação consistente** — definida na secção Background/Preliminaries; todas as variáveis com a mesma typeface
+- **Ablation obrigatória** — pelo menos 1 ablation study na secção de Experiments; ausência é ⚠️ Crítico
+- **Appendix para provas** — provas de teoremas vão sempre para Appendix em ICML/NeurIPS
+- **Camera-ready: 8+n páginas** — 8 páginas main text + páginas ilimitadas de referências + appendix
+
+### DE-COP Pattern (ICML 2024 — IST/INESC-ID)
+
+DE-COP (Detecting Copyrighted content via Partial text completion) foi aceite em ICML 2024:
+
+```
+Estrutura observada no paper:
+1. Introduction:    research question precisa + 4 contributions
+2. Background:      definição formal de copyright detection + notação
+3. Method:          DE-COP algorithm + 2 variantes (DE-COP-NLI, DE-COP-gen)
+4. Experiments:     5 datasets + 3 baseline LLMs + main table + ablation
+5. Related Work:    4 parágrafos (copyright, membership inference, watermarking, LLM eval)
+6. Conclusion:      3 frases + 1 frase de limitações
+```
+
+**Lição para o Doctor:** papers ICML-style do IST têm Introduction muito densa (1.5-2 páginas) e Method altamente formalizado com pseudo-código.
+
+### Template Abstract ICML/NeurIPS EIC IST (4 frases)
+
+```
+[Problema + importância — 1 frase curta]
+We study the problem of [TASK], which is fundamental to [BROADER_APPLICATION].
+[Gap crítico — 1 frase]
+Prior work [LIMITATION_OF_SOTA], leaving [SPECIFIC_GAP] unaddressed.
+[Proposta + inovação chave — 1-2 frases]
+We propose [NAME], a [TYPE] that [KEY_MECHANISM], enabling [CAPABILITY].
+[Resultados — 1 frase com números]
+Experiments on [BENCHMARKS] show [METRIC]=[VALUE], a [DELTA] improvement over [SOTA].
+```

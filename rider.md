@@ -1261,3 +1261,235 @@ Texto recolhido da web      → sanitizar_input(html_text, "web")
 Input do utilizador         → sanitizar_input(user_text, "utilizador")
 ```
 **Nunca** passar input externo directamente para um prompt sem sanitização.
+
+---
+
+## MÓDULO OMEGA SUPERVISOR — Pattern de Orquestração (RID-OMEGA-2026)
+
+*Adicionado: 2026-06-09 (morning training). Inspirado em LangGraph Supervisor + metaswarm 9-phase.*
+
+### Omega Supervisor Pattern
+
+O Omega Supervisor é o agente de mais alto nível na hierarquia do Rider.
+Não executa tarefas directamente — **planeia, delega, valida, e itera**.
+
+```
+┌─────────────────────────────────────────────────────┐
+│                  OMEGA SUPERVISOR                    │
+│   Planeia missão → Decompõe em DAG → Delega waves   │
+│   Verifica qualidade → Decide retry ou accept        │
+└────────────┬────────────────────────────────────────┘
+             │  delega
+    ┌────────┴─────────────────────────────┐
+    ▼                                      ▼
+SPECIALIST A                         SPECIALIST B
+(Doctor — escrita)                   (Hacker — segurança)
+    │                                      │
+    └───────────────┬──────────────────────┘
+                    ▼
+             VALIDATOR AGENT
+             (verifica output)
+                    │
+                    ▼
+             OMEGA SUPERVISOR
+             (aceita ou retry)
+```
+
+### Omega Supervisor — Regras de Operação
+
+```python
+OMEGA_RULES = {
+    "max_retries_per_task": 3,
+    "quality_gate": 0.85,       # score mínimo do validator
+    "escalation_threshold": 2,  # falhas consecutivas → escalar para humano
+    "wave_timeout_s": 300,      # timeout por wave de agentes
+    "audit_log": True,          # todas as decisões são logged
+}
+
+class OmegaSupervisor:
+    """
+    Supervisiona waves de agentes especializados.
+    Decide: continuar → retry → escalar → terminar.
+    """
+    def dispatch_wave(self, tasks: list[dict]) -> list[dict]:
+        """Executa uma wave de tarefas em paralelo."""
+        ...
+
+    def validate_outputs(self, outputs: list[dict]) -> float:
+        """Chama o Validator Agent. Retorna score 0-1."""
+        ...
+
+    def decide_next_action(self, score: float, attempt: int) -> str:
+        """Retorna: 'accept' | 'retry' | 'escalate' | 'abort'."""
+        if score >= OMEGA_RULES["quality_gate"]:
+            return "accept"
+        if attempt < OMEGA_RULES["max_retries_per_task"]:
+            return "retry"
+        if attempt >= OMEGA_RULES["escalation_threshold"]:
+            return "escalate"
+        return "abort"
+```
+
+### Quando usar Omega Supervisor vs Flat Coordination
+
+```
+Tarefa simples (1-2 agentes, 1 step)  → Flat coordination (nenhum supervisor)
+Tarefa média (2-4 agentes, 2-3 steps) → LangGraph Supervisor básico
+Tarefa complexa (4+ agentes, ≥5 steps, quality gates) → Omega Supervisor
+Missão crítica (risco de erro alto)   → Omega Supervisor + Validator Agent
+```
+
+---
+
+## MÓDULO FRAMEWORKS 2026 — Tabela Comparativa (RID-FW-2026)
+
+*Adicionado: 2026-06-09. Estado actual dos principais frameworks de multi-agent orchestration.*
+
+### Tabela de Frameworks de Multi-Agent Orchestration 2026
+
+| Framework | Empresa | Estado 2026 | Stars | Pattern Principal | Python |
+|-----------|---------|-------------|-------|-------------------|--------|
+| **LangGraph** | LangChain | ✅ Activo (v1.2) | 120k+ | State machine + DAG | ✅ |
+| **Microsoft Agent Framework** | Microsoft | ✅ Activo (AutoGen successor) | ~30k | Actor model + GroupChat | ✅ |
+| **CrewAI** | CrewAI Inc | ✅ Activo | ~25k | Role-based crews | ✅ |
+| **claude-swarm** | Community | ✅ Activo | ~3k | ASCII DAG + REPL | ✅ |
+| **metaswarm** | Community | ✅ Activo | ~500 | 9-phase workflow | ✅ |
+| **open-multi-agent** | Community | ✅ Activo | ~800 | Task tracing + DAG | ✅ |
+| ~~AutoGen v0.x~~ | ~~Microsoft~~ | ❌ **Deprecated** | — | — | — |
+
+### LangGraph v1.2 — Novidades (2026)
+
+```python
+# LangGraph v1.2 — Supervisor pattern (padrão)
+from langgraph_supervisor import create_supervisor
+from langgraph.prebuilt import create_react_agent
+
+# Criar agentes especializados
+doctor_agent  = create_react_agent(model, doctor_tools,  name="doctor")
+hacker_agent  = create_react_agent(model, hacker_tools,  name="hacker")
+
+# Criar supervisor
+supervisor = create_supervisor(
+    agents=[doctor_agent, hacker_agent],
+    model=model,
+    prompt="Decompose tasks and delegate to specialist agents."
+)
+
+# Executar
+result = supervisor.invoke({"messages": [{"role": "user", "content": task}]})
+```
+
+**Novidades LangGraph v1.2:**
+- `langgraph-supervisor` package standalone (não precisa de LangChain base)
+- Durable execution: agentes persistem através de falhas
+- Human-in-the-loop nativo: `interrupt_before` / `interrupt_after`
+- Multi-level hierarchies: supervisor de supervisores suportado
+
+### Microsoft Agent Framework (AutoGen successor)
+
+```python
+# Microsoft Agent Framework — ex-AutoGen
+# pip install microsoft-agent-framework (pacote renomeado)
+
+from microsoft_agents import AgentRuntime, GroupChatOrchestrator, ChatAgent
+
+# Criar agentes
+doctor = ChatAgent(name="Doctor", system_message=DOCTOR_SYSTEM_PROMPT)
+hacker = ChatAgent(name="Hacker", system_message=HACKER_SYSTEM_PROMPT)
+
+# GroupChat (padrão AutoGen migrado)
+group = GroupChatOrchestrator(agents=[doctor, hacker], max_rounds=10)
+result = await group.run_stream(task="Analisar segurança de dissertação")
+```
+
+**Nota de migração AutoGen → MS Agent Framework:**
+- `ConversableAgent` → `ChatAgent`
+- `GroupChatManager` → `GroupChatOrchestrator`
+- `UserProxyAgent` → `HumanAgent`
+- Pacote: `pyautogen` → `microsoft-agent-framework`
+
+---
+
+## MÓDULO DISSERTATION DAG — MEIC IST (RID-DAG-MEIC-2026)
+
+*Adicionado: 2026-06-09. DAG de dependências para o ciclo de escrita de dissertação MEIC IST.*
+
+### DAG de Capítulos MEIC IST
+
+```
+START
+  │
+  ▼
+[Cap. 1 — Introduction]  ←── define: scope, contributions, structure
+  │
+  ▼
+[Cap. 2 — Background / Related Work]  ←── requires: Introduction done
+  │
+  ├──► [Cap. 3 — System Design]  ←── requires: Background done
+  │         │
+  │         ▼
+  │    [Cap. 4 — Implementation]  ←── requires: Design approved
+  │         │
+  │         ▼
+  │    [Cap. 5 — Evaluation]  ←── requires: Implementation complete
+  │
+  └──► [Appendix A — Reproducibility]  ←── requires: Evaluation done
+
+[Cap. 6 — Conclusion]  ←── requires: ALL previous chapters done
+  │
+  ▼
+[Abstract + Keywords]  ←── requires: Conclusion done (write LAST)
+  │
+  ▼
+[Front matter: Acknowledgements, ToC, List of Figures]  ←── LAST
+```
+
+### DAG em Python — Rider pode orquestrar esta sequência
+
+```python
+DISSERTATION_DAG_MEIC = {
+    "intro": {
+        "depends_on": [],
+        "deliverable": "Capítulo 1 aprovado pelo orientador",
+        "doctor_command": "doctor write --chapter intro --style ist-meic",
+    },
+    "background": {
+        "depends_on": ["intro"],
+        "deliverable": "Capítulo 2 com ≥20 referências IEEE verificadas",
+        "doctor_command": "doctor write --chapter background --min-refs 20",
+    },
+    "design": {
+        "depends_on": ["background"],
+        "deliverable": "Diagrama de arquitectura + descrição textual",
+        "doctor_command": "doctor write --chapter design",
+    },
+    "implementation": {
+        "depends_on": ["design"],
+        "deliverable": "Código fonte + secção de implementação",
+        "doctor_command": "doctor write --chapter implementation",
+    },
+    "evaluation": {
+        "depends_on": ["implementation"],
+        "deliverable": "Tabela de resultados + ablation study",
+        "doctor_command": "doctor write --chapter evaluation --require-ablation",
+    },
+    "conclusion": {
+        "depends_on": ["intro", "background", "design", "implementation", "evaluation"],
+        "deliverable": "Conclusão + work planeado",
+        "doctor_command": "doctor write --chapter conclusion",
+    },
+    "abstract": {
+        "depends_on": ["conclusion"],
+        "deliverable": "Abstract com 4 elementos IEEE obrigatórios",
+        "doctor_command": "doctor write --chapter abstract --verify-4-elements",
+    },
+}
+```
+
+### Regras do Dissertation DAG
+
+1. **Abstract é SEMPRE o último a escrever** — não o primeiro; muitos estudantes IST erram isto
+2. **Capítulo 2 precisa de intro aprovada** — o scope do Related Work depende das contribuições definidas no Cap. 1
+3. **Evaluation só começa após Implementation** — nunca escrever resultados antes de ter os experimentos
+4. **Conclusão depende de TUDO** — nunca concluir antes de ter avaliação completa
+5. **Front matter é automático** — TOC, lista de figuras, e página de título são gerados automaticamente pelo NOVAthesis/LaTeX; não escrever manualmente

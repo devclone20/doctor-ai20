@@ -1011,3 +1011,211 @@ kingfisher scan --path . --format sarif --output kingfisher.sarif
 | Output SARIF para GitHub | Ambos suportam |
 
 **Fonte:** https://github.com/praetorian-inc/kingfisher
+
+---
+
+## MÓDULO SBOM — Software Bill of Materials (HACK-SBOM-2026)
+
+*Adicionado: 2026-06-09 (morning training). SBOM é obrigatório em contratos US Gov (CISA) e recomendado pelo ENISA para software crítico europeu.*
+
+### Stack SBOM 2026
+
+| Ferramenta | Linguagem | Formatos | Stars |
+|-----------|-----------|----------|-------|
+| **Syft** (Anchore) | Go | SPDX, CycloneDX, JSON | ~6k |
+| **Grype** (Anchore) | Go | Input: SBOM; Output: CVEs | ~9k |
+| **pip-audit** | Python | SBOM-compatible | ~1k |
+| **cdxgen** | Node.js | CycloneDX JSON/XML | ~2k |
+
+### Workflow SBOM completo (Python project)
+
+```bash
+# 1. Gerar SBOM com Syft
+syft packages python:requirements.txt -o cyclonedx-json > sbom.json
+# ou para projecto completo:
+syft packages . -o spdx-json > sbom.spdx.json
+
+# 2. Scan de vulnerabilidades com Grype (usando SBOM)
+grype sbom:sbom.json --output json > grype-report.json
+grype sbom:sbom.json --fail-on high  # falha CI se houver HIGH/CRITICAL
+
+# 3. Python-específico: pip-audit
+pip-audit --requirement requirements.txt --output json -o pip-audit-report.json
+pip-audit --fix  # auto-fix (com cuidado — verifica regressões)
+```
+
+### GitHub Actions — SBOM automático
+
+```yaml
+# .github/workflows/sbom.yml
+name: 📦 SBOM + Vulnerability Scan
+
+on: [push, pull_request]
+
+jobs:
+  sbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate SBOM with Syft
+        uses: anchore/sbom-action@v0
+        with:
+          format: cyclonedx-json
+          output-file: sbom.json
+
+      - name: Vulnerability scan with Grype
+        uses: anchore/scan-action@v4
+        with:
+          sbom: sbom.json
+          fail-build: true
+          severity-cutoff: high
+
+      - name: Upload SBOM as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.json
+```
+
+### Regra SBOM — quando aplicar
+
+```
+Projecto académico simples          → pip-audit basta
+Projecto com CI/CD ou deployment    → Syft + Grype obrigatório
+Software para cliente/organização   → SBOM em formato CycloneDX (requisito contratual)
+Dissertação com código publicado    → pip-audit + sbom.spdx.json no repositório
+```
+
+---
+
+## MÓDULO DOCUMENT SECURITY — Geração Segura de Documentos (HACK-DOC-2026)
+
+*Adicionado: 2026-06-09. Checklist de segurança para geração de documentos com python-docx, LaTeX e outros formatos académicos.*
+
+### Vetores de ataque em geração de documentos
+
+| Vector | Ferramenta | Mitigação |
+|--------|-----------|-----------|
+| LaTeX injection (`\input{/etc/passwd}`) | LaTeX | Sanitizar input; usar `\detokenize`; nunca `\input` com dados externos |
+| python-docx macro injection | python-docx | Não usar `.docm`; verificar XML raw; rejeitar templates desconhecidos |
+| Path traversal em nomes de ficheiro | Qualquer | `pathlib.Path(nome).name` — nunca concatenar directamente |
+| XXE em OOXML | python-docx | `defusedxml` para leitura de .docx externos |
+| Embedded scripts em PDF | LaTeX→PDF | `\nonstopmode`; auditar pacotes; sem `\write18` em produção |
+
+### Checklist de segurança — python-docx
+
+```python
+import re
+from pathlib import Path
+from defusedxml import minidom  # pip install defusedxml
+
+SAFE_FONTS  = {"Arial", "Times New Roman", "Calibri", "Courier New"}
+MAX_TEXT_LEN = 50_000
+
+def sanitize_text_for_docx(text: str) -> str:
+    """Remove caracteres de controlo e limita comprimento."""
+    # Remove null bytes e caracteres de controlo (excepto \n, \t)
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", text)
+    # Limitar comprimento
+    if len(text) > MAX_TEXT_LEN:
+        text = text[:MAX_TEXT_LEN] + "\n[TRUNCADO]"
+    return text
+
+def safe_filename(name: str) -> str:
+    """Garante que o nome de ficheiro não contém path traversal."""
+    return Path(name).name  # extrai apenas o nome base
+
+def safe_font(font_name: str) -> str:
+    """Valida que a fonte é da lista aprovada."""
+    return font_name if font_name in SAFE_FONTS else "Arial"
+```
+
+### Checklist de segurança — LaTeX
+
+```latex
+% NUNCA usar \input ou \include com dados do utilizador sem sanitização
+% NUNCA usar \write18 (shell escape) em documentos gerados automaticamente
+
+% SEGURO: usar \detokenize para dados externos
+\texttt{\detokenize{#1}}
+
+% SEGURO: usar \verb para código não confiável
+\verb|código_do_utilizador|
+
+% INSEGURO: interpolação directa
+Resultado: #1  % se #1 vier de input externo — NUNCA fazer isto sem sanitizar
+```
+
+### Regras absolutas — Geração de Documentos
+
+1. **Input do utilizador sempre sanitizado** — antes de inserir em .docx ou .tex
+2. **`\write18` desactivado** — em produção, nunca usar `--shell-escape` com input externo
+3. **Templates verificados** — só usar templates `.docx` de fontes conhecidas (IST official)
+4. **Nomes de ficheiro validados** — sempre `Path(nome).name` para evitar path traversal
+5. **Credenciais nunca nos documentos** — ver Regra #31 do Doctor
+
+---
+
+## MÓDULO DEVSECOPS 2026 — Trio Padrão (HACK-DEVS-2026)
+
+*Trio recomendado para projectos Python académicos e de investigação. Open-source, sem custo, compatível com GitHub Actions.*
+
+### Stack DevSecOps 2026 (Python)
+
+```
+bandit        → SAST (static analysis — vulns em código Python)
+detect-secrets → Secrets scanning com baseline (evita falsos positivos)
+pip-audit     → SCA (Software Composition Analysis — CVEs em dependências)
+gitleaks      → Secrets em histórico git
+```
+
+### Pre-commit config completo 2026
+
+```yaml
+# .pre-commit-config.yaml
+repos:
+  # 1. Secrets no código (detect-secrets com baseline)
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        name: "🔑 detect-secrets"
+        args: ["--baseline", ".secrets.baseline"]
+
+  # 2. SAST Python — bandit
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.8.3
+    hooks:
+      - id: bandit
+        name: "🔒 bandit SAST"
+        args: ["-r", ".", "-ll", "-x", "tests/"]
+
+  # 3. Secrets em git history — gitleaks
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.25.0
+    hooks:
+      - id: gitleaks
+        name: "🔐 gitleaks"
+
+  # 4. CVEs em dependências — pip-audit
+  - repo: https://github.com/pypa/pip-audit
+    rev: v2.9.0
+    hooks:
+      - id: pip-audit
+        name: "📦 pip-audit CVE scan"
+```
+
+### Comparação GHAS vs Open-Source 2026
+
+| Capacidade | GHAS (GitHub Advanced Security) | Open-Source Stack |
+|-----------|--------------------------------|------------------|
+| SAST | CodeQL (multi-lang) | Bandit (Python) + Semgrep |
+| Secrets | GitHub Secret Scanning | Gitleaks + detect-secrets |
+| SCA | Dependabot | pip-audit + Grype |
+| SBOM | Dependency graph | Syft + cdxgen |
+| Preço | $30-200k/ano (enterprise) | **Grátis** |
+| Integração | GitHub nativa | GitHub Actions |
+| Regras customizadas | CodeQL QL queries | Semgrep YAML rules |
+
+**Recomendação 2026:** Para projectos académicos e startups, o open-source stack cobre 85-90% das capacidades do GHAS a custo zero. GHAS só justifica quando CodeQL cross-language analysis é crítico e o budget existe.
