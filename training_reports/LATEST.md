@@ -1,46 +1,51 @@
-# Último Treino: 2026-06-09 05:19 UTC
-**Sessão:** C2-N3 Morning
+# Último Treino: 2026-06-09 19:00 UTC
+**Sessão:** C2-N3 Night
 **Agentes:** Doctor | Hacker | Rider
-**Roadmaps sincronizados:** 73/87 actualizados (timestamp 2026-06-09)
-**Papers IST Scholar:** 2 verificados (GEERS IROS 2024 + Sparse Attention 2025)
-**Tema IST:** Robótica (sensor fusion EKF+PointCloud) + NLP (α-entmax long-context)
-**Proposals implementadas:** 15 (backlog completo liquidado)
-**Ficheiros criados/actualizados:** doctor.md (+4 regras +2 módulos), hacker.md (+3 módulos), rider.md (+3 módulos), 73 roadmap files
-**Relatório:** training_reports/2026-06-09_05h.md
+**Papers IST Scholar:** 2 verificados (EIC — Engenharia Informática e Computadores)
+**Tema IST:** Computer Vision + Deep Learning Multimedia (JPEG Pleno PCC + DL-JEC Event Cameras — IST/IT Lisboa, Fernando Pereira group)
+**Deep-dive:** Doctor (Qualidade de Escrita Científica + MÓDULO CV/Multimedia IST)
+**Repos GitHub:** 12 (4 Doctor + 4 Hacker + 4 Rider)
+**Propostas:** 3 (aguardam aprovação humana)
+**Relatório:** training_reports/2026-06-09_19h.md
 
 ---
 
-## Papers IST Encontrados (C2-N3 Morning) — 2 verificados
+## Papers IST Encontrados (C2-N3 Night) — 2 verificados
 
-1. **GEERS** — Bettencourt, Devassy, Serra, Basiri, Vale, Lima (ISR/IST), IEEE RA-L Vol.9 No.2 2024 pp.1803-1810, IROS 2024 — EKF melhorado com point cloud registration + segmentação para localização georeferenciada robótica
-2. **Long-Context Generalization with Sparse Attention** — Vasylenko, Pitorro, Martins, Treviso (IST/IT), arXiv:2506.16640, 2025 — α-entmax para long-context transformers; supera softmax em generalização
+1. **JPEG Pleno Learning-based PCC Standard** — Guarda, Rodrigues, Pereira (IST/IT Lisboa), arXiv:2409.08130, Set 2024 — Primeiro standard ISO/IEC de compressão de point clouds baseado em deep learning; paradigma "Serving Man and Machine"
+2. **DL-JEC Event Data Coding** — Seleem, Guarda, Rodrigues, Pereira (IST/IT Lisboa), arXiv:2502.03285, Fev 2025 — Primeira codificação conjunta espaço-temporal + polaridade para event cameras usando representação point cloud
 
-## Módulos Adicionados (C2-N3 Morning)
+## Módulos Adicionados (C2-N3 Night)
 
-**DOCTOR — Regras 31-34 (novas):**
-- Regra 31: Código nunca embute credenciais → `os.environ["KEY"]`
-- Regra 32: TEE attestation keys → `EXAMPLE_ONLY`
-- Regra 33: Threat Model antes de Evaluation → ⚠️ Crítico se ausente
-- Regra 34: RL/FL → ablation + hiperparâmetros + baseline obrigatórios
+**DOCTOR — Knowledge Addition proposta:**
+- MÓDULO COMPUTER VISION E MULTIMEDIA IST — Fernando Pereira group (padrões escrita + vocabulário técnico + papers referência)
+- Regra #35 proposta: abstract MEIC CV/Multimedia = 4 frases obrigatórias (contexto → gap → proposta → resultado numérico)
 
-**DOCTOR — Novos módulos:**
-- MÓDULO NLP CLÍNICO e SPEECH TECHNOLOGY (eRisk 2025, IberSPEECH 2024, EuroLLM)
-- MÓDULO ICML/NeurIPS — Estrutura IST (DE-COP pattern + abstract template 4 frases)
+**Padrões de escrita IST/IT verificados:**
+- Abstract 4 frases — verificado em 2 papers
+- "for the first time" como marcador de contribuição original
+- System Overview antes da metodologia
+- Ablation study obrigatório como secção separada
+- Future Work separado da Conclusão
 
-**HACKER — Novos módulos:**
-- MÓDULO SBOM — Syft + Grype + GitHub Actions workflow
-- MÓDULO DOCUMENT SECURITY — LaTeX injection + python-docx sanitization
-- MÓDULO DEVSECOPS 2026 — Trio padrão + GHAS vs Open-Source comparison
+**HACKER:**
+- Gitleaks v8.24.2 (25.9k stars) — melhor pre-commit secret scanner 2026
+- OWASP dep-scan v6.2.0 (lançado Mai 2026) — nova architecture atom+blint+cdxgen+dosai
+- Proposta: actualizar MÓDULO SBOM com versão específica v6.2.0
 
-**RIDER — Novos módulos:**
-- MÓDULO OMEGA SUPERVISOR — Hierarquia de supervisores com quality gates
-- MÓDULO FRAMEWORKS 2026 — LangGraph v1.2 + MS Agent Framework (AutoGen successor) + tabela comparativa
-- MÓDULO DISSERTATION DAG MEIC — DAG de capítulos IST + Python orchestration code
+**RIDER:**
+- Microsoft Agent Framework 1.0 GA (3 Abr 2026) — unificação AutoGen + Semantic Kernel
+- AutoGen agora em maintenance mode (não deprecated — recebe security patches)
+- Suporte A2A protocol + AG-UI + MCP no MAF 1.0
+- Proposta: actualizar MÓDULO FRAMEWORKS 2026
 
-## 15 Proposals Pendentes Liquidadas
+## 3 Propostas Pendentes (aguardam aprovação humana)
 
-Todas as proposals de backlog (05-06 a 08-06) foram implementadas nesta sessão.
-Ver `training_reports/2026-06-09_05h.md` para lista completa.
+| ID | Agente | Descrição |
+|----|--------|-----------|
+| PROPOSTA-DOC-1 | Doctor | Regra #35 — Abstract 4 frases padrão IST/IT CV/Multimedia |
+| PROPOSTA-HACK-1 | Hacker | OWASP dep-scan v6.2.0 — actualizar MÓDULO SBOM |
+| PROPOSTA-RID-1 | Rider | Microsoft Agent Framework 1.0 GA — actualizar MÓDULO FRAMEWORKS 2026 |
 
 ---
 
@@ -65,14 +70,15 @@ Ver `training_reports/2026-06-09_05h.md` para lista completa.
 | 2026-06-05 manhã | Manhã | ASEntmax (ICLR 2026) + LaTIM (ACL 2025) — NLP/Transformers | — |
 | 2026-06-05 noite | Noite | TEE + Confidential Computing + AI Agent Security | — |
 | 2026-06-06 manhã | Manhã | LLM Security + Copyright Detection (DE-COP/RECAP IST ICML 2024) | — |
-| 2026-06-06 noite | Noite | Cybersecurity / Network Security — ML Traffic Detection + Cross-Chain Bridges | — |
+| 2026-06-06 noite | Noite | Cybersecurity / Network Security — ML Traffic Detection | — |
 | 2026-06-07 manhã | Manhã | GenAI IS + Graph Databases + Clinical NLP — 3 papers INESC-ID/IST | — |
-| 2026-06-07 noite | Noite | Mental Health NLP (eRisk 2025) + Conversational AI PT-EU (IberSPEECH 2024) | — |
+| 2026-06-07 noite | Noite | Mental Health NLP (eRisk 2025) + Conversational AI PT-EU | — |
 | 2026-06-07 23h | Night 8 (C2-N1) | IST Standards + Docling + NOVAthesis — Ciclo 2 Night 1 | 9.2/10 |
 | 2026-06-08 05h | Morning | Roadmap Sync (73/87) + Event Coding + Teacher-Student IST | — |
 | 2026-06-08 19h | C2-N2 research | Distributed Systems + BFT + Ethereum DVT (research session) | — |
 | 2026-06-08 23h | Night 9 (C2-N2) | Distributed Systems wiki criado + MÓDULO DS aplicado | 9.3/10 |
-| **2026-06-09 05h** | **C2-N3 Morning** | **Robótica RL + NLP Sparse Attention IST + 15 proposals + 73 roadmaps** | **9.1/10** |
+| 2026-06-09 05h | C2-N3 Morning | Robótica RL + NLP Sparse Attention IST + 15 proposals + 73 roadmaps | 9.1/10 |
+| **2026-06-09 19h** | **C2-N3 Night** | **CV/DL IST (JPEG Pleno PCC + DL-JEC event cameras) + Escrita Científica** | **9.2/10** |
 
 ---
 
@@ -82,8 +88,8 @@ Ver `training_reports/2026-06-09_05h.md` para lista completa.
 |-------|------|--------|-------|
 | C2-N1 (Night 8) | IST Standards + Docling + NOVAthesis | ✅ Completo | 9.2/10 |
 | C2-N2 (Night 9) | Distributed Systems IST (BFT + PM + Network Emulation) | ✅ Completo | 9.3/10 |
-| **C2-N3 Morning** | **RL/Fed. + NLP IST + 15 proposals liquidadas + 73 roadmaps** | **✅ Completo** | **9.1/10** |
-| C2-N3 Night | Qualidade de Escrita Científica (padrões IST avançados) | ⏳ Pendente | — |
+| C2-N3 Morning | RL/Fed. + NLP IST + 15 proposals + 73 roadmaps | ✅ Completo | 9.1/10 |
+| **C2-N3 Night** | **CV/DL IST + Qualidade Escrita Científica** | **✅ Completo** | **9.2/10** |
 | C2-N4 | Gestão de Citações e BibTeX | ⏳ Pendente | — |
 | C2-N5 | Cloud Architecture + Production ML | ⏳ Pendente | — |
 | C2-N6 | Benchmark de Dissertação | ⏳ Pendente | — |
@@ -91,4 +97,4 @@ Ver `training_reports/2026-06-09_05h.md` para lista completa.
 
 ---
 
-*Próxima sessão: C2-N3 Night — Qualidade de Escrita Científica (padrões IST avançados + benchmark)*
+*Próxima sessão: C2-N4 — Gestão de Citações e BibTeX (biblatex-ieee, Zotero, JabRef, DOI resolution)*
