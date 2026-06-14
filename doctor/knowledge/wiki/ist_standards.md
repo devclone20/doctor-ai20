@@ -125,7 +125,7 @@ Existem dois templates LaTeX distintos para dissertações IST:
   - Citações IEEE com `biblatex` + `biber`
 
 ### Template B — NOVAthesis (multi-institucional, recomendado)
-- **Versão:** v7.10.1 (2026-02-10)
+- **Versão:** v7.10.7 (2026-03-25) — última versão estável confirmada
 - **Autor:** Prof. João Lourenço (FCT-NOVA)
 - **Engine:** LuaLaTeX (suporta também pdfLaTeX/XeLaTeX)
 - **Disponível:** GitHub (joaomlourenco/novathesis) + Overleaf
@@ -144,23 +144,33 @@ Existem dois templates LaTeX distintos para dissertações IST:
 
 | Versão | Data | Novidade |
 |--------|------|----------|
-| v7.10.1 | 2026-02-10 | Estabilidade ("Let's make it work") |
-| v7.10.0 | 2026-02-04 | AI Disclosure Statement (`aidisclose`) + suporte CJK |
+| v7.10.7 | 2026-03-25 | Patch: correcção de separadores locale PT/EN (uminho-defaults.ldf) |
+| v7.10.3 | 2026-03-02 | Patch de estabilidade (confirmado via commit history) |
+| v7.10.1 | 2026-02-10 | Estabilidade geral ("Let's make it work") |
+| v7.10.0 | 2026-02-04 | AI Disclosure Statement (`aidisclose`) + suporte CJK (ZH Simplified/Traditional) + IPL/ISEL |
 | v7.8+ | 2025 | Migração para package `geometry` para layout de página |
 | v7.6+ | 2025 | 17 ícones SDG (Sustainable Development Goals) |
 
-### Package `aidisclose` — IMPORTANTE para 2026
-A partir de 2026, universidades portuguesas (incluindo IST) exigem declaração formal do uso de IA na dissertação. O NOVAthesis v7.8+ inclui o package `aidisclose` para este fim:
+### Package `aidisclose` / `aidisclose2` — OBRIGATÓRIO em 2026
+A partir de 2026, universidades portuguesas (incluindo IST) exigem declaração formal do uso de IA na dissertação. O NOVAthesis v7.8+ inclui o package `aidisclose`/`aidisclose2` para este fim:
 ```latex
 % No preâmbulo — declarar quais ferramentas de IA foram usadas
 \aiToolUsed{GitHub Copilot}{code completion in Chapter 4}
 \aiToolUsed{ChatGPT}{grammar checking of English text}
+\aiToolUsed{Claude}{literature review assistance in Chapter 2}
 ```
+**Nota:** A versão `aidisclose2` (introduzida em v7.10.0) unifica a gestão de declarações de IA em múltiplas línguas.
+
+### Guia de Preparação da Dissertação IST — v13 (Janeiro 2026)
+- **Versão:** 13 (Janeiro 2026) — versão mais recente, disponível na Direcção Académica IST
+- **Acesso:** FenixEdu platform (fenix.tecnico.ulisboa.pt → Direcção Académica → Dissertações)
+- **Nota:** As templates LaTeX disponíveis em Overleaf (IST-UL v5.0 e NOVAthesis v7.10+) estão conformes com as normas do Guia v13.
 
 ### Recomendação para alunos IST
 - **Para conformidade máxima:** IST-UL v5.0 (template do próprio IST)
-- **Para funcionalidades máximas:** NOVAthesis v7.10+ com `school=ul/ist`
+- **Para funcionalidades máximas:** NOVAthesis v7.10.7 com `school=ul/ist`
 - **Ambos usam:** LuaLaTeX + Biber + BibLaTeX (estilo IEEE)
+- **Obrigatório em 2026:** Incluir declaração de uso de IA via `aidisclose2`
 
 ---
 
@@ -288,46 +298,32 @@ Com base na auto-avaliação da sessão de treino Night 1, os critérios para av
 
 ## Docling — Ingestão Estrutural de PDFs Académicos
 
-**Docling** (IBM Research, DS4SD) é a ferramenta de referência para processar PDFs académicos em 2025/2026.
+**Docling** (IBM Research / Linux Foundation AAIF) é a ferramenta de referência para processar PDFs académicos em 2025/2026. Doado ao Linux Foundation Agentic AI Foundation (AAIF) em 2026.
 
 - **Paper:** arXiv:2501.17887 — "Docling: An Efficient Open-Source Toolkit for AI-driven Document Conversion" (Jan 2025)
 - **Technical Report:** arXiv:2408.09869 (Ago 2024, v4)
-- **Stars:** 37,000+ (cresceu de ~14k — 2.6× em poucos meses)
+- **Stars:** 37,000+ (cresceu de ~14k em Maio 2026 — continuando a crescer)
 - **Licença:** Apache 2.0
 
-### Modelos AI core (estado 2026)
+### Modelos AI core (estado em 2026)
 
-| Modelo | Função | Notas |
-|--------|---------|-------|
-| DocLayNet | Layout analysis — detecta texto, tabelas, figuras, títulos, notas de rodapé | Pipeline clássico |
-| TableFormer | Table structure recognition — células, cabeçalhos, merged cells | Pipeline clássico |
-| **Granite-Docling-258M** | **VLM end-to-end: um único modelo, um forward pass** | **Novo 2026 — substitui pipeline** |
+| Modelo | Função | Detalhes |
+|--------|---------|----------|
+| DocLayNet | Layout analysis (legado) | Detecta texto, tabelas, figuras, títulos, notas de rodapé |
+| TableFormer | Table structure recognition | Células, cabeçalhos, merged cells |
+| **Heron** (default desde Dez 2025) | Layout analysis de alta performance | RT-DETRv2, 78% mAP, 28ms/image (A100); +20.6–23.9% mAP vs. baseline anterior |
+| **Granite-Docling-258M** (Jan 2026) | End-to-end VLM | Granite 165M LLM + SigLIP2 visual encoder; saída em DocTags; aceite em ICCV 2025 (arXiv:2503.11576) |
 
-### Granite-Docling-258M — Arquitectura e DocTags (2026)
+### DocTags — Novo formato de output (2026)
 
-A evolução principal de Docling em 2026 é a transição de um **pipeline de dois modelos** (DocLayNet + TableFormer) para um **único Vision-Language Model** de 258M parâmetros.
+**DocTags** é o formato de markup universal desenvolvido pelo IBM Research para representação estruturada de documentos. Introduzido com o SmolDocling/Granite-Docling pipeline, aceite em ICCV 2025.
 
-**Arquitectura Granite-Docling-258M:**
-- Backbone linguístico: **Granite 3** (substitui SmolLM-2 do SmolDocling)
-- Visual encoder: **SigLIP2** (substitui SigLIP)
-- Parâmetros: 258M — executa em hardware de consumidor
-- Origem: evolução do SmolDocling-256M-preview (IBM Research + Hugging Face, Março 2025)
-- Licença: **Apache 2.0** (Hugging Face: `ibm-granite/granite-docling-258M`)
+- Captura **todos os elementos** de página: tabelas, equações, figuras, código, rodapés, captions
+- Preserva **relações contextuais** entre elementos e a sua localização no layout
+- Optimizado para **consumo por LLMs** (legível e convertível para Markdown/JSON/HTML)
+- Separa **conteúdo de layout** — melhora fidelidade em documentos com layouts complexos
 
-**DocTags — linguagem de markup proprietária:**
-- Separa **conteúdo** de **layout** de forma estruturada
-- Preserva fielmente: tabelas, blocos de código, matemática inline/block, hierarquia de documento
-- Pipeline: PDF/imagem → Granite-Docling → **DocTags** → Markdown / JSON / HTML
-- Compatível com pipelines Docling existentes (drop-in replacement)
-
-**Comparação de pipelines:**
-
-| Geração | Modelos | Passos de inferência | Hardware mínimo |
-|---------|---------|---------------------|-----------------|
-| Docling clássico | DocLayNet + TableFormer | 2 | CPU commodity |
-| Granite-Docling | VLM único (258M) | 1 (one-shot) | GPU consumer (4–8GB VRAM) |
-
-### Uso do Doctor — workflow recomendado
+**Exemplo de pipeline com DocTags:**
 ```python
 from docling.document_converter import DocumentConverter
 
@@ -335,112 +331,34 @@ converter = DocumentConverter()
 result = converter.convert("dissertacao.pdf")
 
 doc = result.document
-# Export estruturado
-markdown = doc.export_to_markdown()        # Para edição
+# Export para formatos diferentes
+markdown = doc.export_to_markdown()        # Para edição/leitura humana
 json_doc = doc.export_to_dict()           # Para processamento programático
+doctags = doc.export_to_doctags()         # Para RAG/LLM pipeline (2026)
+
+# Elementos estruturados
 sections = json_doc["body"]
 tables = [e for e in sections if e["type"] == "table"]
 references = [e for e in sections if e["type"] == "reference"]
+equations = [e for e in sections if e["type"] == "equation"]
 ```
+
+### Papers de referência Docling
+
+| Paper | arXiv | Venue | Relevância |
+|-------|-------|-------|-----------|
+| Docling: An Efficient Open-Source Toolkit | 2501.17887 | Jan 2025 | Paper principal |
+| Docling Technical Report | 2408.09869 | Ago 2024 | Pipeline técnico |
+| Advanced Layout Analysis Models for Docling (Heron) | 2509.11720 | Set 2025 | Heron RT-DETRv2 |
+| SmolDocling / Granite-Docling (DocTags) | 2503.11576 | Mar 2025 | DocTags + ICCV 2025 |
 
 ### Capacidades para documentos académicos
 - Preserva hierarquia de secções (H1/H2/H3)
 - Extrai referências como entidades estruturadas
-- Reconhece equações (como imagens ou via OCR especializado)
+- Reconhece equações inline e block (como imagens ou via DocTags)
 - Ordena blocos por reading order (não por posição geométrica bruta)
 - Integra com LangChain e LlamaIndex para pipelines RAG
 - Execução 100% local (compatível com ambientes air-gapped)
-- **[2026]** Granite-Docling-258M: one-shot via DocTags — melhor preservação de tabelas e matemática
+- **Novo 2026:** Pipeline OpenShift Operator (Red Hat) para deployment enterprise
 
-*Fonte: Night 1 training (2026-05-29); actualizado Ciclo 2 Night 1 (2026-06-07)*
-
----
-
-## NOVAthesis — Actualizações Ciclo 2 (2026)
-
-*Complementa a secção anterior sobre templates. Novidades identificadas em Ciclo 2 Night 1.*
-
-### Mudanças técnicas internas (v7.10.0+)
-
-| Mudança | Detalhe | Impacto para utilizadores |
-|---------|---------|--------------------------|
-| `expl3` (LaTeX3) | Refactoring de `novathesis.cls` para usar LaTeX3 features | Mais robusto, menos conflitos de packages |
-| `memstore` | Substitui `assocarray` para dados internos (departamentos, etc.) | Transparente para utilizadores |
-| *-defaults.ldf | Configurações escola-específicas migradas para ficheiros separados | Manutenção mais fácil |
-| IST/ULisboa covers | Correcção de capa para versão final (IST/ULisboa) | Capa correcta em modo `final` |
-
-### aidisclose → aidisclose2 (BREAKING CHANGE)
-
-A partir de NOVAthesis v7.10.0, o package de AI Disclosure foi renomeado e modernizado:
-
-**Antes (v7.8–v7.9):**
-```latex
-\aiToolUsed{ChatGPT}{grammar checking}
-\aiToolUsed{GitHub Copilot}{code completion}
-```
-
-**Agora (v7.10.0+) — `aidisclose2`:**
-```latex
-% Taxonomia modernizada — verificar documentação actualizada
-% O package aidisclose2 introduz nova estrutura de declaração
-% Consultar: https://github.com/joaomlourenco/novathesis
-```
-
-⚠️ **Nota para utilizadores IST:** Se a dissertação usa NOVAthesis v7.8 com `aidisclose` e migra para v7.10+, verificar compatibilidade do código de AI disclosure — houve renaming.
-
-### Suporte novo em v7.10.0
-- **Chinês (Simplificado + Tradicional):** abstracts em CJK com carregamento optimizado de fontes
-- **IPL/ISEL:** Instituto Superior de Engenharia de Lisboa agora suportado
-- **Configuração IST (sem alterações):**
-```latex
-\documentclass[
-  school=ul/ist,
-  doctype=msc,
-  lang=en,
-  biblatex/style=ieee,
-]{novathesis}
-```
-
-*Fonte: Ciclo 2 Night 1 (2026-06-07); GitHub joaomlourenco/novathesis RELEASE_NOTES.md*
-
----
-
-## Critérios de Avaliação — Introdução IST (refinados Ciclo 2)
-
-*Actualização dos critérios originais com descobertas do benchmark Ciclo 2 Night 1.*
-
-### Refinamento: separação de Problem Statement e Objectives
-
-No Ciclo 1 Night 1, a secção 1.2 combinava "Problem Statement" e "Objectives". O benchmark do Ciclo 2 revelou que a separação explícita aumenta a clareza e o score:
-
-**Estrutura recomendada (score 10/10):**
-```
-1.1 Motivation       — contexto, escala, impacto (incluir ambiental/energético se ML)
-1.2 Problem Statement — research question central em blockquote
-1.3 Objectives       — O1..ON numerados com métricas específicas
-1.4 Contributions    — contribuições com nomes próprios e gap vs literatura
-1.5 Dissertation Structure — mapa dos capítulos
-```
-
-**Vs. estrutura anterior (score 9/10):**
-```
-1.1 Motivation
-1.2 Problem Statement and Objectives  ← combinados (penalização -0.3)
-1.3 Contributions
-1.4 Dissertation Structure
-```
-
-### Métricas obrigatórias por domínio nos Objectivos IST
-
-| Domínio | Métricas obrigatórias nos objectivos |
-|---------|-------------------------------------|
-| NLP/QA | EM, Macro-F1, MRR@k |
-| ML classificação | F1 (macro), AUC-ROC, accuracy |
-| Sistemas/Cloud | latência (ms/p99), throughput (req/s), energy (Wh/query) |
-| LLM serving | TTFT (ms), TPOT (ms/token), throughput (tok/s) |
-| Federated Learning | rounds to convergence, communication cost (GB), accuracy |
-| Computer Vision | mAP, top-1/top-5 accuracy, FLOPs |
-
-**Regra derivada Ciclo 2 Night 1:** Cada objectivo (O1..ON) termina com as métricas específicas que o validam. Objectivos sem métricas são insuficientes para dissertações IST de excelência.
-
-*Fonte: Auto-avaliação benchmark Ciclo 2 Night 1 (2026-06-07); score 9.7/10 vs 9.3/10 do Ciclo 1*
+*Fontes: Night 1 training (2026-05-29), Cycle 2 Night 1 (2026-06-05)*
