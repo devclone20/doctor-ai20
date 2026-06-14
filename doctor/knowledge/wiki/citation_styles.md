@@ -740,5 +740,509 @@ Sobrenome, A. B. (Ano). Título do dataset [Dataset]. Nome do repositório. http
 
 ---
 
-*Actualizado Night 4 — Doctor AI Training — 2026-06-01 UTC*  
-*Fontes: Zotero Style Repository, CSL GitHub (ieee.csl March 2024), CrossRef API docs, biblatex-ieee CTAN, IEEE Reference Guide 11.29.2023 (via Zotero forums), Citation File Format spec*
+## 11. Ferramentas de Citação 2025/2026 — Estado Actual
+
+*Actualizado: Night 10 (C2-N4) — 2026-06-09*
+
+### 11.1 Zotero — Ciclo de Lançamentos Acelerado
+
+O Zotero adoptou um ciclo de lançamentos regular de **6–10 semanas** a partir de 2026.
+
+| Versão | Data | Principais novidades |
+|--------|------|---------------------|
+| **Zotero 7** | ~2024 | UI redesenhada, Reader integrado, anotações avançadas |
+| **Zotero 8** | 22 Jan 2026 | Novo diálogo de citação (List mode + Library mode), anotações como entradas independentes, temas PDF (Dark/Snow/Sepia), suporte ARM64 Linux |
+| **Zotero 9.0** | 10 Abr 2026 | Modo "Add Annotation" em plugins Word/LibreOffice, inserção de anotações como citações activas, pesquisa por citation key no diálogo, "Read Aloud" para PDFs/EPUBs, redução de 20% no uso de memória inicial |
+| **Zotero 9.0.4** | 22 Mai 2026 | Versão estável mais recente |
+
+**Para dissertações IST:** Usar Zotero 9.x com style `IEEE` (não `IEEE with URL`). O novo diálogo de citação (Zotero 8+) permite pesquisar por citation key — útil para quem usa chaves no formato `sobrenome2024keyword`.
+
+### 11.2 JabRef 6 — Em Desenvolvimento Activo
+
+O **JabRef 6.0** está em fase alpha activa (alpha.6 lançado Maio 2026). A versão estável ainda não foi lançada. **Para produção, usar JabRef 5.x.**
+
+| Funcionalidade | Versão alpha | Estado |
+|---------------|--------------|--------|
+| **Git Integration** | alpha.3 (Out 2025) | ✅ Disponível |
+| **Overleaf Sync** (one-way) | alpha.3/Dec 2025 | ✅ Disponível |
+| **Cite-As-You-Write** | alpha.3 | ✅ Disponível |
+| **Jump to Field** (Ctrl+J) | alpha.4 (Dez 2025) | ✅ Disponível |
+| **OpenCitations/OpenAlex fetchers** | alpha.5 (Fev 2026) | ✅ Disponível |
+| **Book cover fetching** | alpha.5 | ✅ Disponível |
+| **Improved citation tab + drag&drop** | alpha.6 (Mai 2026) | ✅ Disponível |
+| Versão estável JabRef 6.0 | TBD | ⏳ Pendente |
+
+#### Workflow JabRef → GitHub → Overleaf (Dec 2025+)
+
+```
+JabRef (local) → Git push → GitHub repo (references.bib)
+                                    ↓
+                          Overleaf "From external URL"
+                          (URL Raw do ficheiro no GitHub)
+```
+
+**Vantagens:** O Overleaf sincroniza o ficheiro .bib sem necessidade de upload manual. O JabRef gere o .bib localmente com toda a sua funcionalidade (deduplicação, DOI lookup, grupos).
+
+#### BibTeX Semantic Three-Way Merge (JabRef 6)
+
+JabRef 6 implementa um merge semântico específico para BibTeX — detecta conflitos por campo (não por linha) e mostra GUI de resolução campo a campo. Crítico para trabalho colaborativo em dissertações com múltiplos autores.
+
+### 11.3 biblatex-software — Citar Software e Datasets com Rigor
+
+O pacote `biblatex-software` (CTAN) implementa tipos de entrada específicos para software e datasets, como extensão do biblatex. Recomendado para dissertações IST com componente de software.
+
+```latex
+% No preâmbulo — adicionar ANTES do \usepackage[style=ieee]{biblatex}
+\usepackage{biblatex-software}
+```
+
+**Novos tipos de entrada introduzidos:**
+
+| Tipo BibLaTeX | Quando usar |
+|---------------|-------------|
+| `@software` | Software com código-fonte (GitHub, GitLab) |
+| `@softwareversion` | Versão específica de software |
+| `@softwaremodule` | Componente/módulo de software maior |
+| `@codefragment` | Snippet de código específico |
+
+**Exemplo de uso:**
+
+```bibtex
+@software{pytorch2019,
+  author       = {Paszke, Adam and others},
+  title        = {{PyTorch}},
+  year         = {2019},
+  version      = {1.3.0},
+  url          = {https://github.com/pytorch/pytorch},
+  license      = {BSD-3-Clause},
+  note         = {Ver paper NeurIPS 2019 para citação científica preferida}
+}
+```
+
+> **Nota prática IST:** Para software amplamente utilizado (PyTorch, TensorFlow, scikit-learn), **citar sempre o paper publicado** em vez do `@software`. O `biblatex-software` é mais útil para software desenvolvido no âmbito da própria dissertação.
+
+### 11.4 CITATION.cff — Citação de Software em Repositórios GitHub
+
+O **Citation File Format (CFF)** tornou-se o padrão de facto para citação de software em GitHub. Quando um repositório tem `CITATION.cff`, o GitHub mostra automaticamente um botão "Cite this repository" na sidebar.
+
+```yaml
+# Exemplo CITATION.cff para software de dissertação IST
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Nome do Sistema — Dissertação MEIC IST"
+version: 1.0.0
+date-released: "2026-06-01"
+authors:
+  - family-names: "Sobrenome"
+    given-names: "Nome"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+    affiliation: "Instituto Superior Técnico, Universidade de Lisboa"
+repository-code: "https://github.com/username/repo"
+license: MIT
+preferred-citation:
+  type: thesis
+  title: "Título da Dissertação"
+  authors:
+    - family-names: "Sobrenome"
+      given-names: "Nome"
+  institution:
+    name: "Instituto Superior Técnico, Universidade de Lisboa"
+  year: 2026
+  thesis-type: "Master's thesis"
+```
+
+**Workflow para dissertações IST com componente de código:**
+1. Criar `CITATION.cff` na raiz do repositório
+2. Ligar o repositório ao Zenodo (Settings → Integrations)
+3. Cada release cria snapshot com DOI permanente (`10.5281/zenodo.XXXXXXX`)
+4. Citar o DOI Zenodo no texto da dissertação (mais estável que URL GitHub)
+
+---
+
+## 12. Citar Conteúdo Gerado por IA — IEEE 2025/2026
+
+O IEEE ainda **não publicou orientações oficiais** sobre como citar outputs de LLMs (ChatGPT, Claude, Gemini, etc.). As práticas actuais seguem este consenso:
+
+### 12.1 Requisito de transparência (obrigatório IEEE)
+
+O IEEE Editorial Style Manual exige **divulgação explícita** de uso de IA generativa:
+
+> O uso de conteúdo gerado por IA (texto, figuras, código) **deve ser divulgado na secção de Acknowledgements**, identificando o sistema de IA e acompanhado de explicação do nível de uso em cada secção relevante.
+
+**Exemplo de acknowledgement IEEE-compliant:**
+
+> "Portions of this manuscript were refined using Claude (Anthropic, 2025), specifically for grammar and clarity improvements in Sections 1 and 2. All scientific claims, experiments, and conclusions were developed by the authors."
+
+### 12.2 Formatos de citação provisórios
+
+Até orientação oficial IEEE, usar um destes formatos:
+
+```bibtex
+% Formato A — tratar como software (recomendado)
+@misc{claude2025,
+  author       = {{Anthropic}},
+  title        = {Claude (Version 3.7)},
+  year         = {2025},
+  howpublished = {Large Language Model},
+  note         = {[Accessed: 09 Jun. 2026]. Available: https://claude.ai}
+}
+
+% Formato B — tratar como comunicação pessoal
+% [N] Anthropic, "Claude," AI assistant, prompt: "[texto do prompt],"
+%     response generated: DD Mon. YYYY.
+
+% Formato C — citar o paper técnico (quando existe)
+@article{anthropic2024claude3,
+  author  = {Anthropic},
+  title   = {The {Claude} 3 Model Family: {Opus}, {Sonnet}, {Haiku}},
+  year    = {2024},
+  note    = {Technical Report. Available: https://www-cdn.anthropic.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627/Model_Card_Claude_3.pdf}
+}
+```
+
+### 12.3 Regra prática IST
+
+**Para dissertações de Mestrado IST:** consultar o orientador e o regulamento em vigor. Como regra geral:
+- Se o conteúdo gerado por IA foi substancialmente modificado e validado pelo autor → não citar o LLM; declarar no Acknowledgements
+- Se o LLM foi usado como ferramenta de pesquisa (equivalente a Google Scholar) → não é necessário citar
+- Se o texto final contém partes substancialmente não alteradas de um LLM → declarar explicitamente (ética académica)
+
+---
+
+## 13. Citação de Papers IST — Casos Especiais
+
+### 13.1 arXiv preprint vs. versão publicada
+
+Regra geral: **sempre citar a versão publicada** quando disponível. O arXiv é para papers em revisão ou que ainda não foram publicados.
+
+| Situação | Acção | Exemplo |
+|----------|-------|---------|
+| Paper publicado em conferência, preprint no arXiv | Citar `@inproceedings`; arXiv vai em `note` | Alea-BFT (arXiv:2407.14538 → NSDI 2024) |
+| Paper publicado em journal, preprint no arXiv | Citar `@article` com DOI; arXiv vai em `note` | — |
+| Paper ainda só no arXiv (sob revisão) | Citar `@misc` com `eprint` arXiv | DL-JEC (arXiv:2502.03285) |
+| Paper em conferência E depois em journal | Citar journal (`@article` com DOI); mencionar conferência original em `note` | Kauri (SOSP'21 + TOCS'26) |
+
+### 13.2 Papers com Best Artifact Award — nota bibliográfica
+
+Quando um paper ganhou um prémio de artefacto (ex.: EuroSys Best Artifact), mencionar no campo `note`:
+
+```bibtex
+note = {EuroSys 2025 Gilles Muller Best Artifact Award}
+```
+
+Isto é relevante para dissertações IST onde a reproduzibilidade é critério de avaliação — citar um paper com artefacto verificado reforça a credibilidade da metodologia adoptada.
+
+### 13.3 Papers IST/INESC-ID — BibTeX de referência (Ciclo 2)
+
+Papers verificados do grupo DPSS/IT Lisboa, encontrados nas sessões C2-N2 e C2-N3:
+
+```bibtex
+% Alea-BFT — NSDI 2024 (IST/INESC-ID — DPSS)
+@inproceedings{antunes2024aleabft,
+  author    = {Antunes, Eduardo and Oliveira, Diogo and Breda, Bernardo
+               and Franco, Pedro and Moniz, Henrique and Rodrigues, Lu{\'i}s},
+  title     = {{Alea-BFT}: Practical Asynchronous {Byzantine} Fault Tolerance},
+  booktitle = {Proc. 21st USENIX Symp. Networked Syst. Design Implementation {(NSDI)}},
+  year      = {2024},
+  publisher = {USENIX Association},
+  address   = {Santa Clara, CA, USA},
+  note      = {arXiv:2407.14538}
+}
+
+% Kauri — ACM TOCS 2026 (versão estendida de SOSP 2021)
+@article{neiheiser2026kauri,
+  author  = {Neiheiser, Ray and Matos, Miguel and Rodrigues, Lu{\'i}s},
+  title   = {{Kauri}: Scalable {BFT} Consensus with Pipelined Tree-Based
+             Dissemination and Aggregation},
+  journal = {ACM Trans. Comput. Syst.},
+  year    = {2026},
+  doi     = {10.1145/3769423},
+  note    = {Extended version of SOSP 2021 paper}
+}
+
+% Kauri — SOSP 2021 (versão de conferência)
+@inproceedings{neiheiser2021kauri,
+  author    = {Neiheiser, Ray and Matos, Miguel and Rodrigues, Lu{\'i}s},
+  title     = {{Kauri}: Scalable {BFT} Consensus with Pipelined Tree-Based
+               Dissemination and Aggregation},
+  booktitle = {Proc. ACM SIGOPS 28th Symp. Oper. Syst. Princ. {(SOSP)}},
+  year      = {2021},
+  publisher = {ACM}
+}
+
+% HawkSet — EuroSys 2025 (IST/INESC-ID — Best Artifact Award)
+@inproceedings{oliveira2025hawkset,
+  author    = {Oliveira, Diogo and Gon{\c{c}}alves, Tiago and Matos, Miguel},
+  title     = {{HawkSet}: Practical Automatic Concurrency Bug Detection
+               for Persistent Memory},
+  booktitle = {Proc. 20th ACM European Conf. Comput. Syst. {(EuroSys)}},
+  year      = {2025},
+  publisher = {ACM},
+  doi       = {10.1145/3689031.3717477},
+  note      = {EuroSys 2025 Gilles Muller Best Artifact Award}
+}
+
+% JPEG Pleno PCC — arXiv 2024 (IST/IT Lisboa — Fernando Pereira group)
+@misc{guarda2024jpegpleno,
+  author        = {Guarda, Andr{\'e} F. R. and Rodrigues, Nuno M. M. and Pereira, Fernando},
+  title         = {{JPEG} {Pleno} Learning-Based Point Cloud Coding Standard:
+                   Serving Man and Machine},
+  year          = {2024},
+  eprint        = {2409.08130},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.IV},
+  note          = {ISO/IEC 21794-10 standard; arXiv:2409.08130}
+}
+
+% DL-JEC Event Cameras — arXiv 2025 (IST/IT Lisboa)
+@misc{seleem2025dljec,
+  author        = {Seleem, Omar and Guarda, Andr{\'e} F. R.
+                   and Rodrigues, Nuno M. M. and Pereira, Fernando},
+  title         = {{DL-JEC}: Deep Learning-Based Joint Event Camera Data Coding},
+  year          = {2025},
+  eprint        = {2502.03285},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.IV},
+  note          = {arXiv:2502.03285}
+}
+
+% Kollaps — IEEE/ACM ToN 2024 (IST/INESC-ID)
+@article{amaro2024kollaps,
+  author  = {Amaro, Jo{\~a}o and Matos, Miguel and Schiavoni, Valerio},
+  title   = {{Kollaps}: Truly Decentralised and Dynamic Network Emulation},
+  journal = {IEEE/ACM Trans. Netw.},
+  year    = {2024},
+  doi     = {10.1109/TNET.2024.10737681}
+}
+```
+
+---
+
+## 14. Testes de Conversão C2-N4 — Papers IST (5 novos testes)
+
+*Night 10 (C2-N4) — 2026-06-09. Contexto: papers reais IST/INESC-ID encontrados no Ciclo 2.*
+
+---
+
+### Teste C2-1 — arXiv ID informal → BibTeX @inproceedings completo
+
+**Input (informal — enviado por orientador via e-mail):**
+```
+"Vê o paper do Alea-BFT, do grupo do Rodrigues, está no arXiv como 2407.14538,
+saiu no NSDI 2024."
+```
+
+**Processo de conversão:**
+1. Verificar: `https://arxiv.org/abs/2407.14538` → confirmar autores, título, conferência
+2. NSDI 2024 = 21st USENIX Symposium on Networked Systems Design and Implementation
+3. Tipo correcto: `@inproceedings` (conferência, não journal)
+4. Chave: `antunes2024aleabft` (primeiro autor + ano + palavra-chave do título)
+
+**Output (BibTeX IEEE correcto):**
+```bibtex
+@inproceedings{antunes2024aleabft,
+  author    = {Antunes, Eduardo and Oliveira, Diogo and Breda, Bernardo
+               and Franco, Pedro and Moniz, Henrique and Rodrigues, Lu{\'i}s},
+  title     = {{Alea-BFT}: Practical Asynchronous {Byzantine} Fault Tolerance},
+  booktitle = {Proc. 21st USENIX Symp. Networked Syst. Design Implementation
+               {(NSDI)}},
+  year      = {2024},
+  publisher = {USENIX Association},
+  address   = {Santa Clara, CA, USA},
+  note      = {arXiv:2407.14538}
+}
+```
+
+**Decisões de conversão:**
+- `{Alea-BFT}` — proteger com `{}` para preservar maiúsculas e hífen
+- `{Byzantine}` — proteger para manter maiúscula (nome próprio)
+- `{(NSDI)}` — sigla da conferência protegida no `booktitle`
+- arXiv vai em `note` (versão publicada em conferência tem precedência)
+- 6 autores → listar todos (IEEE exige até 6 antes de "et al.")
+
+---
+
+### Teste C2-2 — DOI único → BibTeX @inproceedings completo com Best Artifact
+
+**Input (apenas DOI):**
+```
+DOI: 10.1145/3689031.3717477
+```
+
+**Processo de conversão:**
+1. Resolver: `curl -LH "Accept: application/x-bibtex" https://doi.org/10.1145/3689031.3717477`
+2. CrossRef retorna metadados ACM → verificar tipo (EuroSys 2025 = conferência)
+3. Verificar se ganhou prémio: EuroSys 2025 Gilles Muller Best Artifact Award
+4. Adicionar nota do prémio (relevante para dissertações IST)
+
+**Output (BibTeX IEEE correcto):**
+```bibtex
+@inproceedings{oliveira2025hawkset,
+  author    = {Oliveira, Diogo and Gon{\c{c}}alves, Tiago and Matos, Miguel},
+  title     = {{HawkSet}: Practical Automatic Concurrency Bug Detection
+               for Persistent Memory},
+  booktitle = {Proc. 20th ACM European Conf. Comput. Syst. {(EuroSys)}},
+  year      = {2025},
+  publisher = {ACM},
+  doi       = {10.1145/3689031.3717477},
+  note      = {EuroSys 2025 Gilles Muller Best Artifact Award}
+}
+```
+
+**Decisões de conversão:**
+- `{\c{c}}` — codificação correcta de "ç" em BibTeX pdfLaTeX (em LuaLaTeX pode escrever directamente "ç")
+- `{HawkSet}` — proteger nome do sistema
+- `note` com o prémio — relevante para credibilidade do paper como referência metodológica
+
+---
+
+### Teste C2-3 — Paper em conferência E depois em journal (qual citar?)
+
+**Input (pergunta real de estudante IST):**
+```
+"O Kauri está em dois sítios: SOSP 2021 e ACM TOCS 2026 (DOI 10.1145/3769423).
+Qual versão devo citar na minha dissertação?"
+```
+
+**Resposta e processo:**
+
+**Regra IEEE:** Citar a versão **mais recente e completa** (geralmente o journal), excepto se a contribuição original pertence especificamente à versão de conferência.
+
+**Decisão:** Para dissertações IST → citar o ACM TOCS 2026 (mais revisto, com DOI permanente, mais fácil de encontrar). Mencionar a origem em SOSP 2021 só se relevante para o contexto.
+
+**Output — Versão preferida (ACM TOCS 2026):**
+```bibtex
+@article{neiheiser2026kauri,
+  author  = {Neiheiser, Ray and Matos, Miguel and Rodrigues, Lu{\'i}s},
+  title   = {{Kauri}: Scalable {BFT} Consensus with Pipelined Tree-Based
+             Dissemination and Aggregation},
+  journal = {ACM Trans. Comput. Syst.},
+  year    = {2026},
+  doi     = {10.1145/3769423},
+  note    = {Extended version of SOSP 2021 paper}
+}
+```
+
+**Output alternativo — Se citar especificamente SOSP:**
+```bibtex
+@inproceedings{neiheiser2021kauri,
+  author    = {Neiheiser, Ray and Matos, Miguel and Rodrigues, Lu{\'i}s},
+  title     = {{Kauri}: Scalable {BFT} Consensus with Pipelined Tree-Based
+               Dissemination and Aggregation},
+  booktitle = {Proc. ACM SIGOPS 28th Symp. Oper. Syst. Princ. {(SOSP)}},
+  year      = {2021},
+  publisher = {ACM}
+}
+```
+
+**Regra derivada:** Para papers com versão conferência+journal, usar SEMPRE dois BibTeX entries no ficheiro .bib (um para cada). Citar o journal no texto. Ter o SOSP pronto para o caso do orientador pedir.
+
+---
+
+### Teste C2-4 — Preprint arXiv ainda não publicado → @misc correcto
+
+**Input (preprint recente — sem venue ainda):**
+```
+"DL-JEC: Deep Learning-Based Joint Event Camera Data Coding"
+Seleem, Guarda, Rodrigues, Pereira — IST/IT Lisboa
+arXiv:2502.03285, Fevereiro 2025
+(Ainda não publicado em conferência)
+```
+
+**Decisão:** Paper ainda não publicado → `@misc` com campos arXiv. Não usar `@inproceedings` nem `@article` (não há venue confirmado).
+
+**Output (BibTeX correcto para preprint):**
+```bibtex
+@misc{seleem2025dljec,
+  author        = {Seleem, Omar and Guarda, Andr{\'e} F. R.
+                   and Rodrigues, Nuno M. M. and Pereira, Fernando},
+  title         = {{DL-JEC}: Deep Learning-Based Joint Event Camera Data Coding},
+  year          = {2025},
+  eprint        = {2502.03285},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.IV},
+  note          = {Preprint; arXiv:2502.03285}
+}
+```
+
+**Com BibLaTeX (preferido para IST-UL v5.0):**
+```bibtex
+@online{seleem2025dljec,
+  author       = {Seleem, Omar and Guarda, Andr{\'e} F. R.
+                  and Rodrigues, Nuno M. M. and Pereira, Fernando},
+  title        = {{DL-JEC}: Deep Learning-Based Joint Event Camera Data Coding},
+  year         = {2025},
+  eprint       = {2502.03285},
+  eprinttype   = {arXiv},
+  eprintclass  = {eess.IV},
+  urldate      = {2026-06-09}
+}
+```
+
+**Alerta:** Se este paper for aceite numa conferência antes de submissão da dissertação → **actualizar para `@inproceedings`** com dados do venue. Manter o arXiv no campo `note`.
+
+---
+
+### Teste C2-5 — Standard ISO/IEC + paper arXiv (dois tipos diferentes)
+
+**Input (situação complexa — standard baseado em paper):**
+```
+"O JPEG Pleno é um standard ISO/IEC 21794-10 desenvolvido pelo grupo do
+Fernando Pereira no IST. Há também um arXiv (2409.08130). Como citar?"
+```
+
+**Análise:** Existem dois objectos distintos:
+- O **paper científico** que descreve o trabalho (arXiv:2409.08130)
+- O **standard ISO/IEC** 21794-10 (documento normativo oficial)
+
+**Quando citar cada um:**
+- Citar o **paper** quando se referencia a metodologia técnica
+- Citar o **standard** quando se referencia a conformidade com a norma
+
+**Output 1 — Paper científico (metodologia):**
+```bibtex
+@misc{guarda2024jpegpleno,
+  author        = {Guarda, Andr{\'e} F. R. and Rodrigues, Nuno M. M.
+                   and Pereira, Fernando},
+  title         = {{JPEG} {Pleno} Learning-Based Point Cloud Coding Standard:
+                   Serving Man and Machine},
+  year          = {2024},
+  eprint        = {2409.08130},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.IV},
+  note          = {arXiv:2409.08130; Descreve o standard ISO/IEC 21794-10}
+}
+```
+
+**Output 2 — Standard ISO/IEC (conformidade normativa):**
+```bibtex
+@standard{iso2024jpegpleno,
+  title        = {Information Technology --- Plenoptic Image Coding System ---
+                  Part 10: Video-based Point Cloud Compression},
+  organization = {International Organization for Standardization (ISO) /
+                  International Electrotechnical Commission (IEC)},
+  number       = {ISO/IEC 21794-10},
+  year         = {2024},
+  note         = {Developed with contributions from IST/IT Lisboa}
+}
+```
+
+**Regra derivada para dissertações IST:** Quando um paper descreve um standard, incluir AMBAS as entradas BibTeX no `.bib`. Citar o paper no corpo científico da dissertação; citar o standard no contexto de conformidade normativa ou interoperabilidade.
+
+---
+
+### Resumo C2-N4 — Padrões descobertos (5 novos testes)
+
+| Teste | Cenário | Regra principal |
+|-------|---------|-----------------|
+| C2-1 | arXiv informal → @inproceedings | Verificar venue → usar tipo correcto; arXiv em `note` |
+| C2-2 | DOI → @inproceedings + nota de prémio | Incluir prémios em `note`; contexto credibilidade |
+| C2-3 | Conferência vs. journal (mesma obra) | Citar journal; ter ambas as entradas no .bib |
+| C2-4 | Preprint sem venue | `@misc` + campos arXiv; actualizar quando publicado |
+| C2-5 | Standard ISO/IEC + paper | Dois BibTeX distintos; citar o apropriado por contexto |
+
+---
+
+*Actualizado Night 10 (C2-N4) — Doctor AI Training — 2026-06-09 UTC*  
+*Fontes: Zotero Style Repository, CSL GitHub (ieee.csl March 2024), CrossRef API docs, biblatex-ieee CTAN, IEEE Reference Guide 11.29.2023, Zotero Blog (v8 Jan 2026, v9 Apr 2026), JabRef Blog (alpha.6 May 2026), FORCE11 Software Citation Principles, GitHub CITATION.cff docs*
