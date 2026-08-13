@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 490" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+  <defs>
+    <linearGradient id="accentline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ea8ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#6ea8ff" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="490" rx="14" fill="#0d1117"/>
+  <rect x="1.5" y="1.5" width="1097" height="487" rx="13" fill="none" stroke="#30363d" stroke-width="3"/>
+  <rect x="0" y="482" width="1100" height="4" fill="url(#accentline)" opacity="0.9"/>
+
+  <circle cx="28" cy="26" r="6" fill="#ff5f57"/>
+  <circle cx="50" cy="26" r="6" fill="#febc2e"/>
+  <circle cx="72" cy="26" r="6" fill="#28c840"/>
+
+  <g stroke="#6ea8ff" fill="none" stroke-width="1.6" stroke-linecap="round">
+    <rect x="101" y="15.5" width="20" height="17" rx="6"/>
+    <line x1="111" y1="15.5" x2="111" y2="11.5"/>
+  </g>
+  <circle cx="111" cy="10" r="1.6" fill="#6ea8ff"/>
+  <circle cx="106.8" cy="22" r="1.7" fill="#6ea8ff"/>
+  <circle cx="115.2" cy="22" r="1.7" fill="#6ea8ff"/>
+  <path d="M107 27 Q111 30 115 27" stroke="#6ea8ff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+  <text x="550" y="31" text-anchor="middle" font-size="13" fill="#8b949e">the repository, and the two gates that stand between it and a mistake</text>
+
+  <!-- map -->
+  <rect x="40" y="64" width="620" height="360" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+  <rect x="54" y="64" width="592" height="3" rx="1.5" fill="#6ea8ff" opacity="0.85"/>
+
+  <text x="58" y="94" font-size="12.5" font-weight="bold" fill="#6ea8ff">doctor-ai20/</text>
+  <text x="290" y="94" font-size="11.5" fill="#8b949e">167 files · python 3.11+</text>
+
+  <path d="M66 106 L66 402" stroke="#30363d" stroke-width="1.2"/>
+  <path d="M88 130 L88 235" stroke="#30363d" stroke-width="1.2"/>
+
+  <path d="M66 120 L72 120" stroke="#30363d" stroke-width="1.2"/>
+  <text x="78" y="124" font-size="12" font-weight="bold" fill="#6ea8ff">doctor/</text>
+  <text x="290" y="124" font-size="11.5" fill="#c9d1d9">python package · 3,528 lines</text>
+
+  <path d="M88 143 L94 143" stroke="#30363d" stroke-width="1.2"/>
+  <text x="100" y="147" font-size="12" fill="#c9d1d9">cli/</text>
+  <text x="290" y="147" font-size="11.5" fill="#8b949e">main.py · 9 typer commands</text>
+
+  <path d="M88 166 L94 166" stroke="#30363d" stroke-width="1.2"/>
+  <text x="100" y="170" font-size="12" fill="#c9d1d9">core/</text>
+  <text x="290" y="170" font-size="11.5" fill="#8b949e">agent · tools · academic_search · identity</text>
+
+  <path d="M88 189 L94 189" stroke="#30363d" stroke-width="1.2"/>
+  <text x="100" y="193" font-size="12" fill="#c9d1d9">knowledge/</text>
+  <text x="290" y="193" font-size="11.5" fill="#8b949e">retriever + wiki/ · 92 markdown pages</text>
+
+  <path d="M88 212 L94 212" stroke="#30363d" stroke-width="1.2"/>
+  <text x="100" y="216" font-size="12" fill="#c9d1d9">memory/</text>
+  <text x="290" y="216" font-size="11.5" fill="#8b949e">sqlite schema + session synthesis</text>
+
+  <path d="M88 235 L94 235" stroke="#30363d" stroke-width="1.2"/>
+  <text x="100" y="239" font-size="12" fill="#c9d1d9">skills/</text>
+  <text x="290" y="239" font-size="11.5" fill="#8b949e">dissertation · review · citation</text>
+
+  <path d="M66 264 L72 264" stroke="#30363d" stroke-width="1.2"/>
+  <text x="78" y="268" font-size="12" font-weight="bold" fill="#6ea8ff">doctor.md</text>
+  <text x="290" y="268" font-size="11.5" fill="#c9d1d9">3,022 lines — academic supervisor</text>
+
+  <path d="M66 287 L72 287" stroke="#30363d" stroke-width="1.2"/>
+  <text x="78" y="291" font-size="12" font-weight="bold" fill="#f0a14a">hacker.md</text>
+  <text x="290" y="291" font-size="11.5" fill="#c9d1d9">1,221 lines — security review</text>
+
+  <path d="M66 310 L72 310" stroke="#30363d" stroke-width="1.2"/>
+  <text x="78" y="314" font-size="12" font-weight="bold" fill="#b18bf5">rider.md</text>
+  <text x="290" y="314" font-size="11.5" fill="#c9d1d9">1,495 lines — mission orchestrator</text>
+
+  <path d="M66 333 L72 333" stroke="#30363d" stroke-width="1.2"/>
+  <text x="78" y="337" font-size="12" fill="#c9d1d9">assets/ist/</text>
+  <text x="290" y="337" font-size="11.5" fill="#8b949e">logos, norms pdf, docx and pptx templates</text>
+
+  <path d="M66 356 L72 356" stroke="#30363d" stroke-width="1.2"/>
+  <text x="78" y="360" font-size="12" fill="#c9d1d9">scripts/</text>
+  <text x="290" y="360" font-size="11.5" fill="#8b949e">ingest_ist · ingest_roadmaps · setup-hooks</text>
+
+  <path d="M66 379 L72 379" stroke="#30363d" stroke-width="1.2"/>
+  <text x="78" y="383" font-size="12" fill="#c9d1d9">training_reports/</text>
+  <text x="290" y="383" font-size="11.5" fill="#8b949e">35 training logs + an index</text>
+
+  <path d="M66 402 L72 402" stroke="#30363d" stroke-width="1.2"/>
+  <text x="78" y="406" font-size="12" fill="#c9d1d9">pyproject.toml</text>
+  <text x="290" y="406" font-size="11.5" fill="#8b949e">doctor-agent v1.0.0</text>
+
+  <!-- gates -->
+  <rect x="700" y="64" width="360" height="360" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+  <rect x="714" y="64" width="332" height="3" rx="1.5" fill="#f0a14a" opacity="0.85"/>
+
+  <text x="724" y="96" font-size="12.5" font-weight="bold" fill="#f0a14a">gate one · pre-commit</text>
+  <rect x="724" y="108" width="312" height="1" fill="#30363d"/>
+
+  <text x="724" y="134" font-size="11.5" fill="#c9d1d9">gitleaks v8.18.4</text>
+  <text x="900" y="134" font-size="11" fill="#8b949e">regex + entropy</text>
+  <text x="724" y="160" font-size="11.5" fill="#c9d1d9">detect-secrets v1.5.0</text>
+  <text x="900" y="160" font-size="11" fill="#8b949e">baseline diff</text>
+  <text x="724" y="186" font-size="11.5" fill="#c9d1d9">ggshield</text>
+  <text x="900" y="186" font-size="11" fill="#8b949e">gitguardian, optional</text>
+  <text x="724" y="212" font-size="11.5" fill="#c9d1d9">bandit 1.7.8</text>
+  <text x="900" y="212" font-size="11" fill="#8b949e">python sast, med+</text>
+  <text x="724" y="238" font-size="11.5" fill="#c9d1d9">detect-private-key</text>
+  <text x="900" y="238" font-size="11" fill="#8b949e">rsa · ec · openssh</text>
+  <text x="724" y="264" font-size="11.5" fill="#c9d1d9">check-added-large-files</text>
+  <text x="900" y="264" font-size="11" fill="#8b949e">max 500 kb</text>
+
+  <text x="724" y="302" font-size="12.5" font-weight="bold" fill="#f0a14a">gate two · run_command</text>
+  <rect x="724" y="314" width="312" height="1" fill="#30363d"/>
+
+  <text x="724" y="340" font-size="11.5" fill="#c9d1d9">18 allowed prefixes: latex tools,</text>
+  <text x="724" y="362" font-size="11.5" fill="#c9d1d9">ls, cat, head, tail, find, grep,</text>
+  <text x="724" y="384" font-size="11.5" fill="#c9d1d9">python, pip, wc — nothing else</text>
+  <text x="724" y="408" font-size="11" fill="#566070">29 blocked patterns · 60 s timeout</text>
+
+  <text x="550" y="452" text-anchor="middle" font-size="13" fill="#8b949e">scripts/setup-hooks.sh installs gate one — the tool loop enforces gate two at runtime</text>
+</svg>

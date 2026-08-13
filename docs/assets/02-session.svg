@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+  <defs>
+    <linearGradient id="accentline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ea8ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#6ea8ff" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="450" rx="14" fill="#0d1117"/>
+  <rect x="1.5" y="1.5" width="1097" height="447" rx="13" fill="none" stroke="#30363d" stroke-width="3"/>
+  <rect x="0" y="442" width="1100" height="4" fill="url(#accentline)" opacity="0.9"/>
+
+  <circle cx="28" cy="26" r="6" fill="#ff5f57"/>
+  <circle cx="50" cy="26" r="6" fill="#febc2e"/>
+  <circle cx="72" cy="26" r="6" fill="#28c840"/>
+
+  <g stroke="#6ea8ff" fill="none" stroke-width="1.6" stroke-linecap="round">
+    <rect x="101" y="15.5" width="20" height="17" rx="6"/>
+    <line x1="111" y1="15.5" x2="111" y2="11.5"/>
+  </g>
+  <circle cx="111" cy="10" r="1.6" fill="#6ea8ff"/>
+  <circle cx="106.8" cy="22" r="1.7" fill="#6ea8ff"/>
+  <circle cx="115.2" cy="22" r="1.7" fill="#6ea8ff"/>
+  <path d="M107 27 Q111 30 115 27" stroke="#6ea8ff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+  <text x="550" y="31" text-anchor="middle" font-size="13" fill="#8b949e">one session of the doctor cli, from first keystroke to stored summary</text>
+
+  <!-- stage 1 -->
+  <rect x="40" y="72" width="172" height="76" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+  <rect x="54" y="72" width="144" height="3" rx="1.5" fill="#6ea8ff" opacity="0.85"/>
+  <text x="54" y="106" font-size="13" font-weight="bold" fill="#6ea8ff">doctor chat</text>
+  <text x="54" y="128" font-size="11" fill="#8b949e">typer + rich cli</text>
+
+  <path d="M216 110 L244 110" stroke="#566070" stroke-width="2.5"/>
+  <path d="M241 104 L248 110 L241 116" fill="none" stroke="#566070" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- stage 2 -->
+  <rect x="252" y="72" width="172" height="76" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+  <rect x="266" y="72" width="144" height="3" rx="1.5" fill="#6ea8ff" opacity="0.85"/>
+  <text x="266" y="106" font-size="13" font-weight="bold" fill="#6ea8ff">initialize()</text>
+  <text x="266" y="128" font-size="11" fill="#8b949e">db · wiki · session</text>
+
+  <path d="M428 110 L456 110" stroke="#566070" stroke-width="2.5"/>
+  <path d="M453 104 L460 110 L453 116" fill="none" stroke="#566070" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- stage 3 -->
+  <rect x="464" y="72" width="172" height="76" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+  <rect x="478" y="72" width="144" height="3" rx="1.5" fill="#6ea8ff" opacity="0.85"/>
+  <text x="478" y="106" font-size="13" font-weight="bold" fill="#6ea8ff">system prompt</text>
+  <text x="478" y="128" font-size="11" fill="#8b949e">identity + recall</text>
+
+  <path d="M640 110 L668 110" stroke="#566070" stroke-width="2.5"/>
+  <path d="M665 104 L672 110 L665 116" fill="none" stroke="#566070" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- stage 4 -->
+  <rect x="676" y="72" width="172" height="76" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+  <rect x="690" y="72" width="144" height="3" rx="1.5" fill="#6ea8ff" opacity="0.85"/>
+  <text x="690" y="106" font-size="13" font-weight="bold" fill="#6ea8ff">turn loop</text>
+  <text x="690" y="128" font-size="11" fill="#8b949e">stream · tool use</text>
+
+  <path d="M852 110 L880 110" stroke="#566070" stroke-width="2.5"/>
+  <path d="M877 104 L884 110 L877 116" fill="none" stroke="#566070" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- stage 5 -->
+  <rect x="888" y="72" width="172" height="76" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+  <rect x="902" y="72" width="144" height="3" rx="1.5" fill="#6ea8ff" opacity="0.85"/>
+  <text x="902" y="106" font-size="13" font-weight="bold" fill="#6ea8ff">end_session()</text>
+  <text x="902" y="128" font-size="11" fill="#8b949e">haiku synthesis</text>
+
+  <!-- detail panels -->
+  <rect x="40" y="180" width="331" height="192" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+  <text x="60" y="212" font-size="13" font-weight="bold" fill="#6ea8ff">initialize()</text>
+  <rect x="60" y="224" width="291" height="1" fill="#30363d"/>
+  <text x="60" y="252" font-size="12" fill="#c9d1d9">init_db at ~/.doctor/doctor.db</text>
+  <text x="60" y="278" font-size="12" fill="#c9d1d9">WAL journal, foreign keys on</text>
+  <text x="60" y="304" font-size="12" fill="#c9d1d9">load_wiki_into_db, mtime-gated</text>
+  <text x="60" y="330" font-size="12" fill="#c9d1d9">create_session(project, doc_type)</text>
+  <text x="60" y="356" font-size="11" fill="#566070">doc_type: bsc msc phd article report</text>
+
+  <rect x="384" y="180" width="331" height="192" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+  <text x="404" y="212" font-size="13" font-weight="bold" fill="#6ea8ff">system prompt</text>
+  <rect x="404" y="224" width="291" height="1" fill="#30363d"/>
+  <text x="404" y="252" font-size="12" fill="#c9d1d9">DOCTOR_SYSTEM_PROMPT identity</text>
+  <text x="404" y="278" font-size="12" fill="#c9d1d9">+ last 3 session summaries</text>
+  <text x="404" y="304" font-size="12" fill="#c9d1d9">+ top 4 wiki hits, 3000 chars</text>
+  <text x="404" y="330" font-size="12" fill="#c9d1d9">+ top 3 papers matching the ask</text>
+  <text x="404" y="356" font-size="11" fill="#566070">built once, on the first message</text>
+
+  <rect x="728" y="180" width="331" height="192" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+  <text x="748" y="212" font-size="13" font-weight="bold" fill="#6ea8ff">turn loop</text>
+  <rect x="748" y="224" width="291" height="1" fill="#30363d"/>
+  <text x="748" y="252" font-size="12" fill="#c9d1d9">claude-sonnet-4-6 by default</text>
+  <text x="748" y="278" font-size="12" fill="#c9d1d9">max_tokens 8096, streamed</text>
+  <text x="748" y="304" font-size="12" fill="#c9d1d9">11 tools via execute_tool()</text>
+  <text x="748" y="330" font-size="12" fill="#c9d1d9">stops after 15 tool iterations</text>
+  <text x="748" y="356" font-size="11" fill="#566070">every turn logged to observations</text>
+
+  <text x="550" y="408" text-anchor="middle" font-size="13" fill="#8b949e">the model is a variable — DOCTOR_MODEL or --model overrides the default</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+  <defs>
+    <linearGradient id="accentline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ea8ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#6ea8ff" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="420" rx="14" fill="#0d1117"/>
+  <rect x="1.5" y="1.5" width="1397" height="417" rx="13" fill="none" stroke="#30363d" stroke-width="3"/>
+  <rect x="0" y="412" width="1400" height="4" fill="url(#accentline)" opacity="0.9"/>
+
+  <circle cx="28" cy="26" r="6" fill="#ff5f57"/>
+  <circle cx="50" cy="26" r="6" fill="#febc2e"/>
+  <circle cx="72" cy="26" r="6" fill="#28c840"/>
+
+  <g stroke="#6ea8ff" fill="none" stroke-width="1.6" stroke-linecap="round">
+    <rect x="101" y="15.5" width="20" height="17" rx="6"/>
+    <line x1="111" y1="15.5" x2="111" y2="11.5"/>
+  </g>
+  <circle cx="111" cy="10" r="1.6" fill="#6ea8ff"/>
+  <circle cx="106.8" cy="22" r="1.7" fill="#6ea8ff"/>
+  <circle cx="115.2" cy="22" r="1.7" fill="#6ea8ff"/>
+  <path d="M107 27 Q111 30 115 27" stroke="#6ea8ff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+  <text x="700" y="31" text-anchor="middle" font-size="13" fill="#8b949e">three claude code agents in one repository — one of them also ships code</text>
+
+  <text x="70" y="168" font-size="76" font-weight="bold" fill="#e6edf3">doctor<tspan fill="#6ea8ff">-ai20</tspan></text>
+
+  <rect x="70" y="188" width="120" height="2" fill="#6ea8ff" opacity="0.55"/>
+
+  <text x="72" y="222" font-size="15" fill="#c9d1d9">Doctor, Hacker and Rider — three Claude Code agent definitions.</text>
+  <text x="72" y="248" font-size="15" fill="#c9d1d9">Only Doctor ships a runtime: a Typer CLI, an Anthropic tool loop,</text>
+  <text x="72" y="274" font-size="15" fill="#c9d1d9">and a SQLite memory that survives between sessions.</text>
+
+  <rect x="70" y="306" width="122" height="32" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="86" y="326" font-size="12.5" fill="#6ea8ff">Python 3.11+</text>
+
+  <rect x="206" y="306" width="175" height="32" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="222" y="326" font-size="12.5" fill="#c9d1d9">doctor-agent v1.0.0</text>
+
+  <rect x="395" y="306" width="145" height="32" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="411" y="326" font-size="12.5" fill="#c9d1d9">anthropic 0.54+</text>
+
+  <rect x="554" y="306" width="122" height="32" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="570" y="326" font-size="12.5" fill="#c9d1d9">Typer + Rich</text>
+
+  <rect x="690" y="306" width="130" height="32" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="706" y="326" font-size="12.5" fill="#c9d1d9">SQLite + FTS5</text>
+
+  <rect x="880" y="96" width="450" height="250" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+  <rect x="894" y="96" width="422" height="3" rx="1.5" fill="#6ea8ff" opacity="0.75"/>
+  <text x="904" y="128" font-size="12" fill="#8b949e">what is in the repository</text>
+  <rect x="904" y="140" width="402" height="1" fill="#30363d"/>
+
+  <text x="904" y="172" font-size="13" font-weight="bold" fill="#6ea8ff">doctor.md</text>
+  <text x="1030" y="172" font-size="12" fill="#c9d1d9">3,022 lines · academic supervisor</text>
+
+  <text x="904" y="206" font-size="13" font-weight="bold" fill="#f0a14a">hacker.md</text>
+  <text x="1030" y="206" font-size="12" fill="#c9d1d9">1,221 lines · security review</text>
+
+  <text x="904" y="240" font-size="13" font-weight="bold" fill="#b18bf5">rider.md</text>
+  <text x="1030" y="240" font-size="12" fill="#c9d1d9">1,495 lines · orchestration</text>
+
+  <rect x="904" y="258" width="402" height="1" fill="#30363d"/>
+
+  <text x="904" y="288" font-size="13" font-weight="bold" fill="#6ea8ff">doctor/</text>
+  <text x="1030" y="288" font-size="12" fill="#c9d1d9">3,528 lines Python · the runtime</text>
+
+  <text x="904" y="322" font-size="13" font-weight="bold" fill="#8b949e">assets/ist/</text>
+  <text x="1030" y="322" font-size="12" fill="#c9d1d9">IST brand kit and templates</text>
+
+  <text x="700" y="380" text-anchor="middle" font-size="13" fill="#8b949e">academic, not medical — Doctor writes and reviews university work to IST Lisboa standards</text>
+</svg>
